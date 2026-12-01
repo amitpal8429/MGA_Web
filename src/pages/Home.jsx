@@ -32,32 +32,32 @@ const CERT_TYPE_RE = /certificate/i;
 const FEATURES = [
   {
     icon: GraduationCap,
-    title: "Learn from highly experienced faculty",
+    title: "Learn from Experienced Medical Faculty",
     text: "Train under specialist doctors and healthcare leaders with real clinical expertise.",
   },
   {
     icon: Sparkles,
-    title: "Practical, flexible learning",
+    title: "Flexible Learning with Practical Exposure",
     text: "Case-based, video-driven learning designed for working doctors — learn anytime, anywhere.",
   },
   {
     icon: BadgeCheck,
-    title: "Recognised certification",
+    title: "Structured Certification Programs",
     text: "Industry-aligned certificates that add real, verifiable value to your medical career.",
   },
   {
     icon: HeartHandshake,
-    title: "Career support & guidance",
+    title: "Career Guidance and Academic Support",
     text: "Mentorship and career direction tailored to your goals and clinical interests.",
   },
   {
     icon: Headset,
-    title: "Dedicated support",
+    title: "Dedicated Student Support",
     text: "Fast help with technical, course, and enrolment questions whenever you need it.",
   },
   {
     icon: Users,
-    title: "Future-ready curriculum",
+    title: "Future-Ready Medical Curriculum",
     text: "Modules stay current with modern protocols, global guidelines and emerging specialities.",
   },
 ];
@@ -84,6 +84,22 @@ const ACCREDITATIONS = [
       alt: "ACTD accreditation certificate – Medical Global Academy",
     },
   },
+];
+
+// Instagram reels (student reviews)
+const REVIEW_REELS = [
+  "https://www.instagram.com/p/DcJeMk5h_RQ/",
+  "https://www.instagram.com/p/Db2exf_BHJl/",
+  "https://www.instagram.com/p/DbbBANvB1Ye/",
+  "https://www.instagram.com/p/DbYp-lJhlqQ/",
+  "https://www.instagram.com/p/DaShgNPBg0I/",
+  "https://www.instagram.com/p/Da0EfJiBum0/",
+  "https://www.instagram.com/p/Dak1cKHhkki/",
+  "https://www.instagram.com/p/DaP6a2YBl2I/",
+  "https://www.instagram.com/p/DaNZKcuoLFc/",
+  "https://www.instagram.com/p/DaDCd99Bjyu/",
+  "https://www.instagram.com/p/DaC7od3BTd5/",
+  "https://www.instagram.com/p/DZrpp8BBo_t/",
 ];
 
 const HOME_CSS = `
@@ -267,6 +283,91 @@ const HOME_CSS = `
     box-sizing: border-box;
   }
 
+  /* ---------- Reviews / Instagram slider ---------- */
+  .reviews-section { background: #f7fafc; overflow: hidden; }
+  .review-slider-wrap { position: relative; }
+  .review-slider {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding: 8px 4px 20px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .review-slider::-webkit-scrollbar { display: none; }
+  .review-card {
+    flex: 0 0 320px;
+    max-width: 320px;
+    scroll-snap-align: start;
+    background: #ffffff;
+    border: 1px solid #dce4ea;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(15, 39, 68, 0.06);
+    display: flex;
+    flex-direction: column;
+  }
+  .review-card-inner {
+    width: 100%;
+    height: 520px;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 16px;
+    position: relative;
+  }
+  .review-card-inner .instagram-media {
+    margin: 0 auto !important;
+    min-width: 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    transform: scale(1.35);
+    transform-origin: top center;
+  }
+  .review-card-inner iframe {
+    width: 100% !important;
+    min-width: 100% !important;
+    height: 650px !important;
+    border: none !important;
+  }
+  .review-nav {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 4px;
+  }
+  .review-nav button {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid #dce4ea;
+    background: #ffffff;
+    color: #0c3a6b;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.15s ease;
+  }
+  .review-nav button:hover {
+    background: #066daf;
+    border-color: #066daf;
+    color: #ffffff;
+    transform: translateY(-1px);
+  }
+  .review-nav button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+  }
+
   /* ---------- Blog cards ---------- */
   .blog-grid {
     display: grid;
@@ -402,6 +503,8 @@ const HOME_CSS = `
     .hero-stat-card strong { font-size: 26px; }
     .hero-stat-card { min-height: 96px; padding: 14px; }
     .section-head.section-head-center .eyebrow-sm { font-size: 17px; }
+    .review-card { flex: 0 0 85%; max-width: 85%; }
+    .review-card-inner { height: 480px; }
   }
 `;
 
@@ -414,6 +517,11 @@ export default function Home() {
   // Blog state
   const [blogs, setBlogs] = useState(null);
   const [blogError, setBlogError] = useState(null);
+
+  // Reviews slider state
+  const [sliderRef, setSliderRef] = useState(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
 
   useEffect(() => {
     let cancelled = false;
@@ -449,6 +557,49 @@ export default function Home() {
       cancelled = true;
     };
   }, []);
+
+  // Load Instagram embed script
+  useEffect(() => {
+    if (window.instgrm) {
+      window.instgrm.Embeds.process();
+      return;
+    }
+    const existing = document.getElementById("instagram-embed-script");
+    if (existing) {
+      existing.addEventListener("load", () => window.instgrm?.Embeds.process());
+      return;
+    }
+    const script = document.createElement("script");
+    script.id = "instagram-embed-script";
+    script.src = "https://www.instagram.com/embed.js";
+    script.async = true;
+    script.onload = () => window.instgrm?.Embeds.process();
+    document.body.appendChild(script);
+  }, []);
+
+  useEffect(() => {
+    if (window.instgrm && sliderRef) {
+      const t = setTimeout(() => window.instgrm.Embeds.process(), 300);
+      return () => clearTimeout(t);
+    }
+  }, [sliderRef]);
+
+  const updateScrollButtons = () => {
+    if (!sliderRef) return;
+    const { scrollLeft, scrollWidth, clientWidth } = sliderRef;
+    setCanScrollLeft(scrollLeft > 4);
+    setCanScrollRight(scrollLeft + clientWidth < scrollWidth - 4);
+  };
+
+  useEffect(() => {
+    updateScrollButtons();
+  }, [sliderRef]);
+
+  const scrollSlider = (dir) => {
+    if (!sliderRef) return;
+    const amount = sliderRef.clientWidth * 0.8;
+    sliderRef.scrollBy({ left: dir * amount, behavior: "smooth" });
+  };
 
   const featured = useMemo(() => {
     if (!courses) return [];
@@ -496,9 +647,9 @@ export default function Home() {
         <div className="hero-blob" aria-hidden="true" />
         <div className="wrap hero-grid">
           <div className="hero-copy">
-            <p className="eyebrow">Fast-track your medical career with</p>
+            <p className="eyebrow">Start Your Professional Medical Learning Journey</p>
             <h1 className="hero-title">
-              Your Trusted Platform for Online Medical Courses & Professional Upskilling
+              Online Medical Courses for Doctors – Fellowship, PG Diploma & Certificate Programs
             </h1>
             <p className="hero-lede">
               Online certificate, PG Diploma and fellowship programs for doctors across medicine, surgery, radiology and obstetrics — combining advanced medical education with live clinical mentorship.
@@ -546,7 +697,7 @@ export default function Home() {
           <div className="hero-form-card">
             <div className="hero-form-head">
               <p className="hero-form-eyebrow">⚡ PRIORITY 2026 BATCH APPLICATION</p>
-              <h2>Apply for Clinical Fellowship</h2>
+              <h2>Advance Your Medical Career with Clinical Fellowship Programs</h2>
               <p className="hero-form-sub">
                 Get full clinical curriculum & hospital slots on WhatsApp
               </p>
@@ -579,7 +730,7 @@ export default function Home() {
                   <ShieldCheck size={18} style={{ marginRight: 8, verticalAlign: "-3px" }} />
                   Accreditation
                 </p>
-                <h2>Globally recognised CPD & ACTD-aligned certification</h2>
+                <h2>CPD & ACTD-Aligned Medical Certification Programs</h2>
               </div>
 
               <div className="accred-single-row">
@@ -618,7 +769,7 @@ export default function Home() {
             <div className="wrap">
               <div className="section-head section-head-center">
                 <p className="eyebrow eyebrow-sm">Our programs</p>
-                <h2>Advance your career with programs built for practising doctors</h2>
+                <h2>Explore Medical Fellowship, PG Diploma & Certificate Courses for Doctors</h2>
               </div>
 
               <div className="course-box">
@@ -646,7 +797,7 @@ export default function Home() {
             <div className="wrap">
               <div className="section-head section-head-center">
                 <p className="eyebrow eyebrow-sm">What to expect</p>
-                <h2>A complete learning experience for working doctors</h2>
+                <h2>A Complete Learning Experience for Practising Doctors</h2>
                 <p className="muted section-sub">
                   Expert guidance, flexible learning and clinical
                   training, all built around your existing practice.
@@ -670,7 +821,7 @@ export default function Home() {
             <div className="wrap">
               <div className="section-head section-head-center">
                 <p className="eyebrow eyebrow-sm">Our faculty</p>
-                <h2>Learn from practising specialists</h2>
+                <h2>Learn from Experienced Practising Medical Specialists</h2>
               </div>
 
               {faculty === null ? (
@@ -691,12 +842,65 @@ export default function Home() {
             </div>
           </section>
 
+          {/* ---------- REVIEWS (Instagram reels slider) ---------- */}
+          <section className="section reviews-section">
+            <div className="wrap">
+              <div className="section-head section-head-center">
+                <p className="eyebrow eyebrow-sm">Student reviews</p>
+                <h2>What Doctors Say About Their Learning Experience</h2>
+              </div>
+
+              <div className="review-slider-wrap">
+                <div
+                  className="review-slider"
+                  ref={setSliderRef}
+                  onScroll={updateScrollButtons}
+                >
+                  {REVIEW_REELS.map((url) => (
+                    <div className="review-card" key={url}>
+                      <div className="review-card-inner">
+                        <blockquote
+                          className="instagram-media"
+                          data-instgrm-permalink={`${url}?utm_source=ig_embed&utm_campaign=loading`}
+                          data-instgrm-version="14"
+                        >
+                          <a href={url} target="_blank" rel="noopener noreferrer">
+                            View this reel on Instagram
+                          </a>
+                        </blockquote>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="review-nav">
+                  <button
+                    type="button"
+                    onClick={() => scrollSlider(-1)}
+                    disabled={!canScrollLeft}
+                    aria-label="Previous reviews"
+                  >
+                    <ArrowRight size={18} style={{ transform: "rotate(180deg)" }} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => scrollSlider(1)}
+                    disabled={!canScrollRight}
+                    aria-label="Next reviews"
+                  >
+                    <ArrowRight size={18} />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
           {/* ---------- LATEST BLOGS ---------- */}
           <section className="section">
             <div className="wrap">
               <div className="section-head section-head-center">
                 <p className="eyebrow eyebrow-sm">Latest Insights</p>
-                <h2>Medical Blogs & Articles</h2>
+                <h2>Medical Blogs and Clinical Learning Resources</h2>
               </div>
 
               {!blogs && !blogError && (

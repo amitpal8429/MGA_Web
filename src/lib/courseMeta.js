@@ -1,19 +1,4 @@
-// src/lib/courseMeta.js
-// Har course slug ke liye manual SEO title & description + overview.
-// Yahan entry na ho to component apne aap course.name/description se bana lega (fallback).
-//
-// IMPORTANT: Ek slug sirf EK baar likhna. Same key do baar ho to neeche wali
-// entry upar wali ko overwrite kar deti hai.
-//
-// Title: ~55-60 characters ke andar rakhna best hai (Google truncate kar deta hai zyada lamba).
-// Description: ~120-160 characters ideal.
-// Overview: Sheet ka "Overview content" column — meta overview ke roop mein
-//           CourseDetail.jsx mein seoOverview ke baad API fallback se pehle use hota hai.
 
-// ---------------------------------------------------------------------------
-// Helper: strip "MGA" / "Medical Global Academy" from a title string.
-// Handles brand at start, end, or middle, with any common separator.
-// ---------------------------------------------------------------------------
 export function cleanTitle(title) {
   if (!title) return title;
 
@@ -2254,6 +2239,31 @@ const COURSE_META = {
       "Join a 12-month Fellowship in Cosmetic Gynaecology for doctors with online and hybrid learning options and mentorship from practising faculty.",
     overview:
       "The fellowship in Cosmetic Gynaecology at medical global academy (MGA) is a 12-month programme for MBBS doctors seeking structured learning in aesthetic, functional and reconstructive gynaecology. This cosmetic gynecology fellowship focuses on patient assessment, treatment planning, procedural safety and evidence-based care.\n\nThe 24-module curriculum covers vulvovaginal anatomy, patient assessment, sexual health, vulvar conditions and women's intimate health. It also introduces surgical approaches such as labiaplasty and vaginoplasty, along with non-surgical aesthetic treatments, energy-based devices, injectable techniques, regenerative approaches and complication management. Other topics include pelvic floor health, menopause-related concerns, postpartum care, informed consent and ethical practice.\n\nThe programme includes self-paced online modules, 2–3 live online classes each month, recorded sessions, faculty discussions and Q&A support. Participants also receive e-books, study materials and one-year mentorship. Workshops include case-based learning and simulations. A final assessment and MCQ-based examination form part of the programme. Contact MGA to confirm access arrangements for all 24 modules, as the first four are currently unlocked.\n\nMGA offers Online and Hybrid learning options.",
+  },
+
+  // ============================================================
+  // NEW FELLOWSHIPS - BATCH 3 (overview content added)
+  // ============================================================
+  "fellowship-in-dentistry": {
+    title: "Fellowship in Dentistry | 12-Month Program",
+    description:
+      "Join a 12-month Fellowship in Dentistry for BDS and MDS dentists with online and hybrid learning options and faculty mentorship.",
+    overview:
+      "The fellowship in dentistry at medical global academy (MGA) is a 12-month programme for BDS and MDS doctors seeking advanced learning in different areas of dental care. It combines structured online education with an additional clinical training option for doctors who choose the Hybrid Mode.\n\nThe 12-module curriculum covers advanced clinical diagnosis, treatment planning, periodontics, implantology and endodontics. It also includes paediatric dentistry, orthodontics, oral and maxillofacial surgery, aesthetic dentistry and smile design. Other subjects include digital dentistry, oral pathology, oral medicine, geriatric dentistry, forensic odontology, research methods and dental practice management.\n\nThe learning format includes self-paced online modules, 2–3 live online classes each month, recorded sessions, faculty discussions and Q&A support. Participants also receive e-books, study materials and one-year mentorship from practising faculty. Workshops include learning based on real dental cases. A final assessment and MCQ-based examination form part of the programme. Contact MGA to confirm access arrangements for all 12 modules, as the first four are currently unlocked.\n\nMGA offers Online and Hybrid learning options. clinical training at partner dental clinics and hospitals is available only with the Hybrid Mode.This option includes practical clinical learning opportunities. Contact MGA to confirm the training centre, duration, supervision and participation format before enrolment.\n\nBDS doctors must have 1–2 years of post-qualification clinical experience and valid dental registration. MDS doctors can apply without a minimum experience requirement, subject to applicable registration requirements.\n\nContact MGA to check your eligibility, compare Online and Hybrid options and get the latest programme and fee details.",
+  },
+  "fellowship-in-diabetes-mellitus": {
+    title: "Fellowship in Diabetes Mellitus | 12-Month Program",
+    description:
+      "Join a 12-month Fellowship in Diabetes Mellitus for MBBS doctors with online and hybrid learning, faculty mentorship and CPD & ACTD-aligned certification.",
+    overview:
+      "The Fellowship in Diabetes Mellitus at Medical Global Academy (MGA) is a 12-month programme for MBBS doctors seeking advanced training in diabetes diagnosis, treatment and long-term care. This online fellowship in diabetes mellitus offers flexible learning through online modules, faculty-led sessions and clinical training in Hybrid Mode.\n\nThe 24-module curriculum covers diabetes pathophysiology, clinical diagnosis, glycemic assessment, continuous glucose monitoring (CGM), modern diabetes medicines and insulin therapy. It includes diabetes technology, obesity, nutrition, lifestyle medicine and diabetic emergencies. Doctors study diabetic kidney disease, retinopathy, neuropathy, diabetic foot complications, diabetes in pregnancy, paediatric diabetes, inpatient care and precision medicine.\n\nLearning includes self-paced modules, 2–3 live online classes each month, recorded sessions, faculty discussions, Q&A, e-books and study materials. Participants receive one-year mentorship. Workshops use real-patient case simulations, followed by a final assessment and MCQ-based examination. The first four modules are unlocked; contact MGA to confirm the access schedule for the remaining modules.\n\nMGA offers Online and Hybrid options. Clinical training at diabetes hospitals and care centres is available only with Hybrid Mode; Online Mode does not include clinical training. Contact MGA to confirm the training centre, schedule and practical participation format.\n\nMBBS doctors with at least one year of post-qualification clinical experience and valid NMC or State Medical Council registration can apply. International applicants should confirm registration requirements with MGA.\n\nContact MGA to check your eligibility, compare learning options and get the latest programme and fee details.",
+  },
+  "fellowship-in-cardiovascular": {
+    title: "Fellowship in Cardiovascular | 12-Month Program",
+    description:
+      "Join a 12-month Fellowship in Cardiovascular for MBBS doctors with online and hybrid learning, faculty mentorship and CPD & ACTD-aligned certification.",
+    overview:
+      "The Fellowship in Cardiovascular at Medical Global Academy (MGA) is a 12-month programme for MBBS doctors seeking structured learning in clinical cardiology and cardiovascular medicine. This cardiovascular course combines flexible online learning, expert-led sessions and case-based discussions, with additional clinical training available through Hybrid Mode.\n\nThe nine-module curriculum covers clinical cardiology, coronary artery disease (CAD), acute coronary syndrome (ACS), heart failure, cardiomyopathies, arrhythmias and electrophysiology. It also explores valvular heart disease, preventive and integrative cardiology, cardiovascular imaging and diagnostics, clinical research, cardiovascular emergencies and intensive care.\n\nThe learning format includes self-paced modules, 2–3 live online classes each month, recorded sessions, faculty discussions and Q&A support. Learn from experienced cardiologists and vascular specialists through expert-led sessions and cardiovascular case discussions. You also receive e-books, study materials and one-year mentorship from practising faculty. The programme includes a final assessment and MCQ-based examination. The first four modules are unlocked; contact MGA to confirm the access schedule for the remaining modules.\n\nMGA offers Online and Hybrid learning options. Clinical training at partner hospitals and cardiovascular units is available only in Hybrid Mode. Online Mode does not include clinical training. Contact MGA to confirm the training centre, schedule, supervision and practical participation details. The programme lists CPD-aligned and ACTD-aligned certification on successful completion.\n\nMBBS doctors with at least one year of post-qualification clinical experience and valid NMC or State Medical Council registration can apply. International applicants should confirm their registration and admission requirements with MGA.\n\nContact MGA to check your eligibility, compare Online and Hybrid options, and get the latest programme and fee details.\n\nadd",
   },
 
   // ============================================================

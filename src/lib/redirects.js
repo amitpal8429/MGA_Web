@@ -52,10 +52,14 @@ const REDIRECTS = {
   "certificate": "courses/certificate",
   "category/certificate": "courses/certificate",
 
+  /* Category PG diploma (NEW) */
+  "category/pg-diploma": "courses/pg-diploma",
+
   /* Static pages */
   "about1": "about",
   "blogs": "blog",
   "terms-condition": "terms",
+  "refund-policy": "refund",
 
   /* Junk / extra URLs -> home */
   "google": "",
@@ -153,7 +157,8 @@ const REDIRECTS = {
   "how-is-ai-changing-the-curriculum-of-a-dermatology-fellowship": "blog/how-is-ai-changing-the-curriculum-of-a-dermatology-fellowship",
   "best-career-paths-after-a-fellowship-in-emergency-medicine": "blog/best-career-paths-after-a-fellowship-in-emergency-medicine",
   "how-general-laparoscopic-surgery-change-the-patient-experience": "blog/how-general-laparoscopic-surgery-change-the-patient-experience",
-  "best-dermatology-courses-for-medical-students-in-2026": "blog/best-dermatology-courses-for-medical-students-in-2026",
+  "best-dermatology-courses-for-medical-students-in-2026": "blog/dermatology-courses",
+  "blog/best-dermatology-courses-for-medical-students-in-2026": "blog/dermatology-courses",
   "fellowship-in-pediatric-dermatology-help-you-start-your-own-clinic": "blog/fellowship-in-pediatric-dermatology-help-you-start-your-own-clinic",
   "pg-diploma-in-dermatology-after-mbbs": "blog/pg-diploma-in-dermatology-after-mbbs",
   "career-options-after-a-fellowship-in-reproductive-medicine": "blog/career-options-after-a-fellowship-in-reproductive-medicine",
@@ -185,6 +190,10 @@ const REDIRECTS = {
   "highest-paying-doctors-in-india": "blog/highest-paying-doctors-in-india",
   "fellowship-in-pediatric-opportunities-in-government-private-sector": "blog/fellowship-in-pediatric-opportunities-in-government-private-sector",
   "the-importance-of-fellowship-in-interventional-cardiology": "blog/the-importance-of-fellowship-in-interventional-cardiology",
+
+  /* NEW: cancer care capacity blog redirect */
+  "blog/cancer-care-capacity-in-india": "blog/cancer-care-capacity-india-infrastructure-gaps",
+  "cancer-care-capacity-in-india": "blog/cancer-care-capacity-india-infrastructure-gaps",
 
   /* Blog ke purane / galat URL (sheet se) */
   "blog/cancer-screening-guidelines-india": "blog/cancer-screening-guidelines",

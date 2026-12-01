@@ -30,7 +30,22 @@ const RAW_BLOG_META = {
     "image": null,
   
   },
-
+    "ms-in-cardiology-after-mbbs": {
+    "h1": "MS in Cardiology After MBBS: Pathways, Alternatives & Career Options",
+    "keywords": "ms in cardiology after mbbs",
+    "title": "MS in Cardiology After MBBS: Pathways & Career Options",
+    "canonical": "ms-in-cardiology-after-mbbs",
+    "description": "Explore MS in Cardiology after MBBS, including available pathways, alternative courses, eligibility, and career opportunities for aspiring doctors",
+    "image": null,
+  },
+  "pg-diploma-in-ophthalmology": {
+    "h1": "PG Diploma in Ophthalmology (Online): Curriculum, Eligibility & Fees",
+    "keywords": "pg diploma in ophthalmology",
+    "title": "PG Diploma in Ophthalmology (Online) | CPD Accredited",
+    "canonical": "pg-diploma-in-ophthalmology",
+    "description": "Online PG Diploma in Ophthalmology for post-MBBS doctors. Live classes, 1-year mentorship, UK CPD accredited. Apply for the next batch.",
+    "image": null,
+  },
 
     "orthopedic-surgeon-after-mbbs": {
     "h1": "How to Become an Orthopedic Surgeon After MBBS: Complete Career",
@@ -511,6 +526,18 @@ const RAW_BLOG_META = {
     "image": "https://medicalglobalacademy.com/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-07-at-4.13.22-PM.jpeg",
  
   },
+
+
+  "dermatology-courses": {
+    "h1": "Dermatology Courses: Types, Duration, Fees & How to Choose",
+    "keywords": "dermatology courses",
+    "title": "Dermatology Courses: Types, Fees & Duration Guide",
+    "canonical": "dermatology-courses",
+    "description": "Explore dermatology courses for doctors, including types, duration, fees, eligibility and career opportunities. Learn how to choose the right course.",
+    "image": null,
+  },
+
+
   "higher-studies-after-mbbs": {
     "h1": "Higher Studies After MBBS: MD, MS, DNB, PG Diploma, Fellowship and Non-Clinical Options Compared (2026)",
     "keywords": "higher studies after mbbs",
@@ -882,12 +909,12 @@ const RAW_BLOG_META = {
    
   },
   "pg-diploma-in-dermatology-after-mbbs": {
-    "h1": "PG Diploma in Dermatology After MBBS: Clinical Skills Every Doctor Should Learn",
+    "h1": "PG Diploma in Dermatology After MBBS: Eligibility, Curriculum & Career Path",
     "keywords": "PG Diploma in Dermatology After MBBS",
-    "title": "PG Diploma in Dermatology After MBBS | Clinical Skills for Doctors",
+    "title": "PG Diploma in Dermatology After MBBS: Career Guide ",
     "canonical": "pg-diploma-in-dermatology-after-mbbs",
-    "description": "PG Diploma in Dermatology after MBBS—clinical training in acne, eczema, fungal infections and skin procedures doctors need for confident dermatology care.",
-    "image": "https://medicalglobalacademy.com/wp-content/uploads/2026/03/pg-diploma-in-dermatology-mbbs.jpeg",
+    "description": "Explore PG Diploma in Dermatology After MBBS, including eligibility, course curriculum, key skills and career opportunities for medical graduates. ",
+    "image": "https://medicalglobalacademy.com/wp-content/uploads/2026/03/Dermatology-Diploma-Career-Guide.webp",
 
   },
   "career-options-after-a-fellowship-in-reproductive-medicine": {

@@ -27,7 +27,7 @@ const WHATSAPP_NUMBER = "919310027474";
 const buildWhatsappUrl = (text) =>
   `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(text)}`;
 
-const AD_MESSAGE = "Hi, I saw your ad and want to get more details.";
+const AD_MESSAGE = "Hi,😊🩺 I saw your ad and want to get more details. 😊🩺";
 const AD_HERO_URL = buildWhatsappUrl(AD_MESSAGE);
 const waCourseUrl = (courseName) =>
   buildWhatsappUrl(`${AD_MESSAGE} Course: ${courseName}`);
