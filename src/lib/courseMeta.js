@@ -40,6 +40,22 @@ const COURSE_META = {
     overview:
       "This certificate course in gynaecology and obstetrics gives learners a structured, self-paced route to build practical clinical skills. The Certificate in Gynaecology and Obstetrics from Medical Global Academy (MGA) is a 6-month professional skill-development program designed for MBBS doctors who want focused training in women's health and obstetric care. The curriculum covers antenatal care, normal and high-risk pregnancy, labour and delivery, obstetric emergencies, postnatal care, common gynaecological disorders, menstrual disorders, infertility basics, contraception and family planning, menopause, and gynaecological infections. The program emphasizes structured clinical reasoning, early diagnosis, safe management, and timely referral in OPD, hospital and community settings. This certificate is a professional skill-development course and is not a government postgraduate medical degree, NEET-based PG residency, or regular 2-year medical college seat.",
   },
+
+  "fellowship-in-cancer-genomics": {
+    title: "Fellowship in Cancer Genomics | 12-Month Program",
+    description:
+      "Join a 12-month Fellowship in Cancer Genomics for doctors with online learning, expert faculty and CPD-aligned certification.",
+    overview:
+      "",
+  },
+  "fellowship-in-maternal-critical-care": {
+    title: "Fellowship in Maternal Critical Care | 12-Month Program",
+    description:
+      "Join a 12-month Fellowship in Maternal Critical Care for doctors with online learning, expert faculty and CPD-aligned certification.",
+    overview:
+      "",
+  },
+
   "certificate-in-rheumatology": {
     title: "Online Certificate in Rheumatology for Practising Doctors",
     description:

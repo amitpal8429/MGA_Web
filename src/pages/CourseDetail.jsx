@@ -22,12 +22,11 @@ import {
 import { useCart } from "../context/CartContext";
 import { fetchCourseDetails } from "../lib/api";
 import { getRedirectSlug, getAliasSlug } from "../lib/redirects";
-import { getCourseMeta, cleanTitle } from "../lib/courseMeta";
-import { getCourseSeo } from "../lib/courseSeo"; // <-- Note: If you made courseSeoAll.js, change this to import { getCourseSeo } from "../lib/courseSeoAll";
+import { cleanTitle } from "../lib/courseHelpers";
+import { loadCourseData } from "../lib/courseData";
 import { getImageAlt } from "../lib/courseAlt";
-import { COURSE_OVERVIEWS } from "../lib/courseOverviews";
-import CourseImage from "../components/CourseImage";
 import { DetailSkeleton } from "../components/Skeletons";
+import CourseImage from "../components/CourseImage";
 import ErrorState from "../components/ErrorState";
 import Faq, { getFaqsForSlug } from "../components/Faq";
 import LeadForm from "../components/LeadForm";
@@ -49,8 +48,6 @@ import {
   cleanText,
   typeClass,
 } from "../lib/format";
-
-
 
 /* =========================================================
    HANDS-ON FILTER
@@ -377,6 +374,8 @@ export default function CourseDetail() {
   const fetchSlug = getAliasSlug(slug) || slug;
 
   const [course, setCourse] = useState(null);
+  /* Per-course static data (meta, seo, overview): sirf is course ka JSON load hota hai */
+  const [staticData, setStaticData] = useState(null);
   const [error, setError] = useState(null);
   const [openModule, setOpenModule] = useState(0);
   const [showVideo, setShowVideo] = useState(false);
@@ -403,7 +402,7 @@ export default function CourseDetail() {
   const updatePayer = (field) => (e) =>
     setPayer((prev) => ({ ...prev, [field]: e.target.value }));
 
-  /* FETCH COURSE */
+  /* FETCH COURSE + STATIC DATA (parallel) */
 
   useEffect(() => {
     if (redirectSlug) return undefined;
@@ -411,6 +410,7 @@ export default function CourseDetail() {
     let cancelled = false;
 
     setCourse(null);
+    setStaticData(null);
     setError(null);
     setOpenModule(0);
     setCartMode("online");
@@ -429,10 +429,11 @@ export default function CourseDetail() {
     setPromoClaim(saved.claim);
     setAppliedPromo(saved.applied);
 
-    loadCourse(fetchSlug)
-      .then((found) => {
+    Promise.all([loadCourse(fetchSlug), loadCourseData(slug)])
+      .then(([found, data]) => {
         if (cancelled) return;
         setCourse(found);
+        setStaticData(data);
       })
       .catch((e) => {
         if (cancelled) return;
@@ -507,7 +508,7 @@ export default function CourseDetail() {
     );
   }
 
-  if (!course) {
+  if (!course || !staticData) {
     return <DetailSkeleton />;
   }
 
@@ -520,9 +521,9 @@ export default function CourseDetail() {
   const duration = formatDuration(course.duration);
   const start = formatStartDate(course.start_date); // eslint-disable-line no-unused-vars
 
-  const manualMeta = getCourseMeta(slug);
-
-  const seo = getCourseSeo(slug);
+  /* Static data (ab JSON se aata hai, pehle JS import se) */
+  const manualMeta = staticData.meta ?? null;
+  const seo = staticData.seo ?? null;
 
   /* IMAGE ALT: seo sheet -> API field -> course name */
   const imageAlt = getImageAlt(course, seo);
@@ -723,7 +724,7 @@ export default function CourseDetail() {
   const seoOverview =
     typeof seo?.overview === "string" && seo.overview.trim()
       ? cleanText(seo.overview)
-      : cleanText(COURSE_OVERVIEWS[slug] || manualMeta?.overview || "");
+      : cleanText(staticData.overview || manualMeta?.overview || "");
 
   const baseOverview = stripHandsOnSentences(
     seoOverview || cleanText(course.description)

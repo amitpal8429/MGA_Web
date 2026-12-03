@@ -1,6 +1,8 @@
+
 User-agent: *
 Allow: /
 Disallow: /wp-admin/
 Allow: /wp-admin/admin-ajax.php
+Disallow: /feed/
 
 Sitemap: https://medicalglobalacademy.com/sitemap_index.xml

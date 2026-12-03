@@ -1,12 +1,14 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { fetchPostBySlug } from "../lib/api";
 import { getBlogMeta, cleanTitle } from "../lib/blogMeta";
+import { extractFaqsFromHtml } from "../lib/extractFaqs";
 import BlogPostSchema from "../components/BlogPostSchema";
 import BreadcrumbSchema from "../components/BreadcrumbSchema";
 import ImageObjectSchema from "../components/ImageObjectSchema";
 import MetaDescription from "../components/MetaDescription";
+import BlogFaqSchema from "../components/BlogFaqSchema";
 
 const SITE_URL = "https://medicalglobalacademy.com";
 
@@ -26,13 +28,9 @@ function stripHtml(html) {
 function safeTitle(text) {
   if (!text) return "";
   return text
-
     .replace(/[\|\-–—:•]\s*(MGA|Medical\s*Global\s*Academy)\s*$/i, "")
-   
     .replace(/^\s*(MGA|Medical\s*Global\s*Academy)\s*[\|\-–—:•]\s*/i, "")
-   
     .replace(/\b(MGA|Medical\s*Global\s*Academy)\b/gi, "")
-    
     .replace(/\s{2,}/g, " ")
     .replace(/^[\|\-–—:•\s]+|[\|\-–—:•\s]+$/g, "")
     .trim();
@@ -64,11 +62,19 @@ export default function BlogDetail() {
         if (!data) setError("notfound");
         else setPost(data);
       })
-      .catch((e) => !cancelled && setError(e.message));
+      .catch((e) => {
+        if (!cancelled) setError(e.message);
+      });
     return () => {
       cancelled = true;
     };
   }, [slug]);
+
+  // Hooks hamesha early return se pehle hone chahiye
+  const faqs = useMemo(
+    () => extractFaqsFromHtml(post?.content?.rendered),
+    [post]
+  );
 
   if (error === "notfound")
     return (
@@ -80,17 +86,17 @@ export default function BlogDetail() {
     return <p className="detail-status">Could not load article: {error}</p>;
   if (!post) return <p className="detail-status">Loading…</p>;
 
-
   const manualMeta = getBlogMeta(slug);
 
   const wpImage = post._embedded?.["wp:featuredmedia"]?.[0]?.source_url;
-  const wpTitle = decodeEntities(post.title.rendered);
+  const wpTitle = decodeEntities(post.title?.rendered);
 
   const h1 = manualMeta?.h1 || wpTitle;
   const image = manualMeta?.image || wpImage;
 
+  // Pehle manual title, warna WordPress title ko clean karke use karo
   const metaTitle = safeTitle(
-    manualMeta?.title ? manualMeta.title : cleanTitle(wpTitle) || wpTitle
+    manualMeta?.title || cleanTitle(wpTitle) || wpTitle
   );
 
   const metaDescription =
@@ -100,16 +106,17 @@ export default function BlogDetail() {
   const keywords = manualMeta?.keywords || "";
   const tags = manualMeta?.tags?.length ? manualMeta.tags : [];
 
-  // Publish / modified dates
   const publishedDate = formatPostDate(post.date);
   const publishedISO = post.date_gmt ? `${post.date_gmt}Z` : post.date;
-  const modifiedISO = post.modified_gmt ? `${post.modified_gmt}Z` : post.modified;
+  const modifiedISO = post.modified_gmt
+    ? `${post.modified_gmt}Z`
+    : post.modified;
 
   return (
     <article className="detail-article">
       <Helmet>
         <title>{metaTitle}</title>
- 
+
         {keywords && <meta name="keywords" content={keywords} />}
         <link rel="canonical" href={canonicalUrl} />
         <meta name="robots" content="index, follow" />
@@ -134,7 +141,6 @@ export default function BlogDetail() {
 
       <MetaDescription content={metaDescription} />
 
-    
       <BlogPostSchema
         title={h1}
         description={metaDescription}
@@ -155,6 +161,7 @@ export default function BlogDetail() {
         caption={h1}
         pageUrl={canonicalUrl}
       />
+      <BlogFaqSchema faqs={faqs} />
 
       <div className="container">
         <Link to="/blog">← Back to blog</Link>
@@ -171,7 +178,7 @@ export default function BlogDetail() {
 
         <div
           className="content"
-          dangerouslySetInnerHTML={{ __html: post.content.rendered }}
+          dangerouslySetInnerHTML={{ __html: post.content?.rendered || "" }}
         />
 
         {tags.length > 0 && (

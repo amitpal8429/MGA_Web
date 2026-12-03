@@ -38,6 +38,40 @@ const REDIRECTS = {
   "fellowship-in-gynecologic-oncology": "fellowship-in-gynaecologic-oncology",
   "fellowship-in-hematology-oncology": "fellowship-in-hemato-oncology",
 
+  /* ===== NEW (3-12-2026): /courses/<slug> -> /<slug> course detail pages ===== */
+  "courses/fellowship-in-dermatosurgery": "fellowship-in-dermatosurgery",
+  "courses/fellowship-in-heart-failure-management": "fellowship-in-heart-failure-management",
+  "courses/fellowship-in-cardiac-rehabilitation": "fellowship-in-cardiac-rehabilitation",
+  "all-courses": "courses",
+  "courses/fellowship-in-stereotactic-radiosurgery": "fellowship-in-stereotactic-radiosurgery",
+  "courses/fellowship-in-cardiometabolic-medicine": "fellowship-in-cardiometabolic-medicine",
+  "courses/fellowship-in-aesthetic-dentistry-surgery": "fellowship-in-aesthetic-dentistry-surgery",
+  "courses/fellowship-in-minimally-invasive-cardiac-surgery": "fellowship-in-minimally-invasive-cardiac-surgery",
+  "courses/fellowship-in-cardiogenic-shock-management": "fellowship-in-cardiogenic-shock-management",
+  "courses/fellowship-in-functional-endoscopic-sinus-surgery-fess": "fellowship-in-functional-endoscopic-sinus-surgery-fess",
+  "courses/fellowship-in-endoscopy": "fellowship-in-endoscopy",
+  "courses/fellowship-in-trauma-surgery": "fellowship-in-trauma-surgery",
+  "courses/fellowship-in-autoimmune-cardiovascular-diseases": "fellowship-in-autoimmune-cardiovascular-diseases",
+  "courses/fellowship-in-geriatric-cardiology": "fellowship-in-geriatric-cardiology",
+  "courses/fellowship-in-lifestyle-cardiology": "fellowship-in-lifestyle-cardiology",
+  "courses/fellowship-in-pulmonary-hypertension": "fellowship-in-pulmonary-hypertension",
+  "courses/fellowship-in-digital-cardiology": "fellowship-in-digital-cardiology",
+  "courses/fellowship-in-pediatric-surgery": "fellowship-in-pediatric-surgery",
+  "courses/fellowship-in-coronary-imaging": "fellowship-in-coronary-imaging",
+  "courses/fellowship-in-laparoscopy": "fellowship-in-laparoscopy",
+  "courses/fellowship-in-cardio-diabetology": "fellowship-in-cardio-diabetology",
+  "courses/fellowship-in-telecardiology": "fellowship-in-telecardiology",
+  "courses/fellowship-in-pathology": "fellowship-in-pathology",
+  "courses/fellowship-in-neonatal-cardiology": "fellowship-in-neonatal-cardiology",
+  "courses/fellowship-in-tavi-tavr": "fellowship-in-tavi-tavr",
+  "courses/fellowship-in-cardiovascular-genetics": "fellowship-in-cardiovascular-genetics",
+  "courses/fellowship-in-cardiac-ct": "fellowship-in-cardiac-ct",
+  "courses/fellowship-in-ambulatory-cardiology": "fellowship-in-ambulatory-cardiology",
+  "courses/fellowship-in-spine-surgery": "fellowship-in-spine-surgery",
+  "courses/fellowship-in-oral-and-maxillofacial-surgery": "fellowship-in-oral-and-maxillofacial-surgery",
+  "courses/fellowship-in-cardiothoracic-surgery": "fellowship-in-cardiothoracic-surgery",
+  "courses/fellowship-in-cardiac-surgery": "fellowship-in-cardiac-surgery",
+
   /* ===== NEW: sheet se (purane / galat URL -> sahi URL) ===== */
 
   /* Course pages */
@@ -67,6 +101,9 @@ const REDIRECTS = {
   "49226-2": "",
 
   /* ===== Existing: blog redirects ===== */
+  "what-to-do-after-mbbs-in-india": "blog/what-to-do-after-mbbs",
+  "blog/what-to-do-after-mbbs-in-india": "blog/what-to-do-after-mbbs",
+
   "types-of-genetic-testing": "blog/genetic-testing",
   "blog/types-of-genetic-testing": "blog/genetic-testing",
   "congenital-heart-disease": "blog/congenital-heart-disease-types",
@@ -153,6 +190,8 @@ const REDIRECTS = {
   "online-medical-courses-in-india": "blog/online-medical-courses-in-india",
   "online-medical-course-with-certificate": "blog/online-medical-course-with-certificate",
   "online-medical-course-options": "blog/online-medical-course-options",
+  "online-medical-courses-for-doctors": "blog/online-medical-course-options",
+  "blog/online-medical-courses-for-doctors": "blog/online-medical-course-options",
   "what-are-the-top-requirements-for-a-fellowship-in-paediatric-medicine": "blog/what-are-the-top-requirements-for-a-fellowship-in-paediatric-medicine",
   "how-is-ai-changing-the-curriculum-of-a-dermatology-fellowship": "blog/how-is-ai-changing-the-curriculum-of-a-dermatology-fellowship",
   "best-career-paths-after-a-fellowship-in-emergency-medicine": "blog/best-career-paths-after-a-fellowship-in-emergency-medicine",
@@ -190,6 +229,10 @@ const REDIRECTS = {
   "highest-paying-doctors-in-india": "blog/highest-paying-doctors-in-india",
   "fellowship-in-pediatric-opportunities-in-government-private-sector": "blog/fellowship-in-pediatric-opportunities-in-government-private-sector",
   "the-importance-of-fellowship-in-interventional-cardiology": "blog/the-importance-of-fellowship-in-interventional-cardiology",
+
+  /* NEW: laser proctology blog redirect */
+  "blog/laser-proctology-procedures": "blog/laser-proctology-procedures-a-complete-guide-for-doctors",
+  "laser-proctology-procedures": "blog/laser-proctology-procedures-a-complete-guide-for-doctors",
 
   /* NEW: cancer care capacity blog redirect */
   "blog/cancer-care-capacity-in-india": "blog/cancer-care-capacity-india-infrastructure-gaps",
