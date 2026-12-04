@@ -1,11 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import {
-  Link,
-  Navigate,
-  useNavigate,
-  useParams,
-  useSearchParams,
-} from "react-router-dom";
+import { Link, Navigate, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { Search } from "lucide-react";
 import { fetchCourseList } from "../lib/api";
@@ -13,53 +7,29 @@ import { toSlug } from "../lib/programs";
 import CourseCard from "../components/CourseCard";
 import { CourseGridSkeleton } from "../components/Skeletons";
 import ErrorState from "../components/ErrorState";
-import NotFound from "./NotFound";
 
 const SITE_URL = "https://medicalglobalacademy.com";
+
+/* "Pain Management " -> "pain management" (URL ke slug ke saath match karne ke liye) */
+const keywordOf = (text) => {
+  const t = String(text || "").trim();
+  return t ? toSlug(t).replace(/-/g, " ") : "";
+};
 
 export default function Courses() {
   const { type: typeSlug = "" } = useParams();
   const navigate = useNavigate();
+  const [params, setParams] = useSearchParams();
   const [courses, setCourses] = useState(null);
   const [error, setError] = useState(null);
   const [tick, setTick] = useState(0);
-  const [params, setParams] = useSearchParams();
 
   const urlQuery = params.get("q") || "";
   const legacyType = params.get("type") || ""; // purana ?type=Certificate
   const legacyCategory = params.get("category") || ""; // purana ?category=Nephrology
 
   const [searchText, setSearchText] = useState(urlQuery);
-  const pushedRef = useRef(urlQuery);
-
-  /* Search text ko debounce karke ?q= mein likhna */
-  useEffect(() => {
-    if (searchText === pushedRef.current) return undefined;
-
-    const t = setTimeout(() => {
-      pushedRef.current = searchText;
-
-      setParams(
-        (prev) => {
-          const next = new URLSearchParams(prev);
-          if (searchText) next.set("q", searchText);
-          else next.delete("q");
-          return next;
-        },
-        { replace: true }
-      );
-    }, 250);
-
-    return () => clearTimeout(t);
-  }, [searchText]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  /* Browser back/forward par URL ka q, input mein bhi aaye */
-  useEffect(() => {
-    if (urlQuery !== pushedRef.current) {
-      pushedRef.current = urlQuery;
-      setSearchText(urlQuery);
-    }
-  }, [urlQuery]);
+  const syncedRef = useRef(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -67,8 +37,7 @@ export default function Courses() {
 
     fetchCourseList()
       .then((data) => {
-        if (cancelled) return;
-        setCourses(Array.isArray(data) ? data : []);
+        if (!cancelled) setCourses(Array.isArray(data) ? data : []);
       })
       .catch((e) => {
         if (!cancelled) setError(e.message);
@@ -104,9 +73,94 @@ export default function Courses() {
     return categories.find((c) => toSlug(c) === wanted) || "";
   }, [categories, typeSlug, activeType]);
 
+  /* /courses/<kuch> jo type ya category na ho, woh search keyword hai.
+     Data load hone ke baad hi pakka hota hai. */
+  const isKeywordPath =
+    Boolean(typeSlug) && courses !== null && !activeType && !activeCategory;
+
+  /* Jo search text abhi "route" se aana chahiye */
+  const routeQuery = isKeywordPath ? typeSlug.replace(/-/g, " ") : urlQuery;
+
+  /* Search ho rahi hai (type/category nahi chuna hua, par keyword hai) */
+  const isSearch = !activeType && !activeCategory && routeQuery !== "";
+
+  /* URL -> input: back/forward ya seedha link khulne par input bhi update ho */
+  useEffect(() => {
+    if (routeQuery === syncedRef.current) return;
+    syncedRef.current = routeQuery;
+    setSearchText(routeQuery);
+  }, [routeQuery]);
+
+  /* Input -> URL (debounced)
+     - type/category chuna ho: ?q= mein likho
+     - warna: /courses/<keyword> mein likho */
+  useEffect(() => {
+    if (courses === null) return undefined;
+
+    const t = setTimeout(() => {
+      if (activeType || activeCategory) {
+        if (searchText.trim() === urlQuery.trim()) return;
+
+        setParams(
+          (prev) => {
+            const next = new URLSearchParams(prev);
+            const q = searchText.trim();
+            if (q) next.set("q", q);
+            else next.delete("q");
+            return next;
+          },
+          { replace: true }
+        );
+        return;
+      }
+
+      const current = typeSlug ? typeSlug.replace(/-/g, " ") : "";
+      const target = keywordOf(searchText);
+      if (target === current) return;
+
+      navigate(target ? `/courses/${toSlug(target)}` : "/courses", {
+        replace: true,
+      });
+    }, 250);
+
+    return () => clearTimeout(t);
+  }, [
+    searchText,
+    courses,
+    activeType,
+    activeCategory,
+    typeSlug,
+    urlQuery,
+    navigate,
+    setParams,
+  ]);
+
+  /* Search keyword ko URL ke saath rakhna (type/category links ke liye) */
+  const searchQuery = () => {
+    const q = searchText.trim();
+    return q ? `?q=${encodeURIComponent(q)}` : "";
+  };
+
+  /* "All types" ka link: search ho to /courses/<keyword>, warna /courses */
+  const keywordPath = () => {
+    const k = keywordOf(searchText);
+    return k ? `/courses/${toSlug(k)}` : "/courses";
+  };
+
+  const typeHref = (typeName) =>
+    typeName ? `/courses/${toSlug(typeName)}${searchQuery()}` : keywordPath();
+
+  function updateCategory(value) {
+    if (!value) {
+      navigate(keywordPath(), { replace: true });
+      return;
+    }
+    navigate(`/courses/${toSlug(value)}${searchQuery()}`, { replace: true });
+  }
+
   const filtered = useMemo(() => {
     if (!courses) return [];
-    const q = searchText.trim().toLowerCase();
+    const q = (isSearch ? routeQuery : searchText).trim().toLowerCase();
 
     return courses.filter((c) => {
       if (activeType && (c.type || "").toLowerCase() !== activeType.toLowerCase()) {
@@ -121,28 +175,7 @@ export default function Courses() {
 
       return true;
     });
-  }, [courses, searchText, activeType, activeCategory]);
-
-  /* Search query (?q=) ko har link par saath rakhna */
-  const searchQuery = () => {
-    const next = new URLSearchParams();
-    if (searchText) next.set("q", searchText);
-    const s = next.toString();
-    return s ? `?${s}` : "";
-  };
-
-  /* Path banana: type ho to /courses/<type>, category ho to /courses/<category> */
-  const pathFor = (typeName = "", categoryName = "") => {
-    if (typeName) return `/courses/${toSlug(typeName)}`;
-    if (categoryName) return `/courses/${toSlug(categoryName)}`;
-    return "/courses";
-  };
-
-  const typeHref = (typeName) => `${pathFor(typeName)}${searchQuery()}`;
-
-  function updateCategory(value) {
-    navigate(`${pathFor("", value)}${searchQuery()}`, { replace: true });
-  }
+  }, [courses, searchText, routeQuery, isSearch, activeType, activeCategory]);
 
   /* Purana link: /courses?type=Certificate -> /courses/certificate */
   if (legacyType && !typeSlug) {
@@ -170,11 +203,6 @@ export default function Courses() {
     );
   }
 
-  /* Slug galat hai: na type mila na category (data load hone ke baad) */
-  if (typeSlug && courses !== null && !activeType && !activeCategory) {
-    return <NotFound />;
-  }
-
   const canonical = activeType
     ? `${SITE_URL}/courses/${toSlug(activeType)}`
     : activeCategory
@@ -185,12 +213,16 @@ export default function Courses() {
     ? `${activeType} Programs | Medical Global Academy`
     : activeCategory
     ? `${activeCategory} Programs | Medical Global Academy`
+    : isSearch
+    ? `Search: ${routeQuery} | Medical Global Academy`
     : "All Programs | Medical Global Academy";
 
   const heading = activeType
     ? `${activeType} Programs`
     : activeCategory
     ? `${activeCategory} Programs`
+    : isSearch
+    ? `Programs matching "${routeQuery}"`
     : "All programs";
 
   return (
@@ -198,7 +230,8 @@ export default function Courses() {
       <Helmet>
         <title>{title}</title>
         <link rel="canonical" href={canonical} />
-        <meta name="robots" content="index, follow" />
+        {/* Search result pages thin content hote hain, isliye index nahi */}
+        <meta name="robots" content={isSearch ? "noindex, follow" : "index, follow"} />
       </Helmet>
 
       <div className="wrap">
@@ -266,9 +299,7 @@ export default function Courses() {
           )}
         </div>
 
-        {error && (
-          <ErrorState message={error} onRetry={() => setTick((t) => t + 1)} />
-        )}
+        {error && <ErrorState message={error} onRetry={() => setTick((t) => t + 1)} />}
 
         {!error && courses === null && <CourseGridSkeleton count={9} />}
 

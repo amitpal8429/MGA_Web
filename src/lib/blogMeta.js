@@ -538,9 +538,9 @@ const RAW_BLOG_META = {
   "molecular-pathology-fellowship-in-india-complete-career-guide-for-doctors": {
     "h1": "Molecular Pathology Fellowship in India: Courses & Career",
     "keywords": "molecular pathology fellowship in india",
-    "title": "Molecular Pathology Fellowship in India: Courses & Career",
+    "title": "Molecular Pathology Fellowship in India: Courses & Scope",
     "canonical": "molecular-pathology-fellowship-in-india-complete-career-guide-for-doctors",
-    "description": "Explore Molecular Pathology Fellowship in India. Check eligibility, course options, training and career opportunities for doctors.",
+    "description": "Explore Molecular Pathology Fellowship in India, course options, eligibility, training and career opportunities for MD Pathology and DNB doctors.",
     "image": null,
   },
 
@@ -1154,6 +1154,16 @@ const RAW_BLOG_META = {
     "canonical": "advances-in-pediatric-oncology-care",
     "description": "Explore the latest advances in pediatric oncology care, including targeted therapy, immunotherapy, precision medicine and modern cancer treatments for children.",
     "image": null,
+  },
+
+
+    "echocardiography-worth-it-for-career-advancement": {
+    "h1": "Fellowship in Echocardiography Worth It for Career Advancement",
+    "keywords": "Echocardiography",
+    "title": "Echocardiography: Career Scope, Benefits & Fellowship",
+    "canonical": "echocardiography-worth-it-for-career-advancement",
+    "description": "Explore echocardiography career scope, fellowship benefits, training options and growth opportunities for doctors. Find out if it's worth pursuing.",
+    "image": "https://medicalglobalacademy.com/wp-content/uploads/2026/03/Gemini_Generated_Image_brlkacbrlkacbrlk.png",
   },
 
   "pediatric-skin-conditions-a-physicians-guide-to-diagnosis-and-care": {

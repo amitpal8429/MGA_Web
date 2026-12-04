@@ -2935,6 +2935,1196 @@ const COURSE_FAQS = {
     { q: "What learning formats are available for this fellowship?", a: "Medical Global Academy offers online and hybrid learning formats. Learning resources include recorded lectures, interactive sessions, case discussions, digital materials, assignments and MCQ assessments. Confirm the schedule and participation requirements for workshops under your chosen format before enrolling." },
     { q: "Does the Fellowship in Breast Onco-Surgery include clinical workshops?", a: "The programme highlights include surgical workshops with breast cancer case simulations, guidance from practising faculty and clinical training partnerships with cancer hospitals and oncology centres. Contact MGA to confirm the practical training arrangements and opportunities available in your selected format." },
   ],
+
+  /* ---- Fellowship FAQs (from sheet) ---- */
+  "fellowship-in-clinical-oncology": [
+    {
+      q: "Who is eligible for the Fellowship in Clinical Oncology?",
+      a: "MBBS doctors with at least one year of clinical experience after qualification can apply. Applicants practising in India must have valid NMC or State Medical Council registration. International applicants should contact MGA to confirm the accepted medical qualifications, registration requirements and admission process.",
+    },
+    {
+      q: "What is the duration of the Clinical Oncology Fellowship?",
+      a: "The Fellowship in Clinical Oncology is a 12-month programme. Applicants should contact MGA for details about the academic schedule, mentorship arrangements, assessment and completion requirements.",
+    },
+    {
+      q: "What is the difference between Online and Hybrid learning modes?",
+      a: "The programme offers two learning modes. Online mode provides the academic learning option without clinical training. Hybrid mode combines the academic programme with clinical training opportunities, depending on training-centre availability and confirmed arrangements. Contact MGA to understand the learning arrangements before enrolment.",
+    },
+    {
+      q: "Does the Fellowship in Clinical Oncology include clinical training?",
+      a: "Yes. Clinical training opportunities are available only in Hybrid mode. Online mode does not include clinical training. The training location, duration, schedule, supervision and practical activities depend on confirmed arrangements with the training centre. Applicants should also confirm whether the clinical component includes observation, case discussions or supervised practical exposure before enrolment.",
+    },
+    {
+      q: "What are the fees for the Fellowship in Clinical Oncology?",
+      a: "The total programme fee is ₹1,50,000 for Online mode and ₹1,80,000 for Hybrid mode. The ₹50,000 registration fee is already included in both amounts, so there is no additional registration charge. Contact MGA to confirm the latest fee details and available payment options.",
+    },
+  ],
+  "fellowship-in-advanced-medical-oncology": [
+    {
+      q: "Who is eligible for the Fellowship in Advanced Medical Oncology?",
+      a: "MBBS doctors with valid NMC or State Medical Council registration and at least one year of post-qualification clinical experience can apply. International applicants should contact Medical Global Academy to confirm the applicable medical registration and admission requirements.",
+    },
+    {
+      q: "What topics are covered in the Fellowship in Advanced Medical Oncology?",
+      a: "The programme focuses on disease-specific systemic treatment, treatment sequencing and drug resistance. It also explores how doctors can relate clinical findings to treatment decisions, review available medical evidence and recognise when specialist oncology input may be needed. Contact MGA for the complete curriculum and module details.",
+    },
+    {
+      q: "What is the duration and learning format of the fellowship?",
+      a: "The Fellowship in Advanced Medical Oncology runs for 12 months. Doctors can choose between Online and Hybrid learning modes. The programme also includes mentorship from practising faculty. Contact MGA to confirm the current learning schedule, study resources and mentorship arrangements.",
+    },
+    {
+      q: "Does the Fellowship in Advanced Medical Oncology include clinical training?",
+      a: "Clinical training opportunities are available only in the Hybrid mode. The Online mode does not include clinical training. Before enrolment, contact MGA to confirm the training centre, duration, schedule, supervision and type of clinical exposure available.",
+    },
+    {
+      q: "What are the fees for the Fellowship in Advanced Medical Oncology?",
+      a: "The total fee is ₹1,50,000 for Online mode and ₹1,80,000 for Hybrid mode. The ₹50,000 registration fee is already included in the total programme fee, so there is no additional registration charge. Contact MGA to confirm the latest fees and available payment options.",
+    },
+  ],
+  "fellowship-in-systemic-cancer-therapy": [
+    {
+      q: "Who is eligible for the Fellowship in Systemic Cancer Therapy?",
+      a: "MBBS doctors with valid NMC or State Medical Council registration and at least one year of post-qualification clinical experience can apply. The programme is open to eligible doctors practising in India and internationally. International applicants should contact MGA to confirm the applicable registration and admission requirements.",
+    },
+    {
+      q: "What topics are covered in the Fellowship in Systemic Cancer Therapy?",
+      a: "The programme focuses on three key areas: systemic treatment selection, response assessment and toxicity monitoring. It also helps doctors understand how clinical findings relate to treatment decisions, review available medical evidence and recognise when specialist oncology input may be needed. Contact MGA for the complete curriculum and module details.",
+    },
+    {
+      q: "What is the duration and learning format of the fellowship?",
+      a: "The Fellowship in Systemic Cancer Therapy runs for 12 months. Doctors can choose between Online and Hybrid learning modes. The programme also includes mentorship from practising faculty. Clinical training opportunities are available only through the Hybrid mode, subject to centre availability and training arrangements.",
+    },
+    {
+      q: "Does the Fellowship in Systemic Cancer Therapy include clinical training?",
+      a: "Yes. Clinical training opportunities are available only in the Hybrid mode. The Online mode does not include clinical training. Before enrolment, contact MGA to confirm the training centre, schedule, duration, supervision and type of clinical exposure available.",
+    },
+    {
+      q: "What are the fees for the Fellowship in Systemic Cancer Therapy?",
+      a: "The total programme fee is ₹1,50,000 for Online mode and ₹1,80,000 for Hybrid mode. The ₹50,000 registration fee is already included in both fees, so there is no additional registration charge. Contact MGA to confirm the latest fee details and available payment options.",
+    },
+  ],
+  "fellowship-in-chemotherapy-management": [
+    {
+      q: "Who is eligible for the Fellowship in Chemotherapy Management?",
+      a: "MBBS doctors with valid NMC or State Medical Council registration and at least one year of post-qualification clinical experience can apply. The programme is open to eligible doctors practising in India and internationally. International applicants should contact MGA to confirm the applicable registration and admission requirements.",
+    },
+    {
+      q: "What topics are covered in the Chemotherapy Management Fellowship?",
+      a: "The 24-module curriculum covers cancer biology, chemotherapy principles, anticancer drug classification, pharmacology, treatment planning and dose calculations. Doctors also study chemotherapy approaches for different cancers, targeted therapy, immunotherapy, hormonal therapy, treatment-related side effects, febrile neutropenia, oncological emergencies and supportive care.",
+    },
+    {
+      q: "What is the duration and learning format of the fellowship?",
+      a: "The Fellowship in Chemotherapy Management Program runs for 12 months. Doctors can choose between Online and Hybrid modes. Online training covers chemotherapy protocols, patient assessment, treatment eligibility, dose calculations, drug safety and toxicity monitoring. The Hybrid mode also includes clinical training through chemotherapy case discussions.",
+    },
+    {
+      q: "Does the Fellowship in Chemotherapy Management include clinical training?",
+      a: "Yes. MGA offers clinical training only in the Hybrid mode through chemotherapy case discussions. The Online mode does not include clinical training. Before enrolment, contact MGA to confirm the training centre, schedule, duration, supervision and available clinical learning activities.",
+    },
+    {
+      q: "What are the fees for the Fellowship in Chemotherapy Management?",
+      a: "The total programme fee is ₹1,50,000 for Online mode and ₹1,80,000 for Hybrid mode. MGA includes the ₹50,000 registration fee in both fees, so there is no additional registration charge. Contact MGA to confirm the latest fee details and available payment options.",
+    },
+  ],
+  "fellowship-in-precision-oncology": [
+    {
+      q: "Who is eligible for the Fellowship in Precision Oncology?",
+      a: "MBBS doctors with valid NMC or State Medical Council registration and at least one year of post-qualification clinical experience can apply. The programme is open to eligible doctors practising in India and internationally. International applicants should contact MGA to confirm the applicable registration and admission requirements.",
+    },
+    {
+      q: "What does the Precision Oncology Course cover?",
+      a: "The 24-module curriculum covers cancer genomics, next-generation sequencing (NGS), molecular profiling, biomarker identification and molecular diagnostics. It also includes liquid biopsy, bioinformatics, targeted therapies, immunotherapy, pharmacogenomics and precision-based approaches to solid tumours and haematological malignancies.",
+    },
+    {
+      q: "What are the Online and Hybrid learning options in this programme?",
+      a: "The 12-month programme offers Online and Hybrid modes. Both include online learning on molecular profiling, genomic reports, biomarkers and personalised cancer treatment approaches. The Hybrid mode also offers clinical training through precision oncology case discussions, while the Online mode does not include clinical training.",
+    },
+    {
+      q: "Does the International Fellowship in Precision Oncology accept doctors from outside India?",
+      a: "The programme is open to eligible international applicants. Doctors applying from outside India should contact Medical Global Academy (MGA) to confirm country-specific medical registration, admission requirements and available learning arrangements before applying.",
+    },
+    {
+      q: "What is the fee for the Precision Oncology Fellowship?",
+      a: "The total fee is ₹1,50,000 for Online mode and ₹1,80,000 for Hybrid mode. The ₹50,000 registration fee is included in both totals, so there is no additional registration charge. Contact MGA to confirm the latest fees and available payment options.",
+    },
+  ],
+  "fellowship-in-geriatric-oncology": [
+    {
+      q: "Who is eligible for the Fellowship in Geriatric Oncology?",
+      a: "MBBS doctors with valid NMC or State Medical Council registration and at least one year of post-qualification clinical experience can apply. The programme is open to eligible doctors practising in India and internationally. International applicants should contact MGA to confirm the applicable registration and admission requirements.",
+    },
+    {
+      q: "What areas of geriatric cancer care does the programme cover?",
+      a: "The programme focuses on frailty assessment, age-related health needs, competing health risks and age-sensitive treatment planning. It helps doctors understand how existing medical conditions and overall health may affect cancer care decisions for older adults.",
+    },
+    {
+      q: "Is an Online Fellowship in Geriatric Oncology available?",
+      a: "Yes. MGA offers an Online learning mode for doctors who want to study geriatric oncology remotely. A Hybrid option is also available. Contact MGA to confirm the learning format, schedule and other arrangements for each mode.",
+    },
+    {
+      q: "What is the duration and certification offered by this programme?",
+      a: "The programme runs for 12 months and includes mentorship from practising faculty. Participants who meet the completion requirements receive a certificate with CPD-aligned and ACTD-aligned certification.",
+    },
+    {
+      q: "What are the fees for the Online and Hybrid programmes?",
+      a: "The total fee is ₹1,50,000 for Online mode and ₹1,80,000 for Hybrid mode. The ₹50,000 registration fee is included in both totals, so there is no additional registration charge. Contact MGA to confirm the latest fees and available payment options.",
+    },
+  ],
+  "fellowship-in-adolescent-and-young-adult-oncology": [
+    {
+      q: "Who is eligible for the Fellowship in Adolescent and Young Adult Oncology?",
+      a: "MBBS doctors with valid NMC or State Medical Council registration and at least one year of post-qualification clinical experience can apply. The programme is open to eligible doctors practising in India and internationally. International applicants should contact MGA to confirm the applicable registration and admission requirements.",
+    },
+    {
+      q: "What does the Adolescent and Young Adult Oncology Fellowship cover?",
+      a: "The programme focuses on age-specific cancers, fertility considerations and survivorship needs among adolescents and young adults. It also introduces care considerations related to cancer treatment, age-related needs and follow-up.",
+    },
+    {
+      q: "Is an Online Fellowship in Adolescent and Young Adult Oncology available?",
+      a: "Yes. MGA offers an Online learning mode for doctors who want to study remotely. A Hybrid option is also available. The Hybrid mode includes clinical training, while the Online mode does not. Contact MGA to confirm the learning schedule and Hybrid training arrangements.",
+    },
+    {
+      q: "What is the duration and certification offered by this programme?",
+      a: "The programme runs for 12 months and includes mentorship from practising faculty. Participants who meet the completion requirements receive a certificate with CPD-aligned and ACTD-aligned certification.",
+    },
+    {
+      q: "What are the fees for the Online and Hybrid programmes?",
+      a: "The total fee is ₹1,50,000 for Online mode anab d ₹1,80,000 for Hybrid mode. The ₹50,000 registration fee is included in both totals, so there is no additional registration charge. Contact MGA to confirm the latest fees and available payment options.",
+    },
+  ],
+  "fellowship-in-cancer-therapeutics": [
+    {
+      q: "Who is eligible for the Fellowship in Cancer Therapeutics?",
+      a: "MBBS doctors with valid NMC or State Medical Council registration and at least one year of post-qualification clinical experience can apply. The programme is open to eligible doctors practising in India and internationally. International applicants should contact MGA to confirm the applicable medical registration and admission requirements.",
+    },
+    {
+      q: "What topics does the Fellowship in Cancer Therapeutics cover?",
+      a: "The programme focuses on cancer therapeutic mechanisms, treatment selection and the assessment of potential treatment benefits and risks. It also covers the role of clinical evidence in treatment planning and the importance of specialist input when needed. Contact MGA for the detailed curriculum and module list.",
+    },
+    {
+      q: "Is an Online Fellowship in Cancer Therapeutics available?",
+      a: "Yes. MGA offers an Online learning mode for doctors who want to study remotely. A Hybrid mode is also available. The Online mode does not include clinical training. Doctors interested in the Hybrid mode should contact MGA to confirm its training arrangements, schedule and location.",
+    },
+    {
+      q: "What is the duration and certification offered by this fellowship?",
+      a: "The Fellowship in Cancer Therapeutics runs for 12 months and includes mentorship from practising faculty. Participants who meet the programme's completion requirements receive a certificate with CPD-aligned and ACTD-aligned certification.",
+    },
+    {
+      q: "What are the Cancer Therapeutics Fellowship fees?",
+      a: "The total fee for the Online mode is ₹1,50,000, while the Hybrid mode costs ₹1,80,000. The ₹50,000 registration fee is included in both programme fees, so there is no additional registration charge. Contact MGA to confirm the latest fees and available payment options.",
+    },
+  ],
+  "fellowship-in-clinical-radiation-oncology": [
+    {
+      q: "Who is eligible for the Fellowship in Clinical Radiation Oncology?",
+      a: "MBBS doctors with valid NMC or State Medical Council registration and at least one year of post-qualification clinical experience can apply. The programme is open to eligible doctors practising in India and internationally. International applicants should contact MGA to confirm the applicable medical registration and admission requirements.",
+    },
+    {
+      q: "What topics does the Fellowship in Clinical Radiation Oncology cover?",
+      a: "The programme focuses on radiation treatment indications, treatment planning and the effects of radiation on healthy tissues. It also covers key factors in radiation therapy decisions, treatment risks and the role of medical evidence in clinical practice. Contact MGA for the detailed curriculum and module list.",
+    },
+    {
+      q: "Is an Online Fellowship in Clinical Radiation Oncology available?",
+      a: "Yes. MGA offers an Online mode for doctors who want to study remotely, along with a Hybrid mode. The Online mode does not include clinical training, while the Hybrid mode includes clinical training. Contact MGA to confirm the Hybrid training centre, schedule, duration and supervision arrangements.",
+    },
+    {
+      q: "What is the duration and certification offered by this fellowship?",
+      a: "The Fellowship in Clinical Radiation Oncology runs for 12 months and includes mentorship from practising faculty. Participants who meet the programme completion requirements receive a certificate with CPD-aligned and ACTD-aligned certification.",
+    },
+    {
+      q: "What are the fees for the Fellowship in Clinical Radiation Oncology?",
+      a: "The Online and Hybrid programme fees may differ. Contact Medical Global Academy to confirm the current programme fees, registration charges and available payment options before applying.",
+    },
+  ],
+  "fellowship-in-advanced-radiation-oncology": [
+    {
+      q: "Who is eligible for the Fellowship in Advanced Radiation Oncology?",
+      a: "MBBS doctors with valid NMC or State Medical Council registration and at least one year of post-qualification clinical experience can apply. The programme is open to eligible doctors practising in India and internationally. International applicants should contact MGA to confirm the applicable medical registration and admission requirements.",
+    },
+    {
+      q: "What topics does the Fellowship in Advanced Radiation Oncology cover?",
+      a: "The programme focuses on complex radiation treatment planning, image guidance and re-irradiation considerations. It also covers the role of clinical findings, medical evidence and treatment risks in radiation therapy decisions. Contact MGA for the detailed curriculum and module list.",
+    },
+    {
+      q: "What is the duration of the Fellowship in Advanced Radiation Oncology?",
+      a: "The programme runs for 12 months and includes mentorship from practising faculty. Contact Medical Global Academy to understand the programme structure, learning schedule and completion requirements.",
+    },
+    {
+      q: "Does the Advanced Radiation Oncology course include faculty mentorship?",
+      a: "Yes. The programme includes mentorship from practising faculty. Doctors can contact MGA to learn more about the mentorship structure, faculty interaction and academic support available during the programme.",
+    },
+    {
+      q: "What certification do participants receive after completing this fellowship?",
+      a: "Participants who meet the programme completion requirements receive a certificate with CPD-aligned and ACTD-aligned certification. Contact MGA to confirm the assessment process and certificate details before applying.",
+    },
+  ],
+  "fellowship-in-image-guided-radiation-therapy-igrt": [
+    {
+      q: "Who is eligible for the Fellowship in Image-Guided Radiation Therapy (IGRT)?",
+      a: "MBBS doctors with valid NMC or State Medical Council registration and at least one year of post-qualification clinical experience can apply. The programme is open to eligible doctors practising in India and internationally. International applicants should contact MGA to confirm the applicable medical registration and admission requirements.",
+    },
+    {
+      q: "What topics does the Fellowship in Image-Guided Radiation Therapy cover?",
+      a: "The programme focuses on image registration, target localisation and setup verification. It also covers how doctors review medical images, identify treatment targets and use imaging findings when reviewing radiation treatment plans. Contact MGA for the detailed curriculum and module list.",
+    },
+    {
+      q: "What is the duration of the IGRT fellowship?",
+      a: "The Fellowship in Image-Guided Radiation Therapy runs for 12 months. The programme also includes mentorship from practising faculty. Contact MGA to understand the learning structure and programme completion requirements.",
+    },
+    {
+      q: "Does the Fellowship in Image-Guided Radiation Therapy include faculty mentorship?",
+      a: "Yes. The programme includes mentorship from practising faculty. Contact MGA to learn more about the mentorship format, faculty interaction and academic support available during the programme.",
+    },
+    {
+      q: "What certification do participants receive after completing the IGRT fellowship?",
+      a: "Participants who meet the programme completion requirements receive a certificate with CPD-aligned and ACTD-aligned certification. Contact Medical Global Academy to confirm the assessment process and certificate details before applying.",
+    },
+  ],
+  "fellowship-in-intensity-modulated-radiation-therapy-imrt": [
+    {
+      q: "Who is eligible for the Fellowship in Intensity-Modulated Radiation Therapy (IMRT)?",
+      a: "MBBS doctors with valid NMC or State Medical Council registration and at least one year of post-qualification clinical experience can apply. The programme is open to eligible doctors practising in India and internationally. International applicants should contact MGA to confirm the applicable medical registration and admission requirements.",
+    },
+    {
+      q: "What topics are covered in the Fellowship in Intensity-Modulated Radiation Therapy?",
+      a: "The programme focuses on three key areas: inverse planning, dose optimisation and treatment plan quality assessment. It helps doctors understand the planning principles used in intensity-modulated radiation therapy. Contact MGA for the detailed curriculum and module list.",
+    },
+    {
+      q: "What is the IMRT course fee for Online and Hybrid modes?",
+      a: "The total IMRT course fee is ₹1,50,000 for Online mode and ₹1,80,000 for Hybrid mode. The ₹50,000 registration fee is included in both total programme fees, so there is no additional registration charge. Contact MGA to confirm the available payment options.",
+    },
+    {
+      q: "What is the duration of the IMRT fellowship?",
+      a: "The Fellowship in Intensity-Modulated Radiation Therapy runs for 12 months. Participants also receive mentorship from practising faculty during the programme. Contact MGA to learn about the programme schedule and completion requirements.",
+    },
+    {
+      q: "What certification do participants receive after completing the IMRT fellowship?",
+      a: "Participants who meet the programme completion requirements receive a certificate with CPD-aligned and ACTD-aligned certification. Contact Medical Global Academy to confirm the assessment process and certificate details before applying.",
+    },
+  ],
+  "fellowship-in-brachytherapy": [
+    {
+      q: "Who is eligible for the Fellowship in Brachytherapy?",
+      a: "MBBS doctors with valid NMC or State Medical Council registration and at least one year of post-qualification clinical experience can apply. The programme is open to eligible doctors practising in India and internationally. International applicants should contact MGA to confirm the applicable medical registration and admission requirements.",
+    },
+    {
+      q: "What topics are covered in the Fellowship in Brachytherapy?",
+      a: "The programme focuses on applicator selection, image-based planning and dose evaluation. It also explores how clinical findings and available medical evidence support treatment decisions and when specialist guidance may be needed. Contact MGA for the detailed curriculum and module list.",
+    },
+    {
+      q: "What is the duration and learning format of the brachytherapy fellowship?",
+      a: "The Fellowship in Brachytherapy runs for 12 months and offers Online and Hybrid learning modes. Participants also receive mentorship from practising faculty. Clinical training is available only in Hybrid mode.",
+    },
+    {
+      q: "Does the brachytherapy fellowship include clinical training?",
+      a: "Yes. Clinical training is available only in Hybrid mode. The Online mode does not include clinical training. Contact MGA to confirm the Hybrid training centre, schedule, duration and supervision arrangements before enrolment.",
+    },
+    {
+      q: "What is the brachytherapy course fee for Online and Hybrid modes?",
+      a: "The total Online programme fee is ₹1,50,000, while the Hybrid programme fee is ₹1,80,000. The ₹50,000 registration fee is included in both total fees, so there is no additional registration charge. Contact MGA to confirm the available payment options.",
+    },
+  ],
+  "fellowship-in-proton-beam-therapy": [
+    {
+      q: "Who is eligible for the Fellowship in Proton Beam Therapy?",
+      a: "MBBS doctors with valid NMC or State Medical Council registration and at least one year of post-qualification clinical experience can apply. The programme is open to eligible doctors practising in India and internationally. International applicants should contact MGA to confirm the applicable medical registration and admission requirements.",
+    },
+    {
+      q: "What topics are covered in the Fellowship in Proton Beam Therapy?",
+      a: "The 24-module curriculum covers four main areas: proton physics and radiobiology; patient selection and clinical indications; treatment planning and delivery techniques; and clinical applications across different cancer types. Key topics include the Bragg peak, radiation dosimetry, target delineation, dose optimisation, pencil beam scanning, passive scattering and image-guided proton therapy.",
+    },
+    {
+      q: "What is the duration and learning format of the proton beam therapy fellowship?",
+      a: "The programme runs for 12 months and offers Online and Hybrid learning modes. Both modes include academic learning, while clinical training is available only in Hybrid mode. Participants also receive mentorship from practising faculty.",
+    },
+    {
+      q: "Does the fellowship course in proton beam therapy include clinical training?",
+      a: "Yes. Clinical training is available only in Hybrid mode. It includes patient evaluation, proton treatment-planning case discussions, dose optimisation and clinical applications in areas such as paediatric and CNS tumours. The Online mode does not include clinical training. Contact MGA to confirm the Hybrid training centre, schedule and supervision arrangements before applying.",
+    },
+    {
+      q: "What is the fee for the Fellowship in Proton Beam Therapy?",
+      a: "The total Online programme fee is ₹1,50,000, while the Hybrid programme fee is ₹1,80,000. The ₹50,000 registration fee is included in both total fees, so there is no additional registration charge. Contact MGA to confirm the available payment options before applying.",
+    },
+  ],
+  "fellowship-in-radiation-treatment-planning": [
+    {
+      q: "Who is eligible for the Fellowship in Radiation Treatment Planning?",
+      a: "MBBS doctors with valid NMC or State Medical Council registration and at least one year of post-qualification clinical experience can apply. The programme is open to eligible doctors practising in India and internationally. International applicants should contact MGA to confirm the applicable registration and admission requirements.",
+    },
+    {
+      q: "What topics are covered in the Fellowship in Radiation Treatment Planning?",
+      a: "The programme focuses on simulation, target delineation and dose–volume evaluation. These topics help doctors understand important steps in radiation treatment planning and how treatment plans support clinical decisions.",
+    },
+    {
+      q: "What is the duration and learning format of the radiation treatment planning course?",
+      a: "The programme runs for 12 months and offers Online and Hybrid learning modes. Both modes include academic learning and mentorship from practising faculty. Doctors can select the mode that suits their learning preferences.",
+    },
+    {
+      q: "What is the difference between Online and Hybrid modes?",
+      a: "The Online mode includes academic training but does not include clinical training. The Hybrid mode includes academic learning as well as clinical training. Contact MGA to confirm the Hybrid training centre, clinical activities, schedule and supervision arrangements before applying.",
+    },
+    {
+      q: "What is the fee for the Fellowship in Radiation Treatment Planning?",
+      a: "The total Online programme fee is ₹1,50,000, while the Hybrid programme fee is ₹1,80,000. The ₹50,000 registration fee is included in both amounts, so there is no additional registration charge. Contact MGA to confirm the latest payment options before applying",
+    },
+  ],
+  "fellowship-in-multiple-myeloma": [
+    {
+      q: "Who is eligible for the Fellowship in Multiple Myeloma?",
+      a: "MBBS doctors with valid NMC or State Medical Council registration and at least one year of post-qualification clinical experience can apply. The programme is open to eligible doctors practising in India and internationally. International applicants should contact MGA to confirm the applicable medical registration and admission requirements.",
+    },
+    {
+      q: "What topics are covered in the Fellowship in Multiple Myeloma?",
+      a: "The programme covers diagnostic classification, assessment of treatment response and complications of plasma cell disorders. These topics help doctors build their understanding of multiple myeloma and related clinical findings. Contact MGA for the complete module list and detailed curriculum.",
+    },
+    {
+      q: "What is the duration and learning format of the Multiple Myeloma Fellowship?",
+      a: "The Fellowship in Multiple Myeloma runs for 12 months and offers Online and Hybrid learning modes. Both modes include academic learning and mentorship from practising faculty. Doctors can choose the mode that suits their learning needs and availability.",
+    },
+    {
+      q: "Does the Fellowship in Multiple Myeloma include clinical training?",
+      a: "Yes, clinical training is available in the Hybrid mode. The Online mode includes academic training but does not include clinical training. Contact MGA to confirm the Hybrid training centre, clinical activities, schedule and supervision arrangements before applying.",
+    },
+    {
+      q: "What is the fee for the Fellowship in Multiple Myeloma?",
+      a: "The total programme fee is ₹1,50,000 for Online mode and ₹1,80,000 for Hybrid mode. The ₹50,000 registration fee is included in both amounts, so you do not need to pay an additional registration fee. Contact MGA to confirm the latest payment options before admission.",
+    },
+  ],
+  "fellowship-in-myelodysplastic-syndromes": [
+    {
+      q: "Who is eligible for the Fellowship in Myelodysplastic Syndromes?",
+      a: "MBBS doctors with valid NMC or State Medical Council registration and at least one year of post-qualification clinical experience can apply. The programme is open to eligible doctors practising in India and internationally. International applicants should contact MGA to confirm the applicable medical registration and admission requirements.",
+    },
+    {
+      q: "What topics are covered in the Fellowship in Myelodysplastic Syndromes?",
+      a: "The programme focuses on morphologic and molecular assessment, prognostic stratification and supportive care. These areas help doctors understand key aspects of myelodysplastic syndromes and review relevant clinical findings. Contact MGA for the complete module list and detailed curriculum.",
+    },
+    {
+      q: "What is the duration and learning format of the Myelodysplastic Syndromes Fellowship?",
+      a: "The programme runs for 12 months and offers Online and Hybrid learning modes. Both modes include academic learning and mentorship from practising faculty. Doctors can choose the mode that suits their learning needs and availability.",
+    },
+    {
+      q: "Does the Fellowship in Myelodysplastic Syndromes include clinical training?",
+      a: "Yes. Clinical training is available only in the Hybrid mode. The Online mode includes academic learning but does not include clinical training. Contact MGA to confirm the Hybrid training centre, clinical activities, schedule and supervision arrangements before applying.",
+    },
+    {
+      q: "What is the fee for the Fellowship in Myelodysplastic Syndromes?",
+      a: "The total programme fee is ₹1,50,000 for Online mode and ₹1,80,000 for Hybrid mode. The ₹50,000 registration fee is included in both amounts, so there is no additional registration charge. Contact MGA to confirm the latest payment options before applying.",
+    },
+  ],
+  "fellowship-in-myeloproliferative-neoplasms": [
+    {
+      q: "Who is eligible for the Fellowship in Myeloproliferative Neoplasms?",
+      a: "MBBS doctors with valid NMC or State Medical Council registration and at least one year of post-qualification clinical experience can apply. Eligible doctors practising in India can enrol. International applicants should contact MGA to confirm the applicable medical registration and admission requirements.",
+    },
+    {
+      q: "What topics are covered in this fellowship?",
+      a: "The programme covers the classification of myeloid neoplasms, thrombotic risk and disease monitoring. These are the main academic areas of the fellowship. Contact MGA for the complete curriculum and module details.",
+    },
+    {
+      q: "What is the duration and learning format of the fellowship?",
+      a: "The programme runs for 12 months and offers Online and Hybrid learning modes. Both modes include academic learning and mentorship from practising faculty. Doctors can choose the mode that fits their schedule and learning needs.",
+    },
+    {
+      q: "Does the fellowship include clinical training?",
+      a: "Yes. Clinical training is available only in the Hybrid mode. The Online mode includes academic learning but does not include clinical training. Contact MGA to confirm the Hybrid training centre, clinical activities, schedule and supervision arrangements before enrolment.",
+    },
+    {
+      q: "What is the fee for the Fellowship in Myeloproliferative Neoplasms?",
+      a: "The total programme fee is ₹1,50,000 for Online mode and ₹1,80,000 for Hybrid mode. The ₹50,000 registration fee is included in both amounts, so there is no additional registration charge. Contact MGA to confirm the latest fees and payment options before applying.",
+    },
+  ],
+  "fellowship-in-paediatric-haemato-oncology": [
+    {
+      q: "Who is eligible for the Fellowship in Paediatric Haemato-Oncology?",
+      a: "MBBS doctors with valid NMC or State Medical Council registration and at least one year of post-qualification clinical experience can apply. International applicants should contact MGA to confirm the applicable admission and medical registration requirements.",
+    },
+    {
+      q: "What topics are covered in the fellowship?",
+      a: "The programme focuses on childhood haematologic cancers, age-appropriate supportive care and survivorship. Contact MGA for the complete curriculum and module details.",
+    },
+    {
+      q: "What is the duration and learning format of the programme?",
+      a: "The fellowship runs for 12 months and offers Online and Hybrid learning modes. Both include academic learning and mentorship from practising faculty. Clinical training is available only in the Hybrid mode.",
+    },
+    {
+      q: "Does the fellowship include clinical training?",
+      a: "Yes. Clinical training is available only in the Hybrid mode. The Online mode includes academic learning but does not include clinical training. Contact MGA to confirm the Hybrid training centre, clinical activities, schedule and supervision arrangements before enrolment.",
+    },
+    {
+      q: "What certificates and accreditations do participants receive?",
+      a: "On successful completion, participants receive a course completion certificate with separate CPD and ACTD accreditations. Contact MGA for further details about the certificate and accreditation terms.",
+    },
+  ],
+  "fellowship-in-cancer-immunotherapy": [
+    {
+      q: "Who is eligible for the Fellowship in Cancer Immunotherapy?",
+      a: "MBBS doctors with valid NMC or State Medical Council registration and at least one year of post-qualification clinical experience can apply. The programme is open to eligible doctors practising in India and internationally. International applicants should contact MGA to confirm the applicable admission and medical registration requirements.",
+    },
+    {
+      q: "What topics are covered in the Cancer Immunotherapy Fellowship?",
+      a: "The 24-module curriculum covers tumour immunology, tumour biology, immune checkpoint pathways such as PD-1, PD-L1 and CTLA-4, CAR-T cell therapy, TCR-based therapies, cancer vaccines and antibody-based treatments. It also includes immunotherapy biomarkers, treatment response, immune-related side effects and treatment resistance.",
+    },
+    {
+      q: "What is the duration and learning format of the programme?",
+      a: "The fellowship runs for 12 months and offers Online and Hybrid learning modes. Online mode focuses on academic learning about tumour immunology and immunotherapy approaches. Hybrid mode includes academic learning along with the programme's clinical training component.",
+    },
+    {
+      q: "What does the clinical training in Hybrid mode include?",
+      a: "The Hybrid mode includes case-based learning and clinical management discussions on immunotherapy selection, PD-L1 and other biomarker reports, treatment response, immune-related side effects and treatment resistance. Clinical training is available only in Hybrid mode. The Online mode does not include clinical training. Contact MGA to confirm the training centre, activities, schedule and supervision arrangements before enrolment.",
+    },
+    {
+      q: "What are the programme fees and accreditations?",
+      a: "The total fee is ₹1,50,000 for Online mode and ₹1,80,000 for Hybrid mode. The ₹50,000 registration fee is included in both amounts, so there is no additional registration charge. On successful completion, participants receive a course completion certificate with separate CPD and ACTD accreditations. Contact MGA to confirm the latest fees and payment options.",
+    },
+  ],
+  "fellowship-in-immune-checkpoint-inhibitors": [
+    {
+      q: "Who is eligible for the Fellowship in Immune Checkpoint Inhibitors?",
+      a: "MBBS doctors with valid NMC or State Medical Council registration and at least one year of post-qualification clinical experience can apply. The programme is open to eligible doctors practising in India and internationally. International applicants should contact MGA to confirm the admission and medical registration requirements that apply to them.",
+    },
+    {
+      q: "What topics does the Fellowship in Immune Checkpoint Inhibitors cover?",
+      a: "The programme focuses on predictive biomarkers, treatment response patterns and immune-related adverse events. It also covers the role of biomarker findings in treatment assessment, the review of response patterns and the importance of recognising cases that may need specialist input. Contact MGA for the complete curriculum and module details.",
+    },
+    {
+      q: "What is the duration of the programme, and can I choose an online learning mode?",
+      a: "The fellowship runs for 12 months and offers Online and Hybrid learning modes. Doctors can choose the Online mode for academic learning or the Hybrid mode, which also includes clinical training. Contact MGA to confirm the learning schedule and delivery details for each option.",
+    },
+    {
+      q: "Does the Online Immune Checkpoint Inhibitors Course include clinical training?",
+      a: "No. Clinical training is available only in the Hybrid mode. The Online mode does not include clinical training. Before enrolment, contact MGA to confirm the Hybrid training centre, activities, schedule, duration and supervision arrangements.",
+    },
+    {
+      q: "What are the fees and certifications offered by the programme?",
+      a: "The total programme fee is ₹1,50,000 for Online mode and ₹1,80,000 for Hybrid mode. The ₹50,000 registration fee is included in both amounts, so there is no extra registration charge. On successful completion, participants receive a course completion certificate with separate CPD-aligned and ACTD-aligned certifications. Contact MGA to confirm the latest fees and payment options.",
+    },
+  ],
+  "fellowship-in-car-t-cell-therapy": [
+    {
+      q: "Who is eligible for the Fellowship in CAR-T Cell Therapy?",
+      a: "MBBS doctors with valid NMC or State Medical Council registration and at least one year of post-qualification clinical experience can apply. The programme is open to eligible doctors practising in India and internationally. International applicants should contact MGA to confirm the admission and medical registration requirements that apply to them.",
+    },
+    {
+      q: "What topics does the CAR-T Cell Therapy Fellowship cover?",
+      a: "The programme focuses on cell therapy referral, CAR-T treatment pathways and the recognition of immune-related complications. It also covers the role of clinical assessment, the importance of specialist input and the limits of available evidence. Contact MGA to request the complete curriculum and module details.",
+    },
+    {
+      q: "What is the duration of the CAR-T Cell Therapy Course, and is an online option available?",
+      a: "The programme runs for 12 months and offers Online and Hybrid learning modes. Doctors can choose the Online CAR-T cell therapy course for academic learning or the Hybrid mode, which also includes clinical training. Contact MGA to confirm the learning schedule and delivery details for each option.",
+    },
+    {
+      q: "Does the Online CAR-T Cell Therapy Course include clinical training?",
+      a: "No. Clinical training is available only in the Hybrid mode. The Online mode does not include clinical training. Before enrolment, contact MGA to confirm the Hybrid training centre, activities, schedule, duration and supervision arrangements.",
+    },
+    {
+      q: "What are the programme fees and certifications?",
+      a: "The total programme fee is ₹1,50,000 for Online mode and ₹1,80,000 for Hybrid mode. The ₹50,000 registration fee is included in both amounts, so there is no additional registration charge. On successful completion, participants receive a course completion certificate with separate CPD-aligned and ACTD-aligned certifications. Contact MGA to confirm the latest fees and payment options.",
+    },
+  ],
+  "fellowship-in-targeted-cancer-therapy": [
+    {
+      q: "Who is eligible for the Fellowship in Targeted Cancer Therapy?",
+      a: "MBBS doctors with at least one year of post-qualification clinical experience can apply. Doctors practising in India must have valid NMC or State Medical Council registration. International applicants should contact MGA to confirm the applicable medical registration and admission requirements.",
+    },
+    {
+      q: "What topics are covered in the Fellowship in Targeted Cancer Therapy?",
+      a: "The 24-module curriculum covers cancer biology, molecular genetics, cancer biomarkers, molecular profiling and precision oncology. It also explores targeted drugs such as tyrosine kinase inhibitors, monoclonal antibodies, immune checkpoint inhibitors, PARP inhibitors and antibody-drug conjugates. Doctors also study targeted treatment approaches across different cancer types, treatment resistance and toxicity management.",
+    },
+    {
+      q: "What is the duration and learning format of the programme?",
+      a: "The programme runs for 12 months and offers Online and Hybrid learning modes. Both modes include recorded lectures, live discussions, clinical case studies, assessments and digital study materials. Participants also receive mentorship from practising faculty. Clinical training is available only in the Hybrid Mode.",
+    },
+    {
+      q: "What clinical learning activities are included in the Hybrid Mode?",
+      a: "The Hybrid Mode includes discussions of molecular reports, case-based evaluation of targeted treatment approaches, treatment sequencing and treatment-related toxicity. These activities help doctors explore precision oncology through clinical cases. Clinical training is not included in the Online Mode. Contact MGA to confirm the training centre, schedule, supervision and practical learning arrangements before admission.",
+    },
+    {
+      q: "What are the fees for the Targeted Cancer Therapy Course?",
+      a: "The total fee is ₹1,50,000 for Online Mode and ₹1,80,000 for Hybrid Mode. The ₹50,000 registration fee is already included in both totals, so there is no additional registration charge. Contact MGA to confirm the latest fees and available payment options.",
+    },
+  ],
+  "fellowship-in-biological-cancer-therapy": [
+    {
+      q: "Who is eligible for the Fellowship in Biological Cancer Therapy?",
+      a: "MBBS doctors with at least one year of post-qualification clinical experience can apply. Doctors practising in India must have valid NMC or State Medical Council registration. International doctors can also apply, subject to the applicable registration and admission requirements. Contact MGA to confirm your eligibility before applying.",
+    },
+    {
+      q: "What topics are covered in the Biological Cancer Therapy Fellowship?",
+      a: "The programme focuses on biological approaches to cancer treatment, including biologic treatment mechanisms, patient selection, clinical evidence and safety monitoring. It also explains the importance of recognising treatment-related concerns and knowing when specialist input is needed. Contact MGA for the detailed curriculum and module list.",
+    },
+    {
+      q: "What is the duration and learning format of this fellowship?",
+      a: "The Fellowship in Biological Cancer Therapy runs for 12 months and offers Online and Hybrid learning modes. The Online Mode supports remote learning, while the Hybrid Mode also includes clinical training. Participants receive mentorship from practising faculty. Contact MGA to confirm the learning schedule and activities included in each mode.",
+    },
+    {
+      q: "Does the Fellowship in Biological Cancer Therapy include clinical training?",
+      a: "Yes. Clinical training is available only in the Hybrid Mode. The Online Mode does not include clinical training. Before applying, contact MGA to confirm the Hybrid training centre, schedule, duration, supervision and practical learning arrangements.",
+    },
+    {
+      q: "What are the fees for the Online and Hybrid Biological Cancer Therapy Fellowship?",
+      a: "The total programme fee is ₹1,50,000 for Online Mode and ₹1,80,000 for Hybrid Mode. The ₹50,000 registration fee is already included in both totals, so there is no additional registration charge. Contact MGA to confirm the latest fees and available payment options.",
+    },
+  ],
+  "fellowship-in-precision-cancer-medicine": [
+    {
+      q: "Who is eligible for the Fellowship in Precision Cancer Medicine?",
+      a: "MBBS doctors with at least one year of post-qualification clinical experience can apply. Doctors practising in India must have valid NMC or State Medical Council registration. International doctors can also apply, subject to the applicable registration and admission requirements. Contact MGA to confirm your eligibility before applying.",
+    },
+    {
+      q: "What topics are covered in the Precision Cancer Medicine Fellowship?",
+      a: "The programme focuses on antibody-based cancer treatments, including monoclonal antibodies and antibody-drug conjugates. It also covers infusion-related toxicity, clinical evidence and treatment safety. Doctors develop an understanding of these treatment approaches and the importance of specialist input in cancer care. Contact MGA for the detailed curriculum and module list.",
+    },
+    {
+      q: "What is the duration and learning format of this fellowship?",
+      a: "The Precision Cancer Medicine Fellowship runs for 12 months and offers Online and Hybrid learning modes. The Online Mode supports remote learning, while the Hybrid Mode also includes clinical training. Participants receive mentorship from practising faculty. Contact MGA to confirm the learning schedule and activities included in each mode.",
+    },
+    {
+      q: "Does the Online Fellowship in Precision Cancer Medicine include clinical training?",
+      a: "No. Clinical training is available only in the Hybrid Mode. The Online Mode does not include clinical training. Doctors interested in the Hybrid Mode should contact MGA to confirm the training centre, schedule, duration, supervision and practical learning arrangements before admission.",
+    },
+    {
+      q: "What are the fees for the Online and Hybrid Precision Cancer Medicine Fellowship?",
+      a: "The total programme fee is ₹1,50,000 for Online Mode and ₹1,80,000 for Hybrid Mode. The ₹50,000 registration fee is already included in both totals, so there is no additional registration charge. Contact MGA to confirm the latest fees and available payment options.",
+    },
+  ],
+  "fellowship-in-tumour-immunology": [
+    {
+      q: "Who is eligible for the Fellowship in Tumour Immunology?",
+      a: "MBBS doctors with at least one year of post-qualification clinical experience can apply. Doctors practising in India must also have valid NMC or State Medical Council registration. International applicants can apply subject to the applicable registration and admission requirements. Contact MGA to confirm your eligibility before applying.",
+    },
+    {
+      q: "What topics are covered in the Tumour Immunology Fellowship?",
+      a: "The programme focuses on tumour microenvironments, immune escape and antitumour immunity. Doctors study how tumours interact with the immune system, how cancer cells avoid immune responses and the role of antitumour immunity in cancer care. Contact MGA for the complete curriculum and module details.",
+    },
+    {
+      q: "What is the duration and learning format of this fellowship?",
+      a: "The Fellowship in Tumour Immunology runs for 12 months and offers Online and Hybrid learning modes. The Online Mode allows doctors to study remotely, while the Hybrid Mode also includes clinical training. Participants receive mentorship from practising faculty during the programme. Contact MGA to confirm the learning schedule and activities included in each mode.",
+    },
+    {
+      q: "Does the Online Tumour Immunology Fellowship include clinical training?",
+      a: "No. Clinical training is available only in the Hybrid Mode. The Online Mode does not include clinical training. Doctors interested in the Hybrid Mode should contact MGA to confirm the training centre, duration, schedule, supervision and type of clinical exposure before admission.",
+    },
+    {
+      q: "What are the fees for the Online and Hybrid Tumour Immunology Fellowship?",
+      a: "The total programme fee is ₹1,50,000 for Online Mode and ₹1,80,000 for Hybrid Mode. The ₹50,000 registration fee is already included in both totals, so there is no additional registration charge. Participants who meet the completion requirements receive separate CPD-aligned and ACTD-aligned certifications.",
+    },
+  ],
+  "fellowship-in-molecularly-targeted-therapy": [
+    {
+      q: "Who is eligible for the Fellowship in Molecularly Targeted Therapy?",
+      a: "MBBS doctors with at least one year of post-qualification clinical experience can apply. Doctors practising in India must have valid NMC or State Medical Council registration. International applicants can also apply, subject to the applicable registration and admission requirements. Contact MGA to confirm your eligibility before applying.",
+    },
+    {
+      q: "What topics are covered in the Molecular Targeted Therapy Fellowship?",
+      a: "The Molecular Targeted Therapy Fellowship covers molecular targets, pathway-directed therapies and treatment resistance mechanisms. Doctors explore how targeted therapies act on specific pathways and how resistance can affect treatment response. The programme also introduces the role of clinical evidence in treatment decisions. Contact MGA for the complete curriculum and module details.",
+    },
+    {
+      q: "What is the duration and learning format of this fellowship?",
+      a: "The Fellowship in Molecularly Targeted Therapy runs for 12 months and offers Online and Hybrid learning modes. The Online Mode allows doctors to study remotely, while the Hybrid Mode also includes clinical training. Both modes include mentorship from practising faculty. Contact MGA to confirm the learning schedule and programme activities.",
+    },
+    {
+      q: "Does the Online Fellowship in Molecularly Targeted Therapy include clinical training?",
+      a: "No. Clinical training is available only in the Hybrid Mode. The Online Mode does not include clinical training. Doctors interested in the Hybrid Mode should contact MGA to confirm the training centre, duration, schedule, supervision and type of clinical exposure before admission.",
+    },
+    {
+      q: "What are the fees for the Online and Hybrid Molecularly Targeted Therapy Fellowship?",
+      a: "The total programme fee is ₹1,50,000 for Online Mode and ₹1,80,000 for Hybrid Mode. The ₹50,000 registration fee is already included in both totals, so there is no additional registration charge. Contact MGA to confirm the latest fees and available payment options.",
+    },
+  ],
+  "fellowship-in-breast-medical-oncology": [
+    {
+      q: "Who is eligible for the Fellowship in Breast Medical Oncology?",
+      a: "MBBS doctors with at least one year of post-qualification clinical experience can apply. Doctors practising in India must have valid NMC or State Medical Council registration. International applicants can also apply, subject to the applicable registration and admission requirements. Contact MGA to confirm your eligibility before applying.",
+    },
+    {
+      q: "What topics are covered in the Breast Medical Oncology Fellowship?",
+      a: "The programme covers breast cancer subtypes, systemic treatment selection and response evaluation. Doctors explore how these areas relate to treatment decisions and the assessment of treatment response. The programme also introduces the role and limitations of clinical evidence in breast cancer care. Contact MGA for the complete curriculum and module details.",
+    },
+    {
+      q: "What is the duration and learning format of this fellowship?",
+      a: "The Fellowship in Breast Medical Oncology runs for 12 months and offers Online and Hybrid learning modes. The Online Mode supports remote learning, while the Hybrid Mode includes clinical training. Participants also receive mentorship from practising faculty. Contact MGA to confirm the learning schedule and activities included in each mode.",
+    },
+    {
+      q: "Does the Online Fellowship in Breast Medical Oncology include clinical training?",
+      a: "No. Clinical training is available only in the Hybrid Mode. The Online Mode does not include clinical training. Doctors interested in the Hybrid Mode should contact MGA to confirm the training centre, duration, schedule, supervision and type of clinical exposure before admission.",
+    },
+    {
+      q: "What are the fees for the Online and Hybrid Breast Medical Oncology Fellowship?",
+      a: "The total programme fee is ₹1,50,000 for Online Mode and ₹1,80,000 for Hybrid Mode. The ₹50,000 registration fee is already included in both totals, so there is no additional registration charge. Contact MGA to confirm the latest fees and available payment options.",
+    },
+  ],
+  "fellowship-in-lung-medical-oncology": [
+    {
+      q: "Who is eligible for the Fellowship in Lung Medical Oncology?",
+      a: "MBBS doctors with at least one year of post-qualification clinical experience can apply. Doctors practising in India must have valid NMC or State Medical Council registration. International doctors can also apply, subject to the applicable registration and admission requirements. Contact MGA to confirm your eligibility before applying.",
+    },
+    {
+      q: "What topics are covered in the Lung Medical Oncology Fellowship?",
+      a: "The programme focuses on three key areas: lung cancer staging, molecular testing and systemic treatment planning. It also covers how clinical evidence supports treatment decisions, its limitations and when specialist input may be needed. Contact MGA for the complete curriculum and module details.",
+    },
+    {
+      q: "What is the duration and learning format of this fellowship?",
+      a: "The Fellowship in Lung Medical Oncology runs for 12 months. Doctors can choose between Online and Hybrid learning modes. The Online Mode supports remote learning, while the Hybrid Mode includes clinical training. Participants also receive mentorship from practising faculty.",
+    },
+    {
+      q: "Does the Online Fellowship in Lung Medical Oncology include clinical training?",
+      a: "No. Clinical training is available only in the Hybrid Mode. The Online Mode does not include clinical training. Doctors interested in the Hybrid Mode should contact MGA to confirm the training centre, schedule, duration, supervision and type of clinical exposure before admission.",
+    },
+    {
+      q: "What are the fees for the Online and Hybrid Lung Medical Oncology Fellowship?",
+      a: "The total programme fee is ₹1,50,000 for Online Mode and ₹1,80,000 for Hybrid Mode. The ₹50,000 registration fee is already included in both totals, so there is no additional registration charge. Contact MGA to confirm the latest fees and available payment options.",
+    },
+  ],
+  "fellowship-in-genitourinary-medical-oncology": [
+    {
+      q: "Who is eligible for the Fellowship in Genitourinary Medical Oncology?",
+      a: "MBBS doctors with at least one year of post-qualification clinical experience can apply. Doctors practising in India must have valid NMC or State Medical Council registration. International doctors can also apply, subject to the applicable registration and admission requirements. Contact MGA to confirm your eligibility before applying.",
+    },
+    {
+      q: "What topics are covered in the Genitourinary Medical Oncology Fellowship?",
+      a: "The programme focuses on prostate, bladder and kidney cancer evaluation and systemic management. It also covers the role of clinical evidence in treatment decisions, the limitations of available evidence and when specialist input may be needed. Contact MGA for the complete curriculum and module details.",
+    },
+    {
+      q: "What is the duration and learning format of this fellowship?",
+      a: "The Fellowship in Genitourinary Medical Oncology runs for 12 months and offers Online and Hybrid learning modes. Both options include mentorship from practising faculty. The Online Mode supports remote learning, while the Hybrid Mode also includes clinical training. Contact MGA to confirm the programme schedule and learning arrangements.",
+    },
+    {
+      q: "Does the Online Fellowship in Genitourinary Medical Oncology include clinical training?",
+      a: "No. Clinical training is available only in the Hybrid Mode. The Online Mode does not include clinical training. Doctors interested in the Hybrid Mode should contact MGA to confirm the training centre, schedule, duration, supervision and type of clinical exposure before admission.",
+    },
+    {
+      q: "What are the fees for the Online and Hybrid Genitourinary Medical Oncology Fellowship?",
+      a: "The total programme fee is ₹1,50,000 for Online Mode and ₹1,80,000 for Hybrid Mode. The ₹50,000 registration fee is already included in both totals, so there is no additional registration charge. Contact MGA to confirm the latest fees and available payment options.",
+    },
+  ],
+  "fellowship-in-endocrine-oncology": [
+    {
+      q: "Who is eligible for the Fellowship in Endocrine Oncology?",
+      a: "MBBS doctors with at least one year of post-qualification clinical experience can apply. Doctors practising in India must have valid NMC or State Medical Council registration. International doctors can also apply, subject to the relevant registration and admission requirements. Contact MGA to confirm your eligibility before applying.",
+    },
+    {
+      q: "What topics are covered in the Endocrine Oncology Fellowship?",
+      a: "The programme covers endocrine tumour classification, hormone-related manifestations and treatment planning. It also addresses the role and limitations of clinical evidence in medical decisions and when specialist input may be needed. Contact MGA for the complete curriculum and module details.",
+    },
+    {
+      q: "Is an Online Fellowship in Endocrine Oncology available?",
+      a: "Yes. MGA offers an Online Mode for doctors who want to study remotely. A Hybrid Mode is also available for doctors who want a programme that includes clinical training. Contact MGA to confirm the learning schedule and available arrangements.",
+    },
+    {
+      q: "Does the Online Fellowship in Endocrine Oncology include clinical training?",
+      a: "No. Clinical training is available only in the Hybrid Mode. The Online Mode does not include clinical training. Doctors interested in the Hybrid Mode should contact MGA to confirm the training centre, schedule, duration, supervision and type of clinical exposure before admission.",
+    },
+    {
+      q: "What are the fees for the Online and Hybrid Endocrine Oncology Fellowship?",
+      a: "The total programme fee is ₹1,50,000 for Online Mode and ₹1,80,000 for Hybrid Mode. The ₹50,000 registration fee is already included in both totals, so there is no additional registration charge. Contact MGA to confirm the latest fees and available payment options.",
+    },
+  ],
+  "fellowship-in-skin-cancer-medical-oncology": [
+    {
+      q: "Who is eligible for the Fellowship in Skin Cancer Medical Oncology?",
+      a: "MBBS doctors with at least one year of post-qualification clinical experience can apply. Doctors practising in India must have valid NMC or State Medical Council registration. International doctors can also apply, subject to the relevant registration and admission requirements. Contact MGA to confirm your eligibility before applying.",
+    },
+    {
+      q: "What topics are covered in the Fellowship in Skin Cancer Medical Oncology?",
+      a: "The programme focuses on cutaneous malignancy staging, systemic therapy selection and patient follow-up. It also covers the role and limitations of clinical evidence in medical decisions and when specialist input may be needed. Contact MGA for the complete curriculum and module details.",
+    },
+    {
+      q: "What is the duration and learning format of this skin cancer fellowship?",
+      a: "The programme runs for 12 months and offers Online and Hybrid learning modes. The Online Mode supports remote learning, while the Hybrid Mode includes clinical training. Participants also receive mentorship from practising faculty.",
+    },
+    {
+      q: "Does the Online Fellowship in Skin Cancer Medical Oncology include clinical training?",
+      a: "No. Clinical training is available only in the Hybrid Mode. The Online Mode does not include clinical training. Doctors interested in the Hybrid Mode should contact MGA to confirm the training centre, schedule, duration, supervision and type of clinical exposure before admission.",
+    },
+    {
+      q: "What are the fees for the Online and Hybrid Skin Cancer Medical Oncology Fellowship?",
+      a: "The total programme fee is ₹1,50,000 for Online Mode and ₹1,80,000 for Hybrid Mode. The ₹50,000 registration fee is already included in both totals, so there is no additional registration charge. Contact MGA to confirm the latest fees and available payment options.",
+    },
+  ],
+  "fellowship-in-ocular-oncology": [
+    {
+      q: "Who is eligible for the Fellowship in Ocular Oncology?",
+      a: "MBBS doctors with at least one year of post-qualification clinical experience can apply. Doctors practising in India must have valid NMC or State Medical Council registration. International doctors can also apply, subject to the relevant registration and admission requirements. Contact MGA to confirm your eligibility before applying.",
+    },
+    {
+      q: "What topics are covered in the Fellowship in Ocular Oncology?",
+      a: "The programme focuses on ocular tumour recognition, staging and coordination of specialist care. It also addresses the role and limitations of clinical evidence in medical decisions and when specialist input may be needed. Contact MGA for the complete curriculum and module details.",
+    },
+    {
+      q: "What is the duration and learning format of this ocular oncology fellowship?",
+      a: "The programme runs for 12 months and offers Online and Hybrid learning modes. The Online Mode supports remote learning, while the Hybrid Mode includes clinical training. Participants also receive mentorship from practising faculty.",
+    },
+    {
+      q: "Does the Online Fellowship in Ocular Oncology include clinical training?",
+      a: "No. Clinical training is available only in the Hybrid Mode. The Online Mode does not include clinical training. Doctors interested in the Hybrid Mode should contact MGA to confirm the training centre, schedule, duration, supervision and type of clinical exposure before admission.",
+    },
+    {
+      q: "What are the fees for the Online and Hybrid Ocular Oncology Fellowship?",
+      a: "The total programme fee is ₹1,50,000 for Online Mode and ₹1,80,000 for Hybrid Mode. The ₹50,000 registration fee is already included in both totals, so there is no additional registration charge. Contact MGA to confirm the latest fees and available payment options.",
+    },
+  ],
+  "fellowship-in-palliative-oncology": [
+    {
+      q: "Who is eligible for the Fellowship in Palliative Oncology?",
+      a: "MBBS doctors with at least one year of post-qualification clinical experience can apply. Doctors practising in India must have valid NMC or State Medical Council registration. International doctors can also apply, subject to the applicable registration and admission requirements. Contact MGA to confirm your eligibility before applying.",
+    },
+    {
+      q: "What topics are covered in the Fellowship in Palliative Oncology?",
+      a: "The programme covers goals-of-care discussions, symptom assessment and coordination of palliative services. It also explores the role and limitations of clinical evidence in medical decisions and when specialist input may be needed. Contact MGA for the complete curriculum and module details.",
+    },
+    {
+      q: "Is an online course in palliative oncology available?",
+      a: "Yes. MGA offers an Online Mode for doctors who want to study remotely. A Hybrid Mode is also available for participants seeking a programme that includes clinical training. Mentorship from practising faculty is also provided. Contact MGA to confirm the learning schedule and programme arrangements.",
+    },
+    {
+      q: "Does the Online Fellowship in Palliative Oncology include clinical training?",
+      a: "No. Clinical training is available only in the Hybrid Mode. The Online Mode does not include clinical training. Doctors considering the Hybrid Mode should contact MGA to confirm the training centre, schedule, duration, supervision and type of clinical exposure before admission.",
+    },
+    {
+      q: "What are the fees for the Online and Hybrid Palliative Oncology Fellowship?",
+      a: "The total programme fee is ₹1,50,000 for Online Mode and ₹1,80,000 for Hybrid Mode. The ₹50,000 registration fee is already included in both totals, so there is no additional registration charge. Contact MGA to confirm the latest fees and available payment options.",
+    },
+  ],
+  "fellowship-in-supportive-oncology": [
+    {
+      q: "Who is eligible for the Fellowship in Supportive Oncology?",
+      a: "MBBS doctors with at least one year of post-qualification clinical experience can apply. Doctors practising in India must have valid NMC or State Medical Council registration. International doctors can also apply, subject to the applicable registration and admission requirements. Contact MGA to confirm your eligibility before applying.",
+    },
+    {
+      q: "What topics are covered in the Fellowship in Supportive Oncology?",
+      a: "The programme focuses on treatment-related complications, supportive interventions and the care needs of patients during and after cancer treatment. It also explores the use and limitations of clinical evidence in medical decisions and when specialist input may be needed. Contact MGA for the complete curriculum and module details.",
+    },
+    {
+      q: "Is an online fellowship in supportive oncology available?",
+      a: "Yes. MGA offers an Online Mode for doctors who want to study remotely. A Hybrid Mode is also available and includes clinical training. Participants also receive mentorship from practising faculty. Contact MGA to confirm the learning schedule and programme arrangements.",
+    },
+    {
+      q: "Does the Online Fellowship in Supportive Oncology include clinical training?",
+      a: "No. Clinical training is available only in the Hybrid Mode. The Online Mode does not include clinical training. Doctors considering the Hybrid Mode should contact MGA to confirm the training centre, schedule, duration, supervision and type of clinical exposure before admission.",
+    },
+    {
+      q: "What are the fees for the Online and Hybrid Fellowship in Supportive Oncology?",
+      a: "The total programme fee is ₹1,50,000 for Online Mode and ₹1,80,000 for Hybrid Mode. The ₹50,000 registration fee is already included in both totals, so there is no additional registration charge. Contact MGA to confirm the latest fees and available payment options.",
+    },
+  ],
+  "fellowship-in-cancer-prevention": [
+    {
+      q: "Who is eligible for the Fellowship in Cancer Prevention?",
+      a: "MBBS doctors with at least one year of post-qualification clinical experience can apply. Doctors practising in India must have valid NMC or State Medical Council registration. International doctors can also apply, subject to the applicable registration and admission requirements. Contact MGA to confirm your eligibility before applying.",
+    },
+    {
+      q: "What topics are covered in the Fellowship in Cancer Prevention?",
+      a: "The programme focuses on modifiable cancer risk factors, cancer prevention strategies and patient counselling. It also explores how clinical findings and available evidence support prevention-related decisions, the limitations of that evidence and when specialist input may be needed. Contact MGA for the complete curriculum and module details.",
+    },
+    {
+      q: "Is an online Fellowship in Cancer Prevention available?",
+      a: "Yes. MGA offers an Online Mode for doctors who want to study remotely. A Hybrid Mode is also available for participants seeking a programme that includes clinical training. The programme also offers mentorship from practising faculty. Contact MGA to confirm the learning schedule and mentorship arrangements.",
+    },
+    {
+      q: "Does the Online Fellowship in Cancer Prevention include clinical training?",
+      a: "No. Clinical training is available only in the Hybrid Mode. The Online Mode does not include clinical training. Doctors considering the Hybrid Mode should contact MGA to confirm the training centre, schedule, duration, supervision and type of clinical exposure before admission.",
+    },
+    {
+      q: "What are the fees for the Online and Hybrid Fellowship in Cancer Prevention?",
+      a: "The total programme fee is ₹1,50,000 for Online Mode and ₹1,80,000 for Hybrid Mode. The ₹50,000 registration fee is already included in both totals, so there is no additional registration charge. Contact MGA to confirm the latest fees and available payment options.",
+    },
+  ],
+  "fellowship-in-cancer-epidemiology": [
+    {
+      q: "Who is eligible for the Fellowship in Cancer Epidemiology?",
+      a: "MBBS doctors with at least one year of post-qualification clinical experience can apply. Doctors practising in India must have valid NMC or State Medical Council registration. International doctors can also apply, subject to applicable registration and admission requirements. Contact MGA to confirm your eligibility before applying.",
+    },
+    {
+      q: "What topics are covered in the Fellowship in Cancer Epidemiology?",
+      a: "The programme covers cancer incidence, prevalence, mortality, genetic and environmental risk factors, molecular epidemiology and cancer biomarkers. It also includes epidemiological study designs, research methods, biostatistics, survival analysis, cancer screening, prevention and cancer registry analysis.",
+    },
+    {
+      q: "Is an Online Fellowship in Cancer Epidemiology available at MGA?",
+      a: "Yes. MGA offers an Online Mode for doctors who want to study cancer epidemiology remotely. The online programme covers cancer burden, risk factors, molecular epidemiology, research methods, cancer screening and prevention. Contact MGA to confirm the learning schedule and programme arrangements.",
+    },
+    {
+      q: "What training is included in the Hybrid Fellowship in Cancer Epidemiology?",
+      a: "The Hybrid Mode includes training in cancer registry and population-based data analysis, cancer risk assessment, screening programme evaluation, research study design and data analysis. It also covers evidence-based cancer control through public health case discussions. Doctors should contact MGA to confirm the training centre, schedule, duration, supervision and practical training arrangements before admission.",
+    },
+    {
+      q: "What are the fees for the Online and Hybrid Fellowship in Cancer Epidemiology?",
+      a: "The total programme fee is ₹1,50,000 for Online Mode and ₹1,80,000 for Hybrid Mode. The ₹50,000 registration fee is included in both totals, so there is no additional registration charge. Contact MGA to confirm the latest fees and available payment options",
+    },
+  ],
+  "fellowship-in-clinical-cancer-screening": [
+    {
+      q: "Who is eligible for the Fellowship in Clinical Cancer Screening?",
+      a: "MBBS doctors with at least one year of post-qualification clinical experience can apply. Doctors practising in India must have valid NMC or State Medical Council registration. International doctors can also apply, subject to the applicable medical registration and admission requirements. Contact MGA to confirm your eligibility before applying.",
+    },
+    {
+      q: "What topics are covered in the Fellowship in Clinical Cancer Screening?",
+      a: "The programme covers cancer screening guidelines, cancer screening eligibility, risk assessment and high-risk population identification. It includes breast, cervical, colorectal, lung and prostate cancer screening. Other topics include HPV testing, Pap smear interpretation principles, PSA testing, screening test accuracy, abnormal findings and diagnostic follow-up.",
+    },
+    {
+      q: "Is an Online Fellowship in Clinical Cancer Screening available at MGA?",
+      a: "Yes. MGA offers an Online Mode for doctors who want to study cancer screening remotely. It covers screening principles, guidelines, eligibility, risk assessment, screening methods and early detection strategies. The Online Mode does not include clinical training. Contact MGA to confirm the learning schedule and programme details.",
+    },
+    {
+      q: "What clinical training is included in the Hybrid Fellowship in Clinical Cancer Screening?",
+      a: "The Hybrid Mode includes clinical case discussions on patient risk assessment, screening eligibility, selection of appropriate tests, interpretation of abnormal findings, diagnostic workup, referral and follow-up planning. These discussions focus on clinical decision-making and cancer screening practices. Clinical training and case discussions are available only in Hybrid Mode, not Online Mode. Contact MGA to confirm the training centre, schedule, duration, supervision and practical training arrangements before admission.",
+    },
+    {
+      q: "What are the fees for the Online and Hybrid Fellowship in Clinical Cancer Screening?",
+      a: "The total programme fee is ₹1,50,000 for Online Mode and ₹1,80,000 for Hybrid Mode. The ₹50,000 registration fee is included in both totals, so there is no additional registration charge. Contact MGA to confirm the latest fees and available payment options.",
+    },
+  ],
+  "fellowship-in-hereditary-cancer-syndromes": [
+    {
+      q: "Who is eligible for the Fellowship in Hereditary Cancer Syndromes?",
+      a: "MBBS doctors with at least one year of post-qualification clinical experience can apply. Doctors practising in India must have valid NMC or State Medical Council registration. International doctors can also apply, subject to the applicable medical registration and admission requirements. Contact MGA to confirm your eligibility before applying.",
+    },
+    {
+      q: "What topics are covered in the Fellowship in Hereditary Cancer Syndromes?",
+      a: "The programme covers cancer genetics, inherited cancer risk, BRCA1 and BRCA2-related cancers, hereditary breast and ovarian cancer syndromes, Lynch syndrome, Li-Fraumeni syndrome and familial polyposis. It also includes germline testing, multigene panels, next-generation sequencing, genetic counselling, VUS report interpretation and high-risk cancer surveillance.",
+    },
+    {
+      q: "Is an Online Fellowship in Hereditary Cancer Syndromes available at MGA?",
+      a: "Yes. MGA offers an Online Mode for doctors who want to study hereditary cancer syndromes remotely. It covers cancer genetics, inherited cancer risk, hereditary risk assessment, genetic counselling, germline testing and genetic report interpretation. The Online Mode does not include clinical training. Contact MGA to confirm the learning schedule and programme details.",
+    },
+    {
+      q: "What clinical training is included in the Hybrid Fellowship in Hereditary Cancer Syndromes?",
+      a: "The Hybrid Mode includes clinical case discussions on family history evaluation, hereditary risk identification, genetic testing indications, patient counselling and germline test results. It also covers VUS report discussions, high-risk cancer surveillance, risk-reduction planning, cascade testing and multidisciplinary hereditary cancer management. These activities focus on case-based learning and clinical understanding. Clinical training and case discussions are available only in Hybrid Mode, not Online Mode. Contact MGA to confirm the training centre, schedule, duration, supervision and practical training arrangements before admission.",
+    },
+    {
+      q: "What are the fees for the Online and Hybrid Fellowship in Hereditary Cancer Syndromes?",
+      a: "The total programme fee is ₹1,50,000 for Online Mode and ₹1,80,000 for Hybrid Mode. The ₹50,000 registration fee is included in both totals, so there is no additional registration charge. Contact MGA to confirm the latest fees and available payment options.",
+    },
+  ],
+  "fellowship-in-genetic-counselling-in-oncology": [
+    {
+      q: "Who is eligible for the Fellowship in Genetic Counselling in Oncology?",
+      a: "MBBS doctors with at least one year of post-qualification clinical experience can apply. Doctors practising in India must have valid NMC or State Medical Council registration. International doctors can also apply, subject to the applicable medical registration and admission requirements. Contact MGA to confirm your eligibility before applying.",
+    },
+    {
+      q: "What topics are covered in the Oncology Genetic Counselling Fellowship?",
+      a: "The programme covers cancer genetics, inheritance patterns, hereditary cancer risk, family history assessment and pedigree analysis. It also includes BRCA-related hereditary breast and ovarian cancer syndromes, Lynch syndrome, genetic testing, multigene panels, next-generation sequencing, pathogenic variants, VUS findings, genetic report interpretation and pre-test and post-test counselling.",
+    },
+    {
+      q: "Is the Fellowship in Genetic Counselling in Oncology available online?",
+      a: "Yes. MGA offers an Online Mode for doctors who want to study cancer genetics and genetic counselling remotely. It covers hereditary cancer risk, family history assessment, genetic testing, NGS, genetic report interpretation, informed consent and personalised screening. The Online Mode does not include clinical case discussions or clinical training. Contact MGA to confirm the learning schedule and programme details.",
+    },
+    {
+      q: "What case-based clinical learning is included in the Hybrid Fellowship in Genetic Counselling in Oncology?",
+      a: "The Hybrid Mode includes clinical case discussions on hereditary cancer risk assessment, genetic testing eligibility and counselling scenarios. Doctors also explore genetic report interpretation, including VUS findings, risk-based screening, preventive management, family counselling, cascade testing and multidisciplinary case discussions. These activities support case-based learning and clinical understanding; they do not imply independent genetic testing or direct patient care. Contact MGA to confirm the training centre, schedule, duration, supervision and practical arrangements before admission.",
+    },
+    {
+      q: "What are the duration, certification and fees for this fellowship?",
+      a: "The programme runs for 12 months and includes mentorship from practising faculty. Participants who meet the completion requirements receive a certificate. The programme offers CPD-aligned and ACTD-aligned certification. The total fee is ₹1,50,000 for Online Mode and ₹1,80,000 for Hybrid Mode. The ₹50,000 registration fee is included in both totals, so there is no additional registration charge. Contact MGA to confirm the certificate details and available payment options",
+    },
+  ],
+  "fellowship-in-cancer-risk-assessment": [
+    {
+      q: "Who is eligible for the Fellowship in Cancer Risk Assessment?",
+      a: "MBBS doctors with at least one year of post-qualification clinical experience can apply. Doctors practising in India must have valid NMC or State Medical Council registration. International doctors can also apply, subject to applicable medical registration and admission requirements. Contact MGA to confirm your eligibility before applying.",
+    },
+    {
+      q: "What topics are covered in the Cancer Risk Assessment Fellowship?",
+      a: "The programme covers hereditary, familial and sporadic cancer risks, genetic, lifestyle, environmental and clinical risk factors, and cancer risk stratification. Doctors study breast, ovarian and colorectal cancer risk evaluation, family history assessment, pedigree analysis and predictive assessment models. The curriculum also includes genetic testing, multigene panels, molecular diagnostics, report interpretation, variants of uncertain significance (VUS), risk-based screening and cancer prevention.",
+    },
+    {
+      q: "Is an Online Course in Cancer Risk Assessment available at MGA?",
+      a: "Yes. MGA offers an Online Mode for doctors who want to study cancer risk assessment and preventive oncology remotely. It covers cancer risk factors, hereditary cancer syndromes, genetic testing, molecular diagnostics, screening, surveillance and cancer prevention. The Online Mode does not include clinical training. Contact MGA to confirm the learning schedule and programme details.",
+    },
+    {
+      q: "What clinical training is included in the Hybrid Fellowship in Cancer Risk Assessment?",
+      a: "The Hybrid Mode includes case-based clinical evaluation of high-risk individuals, family history analysis and hereditary cancer risk identification. Doctors also explore genetic testing scenarios, report interpretation, screening recommendations, preventive management and multidisciplinary case discussions. Clinical training is available only in Hybrid Mode; Online Mode does not include clinical training. Contact MGA to confirm the training centre, schedule, duration, supervision and practical arrangements before admission.",
+    },
+    {
+      q: "What is the duration, fee and certification of the Fellowship in Cancer Risk Assessment?",
+      a: "The programme runs for 12 months and includes mentorship from practising faculty. Participants who meet the completion requirements receive a certificate with CPD-aligned and ACTD-aligned certification. The total fee is ₹1,50,000 for Online Mode and ₹1,80,000 for Hybrid Mode. The ₹50,000 registration fee is included in both totals, so there is no additional registration charge. Contact MGA to confirm certificate details and available payment options",
+    },
+  ],
+  "fellowship-in-preventive-oncology": [
+    {
+      q: "Who is eligible for the Fellowship in Preventive Oncology?",
+      a: "MBBS doctors with at least one year of post-qualification clinical experience can apply. Doctors practising in India must have valid NMC or State Medical Council registration. International doctors can also apply, subject to applicable medical registration and admission requirements. Contact MGA to confirm your eligibility before applying.",
+    },
+    {
+      q: "What topics are covered in the Preventive Oncology Fellowship?",
+      a: "The programme covers cancer biology, carcinogenesis, epidemiology and modifiable and non-modifiable cancer risk factors. Doctors study cancer risk assessment, high-risk patient identification and evidence-based primary, secondary and tertiary prevention. The curriculum also includes breast, cervical and colorectal cancer screening, prevention approaches for lung, oral, prostate and liver cancers, hereditary cancer syndromes, genetic testing and genetic counselling.",
+    },
+    {
+      q: "Is an Online Preventive Oncology Course available at MGA?",
+      a: "Yes. Doctors looking for an online preventive oncology fellowship can choose MGA's Online Mode. It covers cancer biology, cancer risk assessment, risk stratification, screening guidelines, surveillance, lifestyle changes, vaccination, hereditary cancer syndromes and genetic counselling. The Online Mode does not include clinical training. Contact MGA to confirm the learning schedule and programme details.",
+    },
+    {
+      q: "What clinical case discussions are included in the Hybrid Fellowship in Preventive Oncology?",
+      a: "The Hybrid Mode includes clinical case discussions on individual cancer risk assessment, high-risk patient evaluation and patient-specific screening and prevention planning. Doctors also explore breast, cervical and colorectal cancer screening cases, lifestyle counselling, vaccination, risk reduction and multidisciplinary care. Clinical training is available only in Hybrid Mode; Online Mode does not include it. Contact MGA to confirm the training centre, schedule, duration, supervision and practical arrangements before admission.",
+    },
+    {
+      q: "What is the duration, fee and certification of this fellowship?",
+      a: "The programme runs for 12 months and includes mentorship from practising faculty. Participants who meet the completion requirements receive a certificate. The programme offers CPD-aligned and ACTD-aligned certification. The total fee is ₹1,50,000 for Online Mode and ₹1,80,000 for Hybrid Mode. The ₹50,000 registration fee is included in both totals, so there is no additional registration charge. Contact MGA to confirm certificate details and available payment options.",
+    },
+  ],
+  "fellowship-in-theranostics": [
+    {
+      q: "Who is eligible for the Fellowship in Theranostics?",
+      a: "MBBS doctors with at least one year of post-qualification clinical experience can apply. Doctors practising in India must have valid NMC or State Medical Council registration. International doctors can also apply, subject to applicable medical registration and admission requirements. Contact MGA to confirm your eligibility before applying.",
+    },
+    {
+      q: "What does the Theranostics Course cover?",
+      a: "The theranostics course covers precision medicine, molecular imaging, nuclear medicine and radiopharmaceutical sciences. Doctors study diagnostic and therapeutic radionuclides, PET/CT and SPECT/CT imaging, targeted radionuclide therapy, dosimetry and treatment planning. The curriculum also includes PSMA-based imaging and therapy for prostate cancer, along with somatostatin receptor imaging and PRRT for neuroendocrine tumours.",
+    },
+    {
+      q: "Can I enrol in an Online Course in Theranostics at MGA?",
+      a: "Yes. MGA offers an Online Mode for doctors who want to study theranostics remotely. The curriculum covers molecular imaging, radiopharmaceuticals, PET/CT, SPECT/CT, targeted radionuclide therapy and precision oncology. Online Mode does not include clinical training. Contact MGA to confirm the learning schedule and programme details.",
+    },
+    {
+      q: "Does the Hybrid Fellowship in Theranostics include clinical training?",
+      a: "Yes. Clinical training is available only in the Hybrid Mode. It includes case discussions on patient selection, eligibility assessment, theranostic imaging, PSMA-based therapy, PRRT, treatment planning, dosimetry, toxicity and response assessment. The Online Mode does not include clinical training. Contact MGA to confirm the training centre, schedule, duration, supervision and practical arrangements before admission.",
+    },
+    {
+      q: "What is the duration, fee and certification of the Fellowship in Theranostics?",
+      a: "The programme runs for 12 months and includes mentorship from practising faculty. Participants who meet the completion requirements receive a certificate. The programme offers CPD-aligned and ACTD-aligned certification. The total fee is ₹1,50,000 for Online Mode and ₹1,80,000 for Hybrid Mode. The ₹50,000 registration fee is included in both totals, so there is no additional registration charge. Contact MGA to confirm certificate details and available payment options.",
+    },
+  ],
+  "fellowship-in-nuclear-medicine-oncology": [
+    {
+      q: "Who is eligible for the Fellowship in Nuclear Medicine Oncology?",
+      a: "MBBS doctors with at least one year of post-qualification clinical experience can apply. Doctors practising in India must have valid NMC or State Medical Council registration. International doctors can also apply, subject to applicable medical registration and admission requirements. Contact MGA to confirm your eligibility before applying.",
+    },
+    {
+      q: "What does the course in Nuclear Medicine Oncology cover?",
+      a: "The course in nuclear medicine oncology covers nuclear medicine physics, radioactivity, radiopharmaceutical sciences and nuclear imaging. Doctors study PET/CT, SPECT/CT, gamma camera imaging and FDG PET for tumour metabolic evaluation. The curriculum also includes cancer diagnosis, staging, metastatic evaluation, restaging and recurrence assessment. Other topics include imaging in solid tumours and haematological malignancies, PSMA imaging, targeted radionuclide therapy and somatostatin receptor imaging.",
+    },
+    {
+      q: "Is a Nuclear Medicine Oncology Online Course available at MGA?",
+      a: "Yes. MGA offers a nuclear medicine oncology online course through its Online Mode for doctors who want to study remotely. The curriculum covers nuclear medicine physics, radiopharmaceuticals, PET/CT, SPECT/CT, FDG PET, PSMA imaging, somatostatin receptor imaging, radiation dosimetry and treatment response assessment. Online Mode does not include clinical training. Contact MGA to confirm the learning schedule and programme details.",
+    },
+    {
+      q: "Does the Hybrid Fellowship in Nuclear Medicine Oncology include clinical training?",
+      a: "Yes. Clinical training is available only in the Hybrid Mode. It includes case discussions on PET/CT interpretation, cancer staging, imaging in solid tumours and haematological malignancies, PSMA-based imaging, prostate cancer evaluation and neuroendocrine tumour imaging. Doctors also explore theranostic treatment planning, treatment response, follow-up and multidisciplinary cancer imaging discussions. Online Mode does not include clinical training. Contact MGA to confirm the training centre, schedule, duration, supervision and practical arrangements before admission.",
+    },
+    {
+      q: "What is the duration, fee and certification of the Fellowship in Nuclear Medicine Oncology?",
+      a: "The programme runs for 12 months and includes mentorship from practising faculty. Participants who meet the completion requirements receive a certificate with CPD-aligned and ACTD-aligned certification. The total fee is ₹1,50,000 for Online Mode and ₹1,80,000 for Hybrid Mode. The ₹50,000 registration fee is included in both totals, so there is no additional registration charge. Contact MGA to confirm certificate details and available payment options.",
+    },
+  ],
+  "fellowship-in-pet-ct-imaging": [
+    {
+      q: "Who is eligible for the Fellowship in PET-CT Imaging?",
+      a: "MBBS doctors with at least one year of post-qualification clinical experience can apply. Doctors practising in India must have valid NMC or State Medical Council registration. International applicants can also apply, subject to applicable medical registration and admission requirements. Contact MGA to confirm your eligibility before applying.",
+    },
+    {
+      q: "What does the PET-CT Course cover?",
+      a: "The PET-CT course covers nuclear medicine physics, positron emission principles, PET image reconstruction, radiopharmaceuticals and PET tracers. Doctors study FDG uptake, tracer biodistribution, patient preparation, image acquisition protocols and image quality optimisation. The curriculum also includes normal physiological tracer distribution, cancer detection, staging, metastatic evaluation, restaging, recurrence assessment and treatment response. Other topics include lymphoma imaging and PET-CT applications in haematological malignancies.",
+    },
+    {
+      q: "Can I enrol in an Online PET-CT Course at MGA?",
+      a: "Yes. MGA offers an online PET-CT course for doctors who want to study PET-CT imaging remotely. Doctors looking for a PET-CT imaging online fellowship can choose this learning mode. Online training covers PET-CT principles, nuclear medicine physics, radiopharmaceuticals, FDG uptake, image reconstruction, acquisition protocols, PSMA PET and SSTR imaging. Online Mode does not include clinical training. Contact MGA to confirm the learning schedule and programme details.",
+    },
+    {
+      q: "Does the Hybrid Fellowship in PET-CT Imaging include clinical training?",
+      a: "Yes. Clinical training is available only in the Hybrid Mode. It includes clinical case discussions on FDG PET-CT image interpretation, physiological tracer uptake, cancer staging, metastatic evaluation and lymphoma imaging. Doctors also discuss PSMA PET-CT, neuroendocrine imaging, advanced PET tracer applications, diagnostic pitfalls, SUV assessment, structured reporting and treatment response evaluation. Online Mode does not include clinical training. Contact MGA to confirm the training centre, schedule, duration, supervision and practical arrangements before admission.",
+    },
+    {
+      q: "What is the duration, fee and certification of the Fellowship in PET-CT Imaging?",
+      a: "The programme runs for 12 months and includes mentorship from practising faculty. Participants who meet the completion requirements receive a certificate with CPD-aligned and ACTD-aligned certification. The total fee is ₹1,50,000 for Online Mode and ₹1,80,000 for Hybrid Mode. The ₹50,000 registration fee is included in both totals, so there is no additional registration charge. Contact MGA to confirm certificate details and available payment options.",
+    },
+  ],
+  "fellowship-in-molecular-imaging-in-oncology": [
+    {
+      q: "Who is eligible for the Fellowship in Molecular Imaging in Oncology?",
+      a: "MBBS doctors with at least one year of post-qualification clinical experience can apply. Doctors practising in India must have valid NMC or State Medical Council registration. International applicants can also apply, subject to applicable registration and admission requirements. Contact MGA to confirm your eligibility before applying.",
+    },
+    {
+      q: "What topics are covered in the Fellowship in Molecular Imaging in Oncology?",
+      a: "The programme covers molecular imaging physics, tumour biology, imaging biomarkers, radiopharmaceuticals and molecular tracers. Doctors study PET, SPECT, PET-CT, SPECT-CT, FDG imaging, tumour metabolic assessment and receptor-based imaging. It also explores cancer diagnosis, staging, restaging, recurrence detection, treatment response assessment and theranostics. Doctors comparing a clinical course in molecular imaging in oncology can review these curriculum topics when considering the programme.",
+    },
+    {
+      q: "Can I pursue the Fellowship in Molecular Imaging in Oncology online?",
+      a: "Yes. MGA offers an Online Mode for doctors who want to study molecular imaging remotely. It is an option for doctors looking for an onco imaging fellowship online. Online training covers molecular imaging principles, radiopharmaceuticals, imaging biomarkers, targeted tracers, PET-CT, SPECT-CT, FDG imaging and theranostics. Online Mode does not include clinical training. Contact MGA to confirm the learning schedule and admission details.",
+    },
+    {
+      q: "What clinical training does the Hybrid Mode include?",
+      a: "Clinical training is available only in the Hybrid Mode. It includes oncology case discussions covering PET-CT and SPECT-CT image interpretation, tumour characterisation, solid tumours, haematological malignancies, receptor-based imaging and molecular biomarker evaluation. Discussions also cover quantitative imaging, treatment response, disease monitoring and multidisciplinary cancer management. Contact MGA to confirm the training centre, schedule, duration, supervision and practical arrangements before admission.",
+    },
+    {
+      q: "What is the duration, fee and certification of the programme?",
+      a: "The Fellowship in Molecular Imaging in Oncology runs for 12 months and includes mentorship from practising faculty. Participants who meet the completion requirements receive a certificate with CPD-aligned and ACTD-aligned certification. The total fee is ₹1,50,000 for Online Mode and ₹1,80,000 for Hybrid Mode. The ₹50,000 registration fee is included in both totals, so there is no additional registration charge. Contact MGA to confirm certificate details and available payment options.",
+    },
+  ],
+  "fellowship-in-cancer-genomics": [
+    {
+      q: "Who is eligible for the Fellowship in Cancer Genomics?",
+      a: "MBBS doctors with valid NMC or State Medical Council registration and at least one year of post-qualification clinical experience can apply. The programme is open to eligible doctors practising in India and internationally. International applicants should contact MGA to confirm the applicable medical registration and admission requirements.",
+    },
+    {
+      q: "What topics are covered in the Fellowship in Cancer Genomics?",
+      a: "The curriculum covers cancer genetics, molecular biology, oncogenic pathways, somatic and germline mutations, hereditary cancer syndromes and genomic alterations. Doctors also study next-generation sequencing (NGS), targeted gene panels, molecular profiling, biomarker identification and genomic variant interpretation. Other topics include genomic reporting, liquid biopsy, circulating tumour DNA (ctDNA), bioinformatics and precision oncology.",
+    },
+    {
+      q: "Is a cancer genomics online course available for MBBS doctors?",
+      a: "Yes. MGA offers an Online Mode for eligible MBBS doctors who want to study cancer genomics remotely. It covers molecular genetics, NGS, genomic profiling, biomarker identification, variant interpretation and precision oncology. The Online Mode does not include clinical case discussions or clinical training. Doctors interested in these additional learning activities can enquire about the Hybrid Mode.",
+    },
+    {
+      q: "What is the difference between the Online and Hybrid Fellowship in Cancer Genomics?",
+      a: "The Online Mode provides remote learning through the programme curriculum. The Hybrid Mode includes additional clinical case discussions and molecular interpretation sessions covering genomic test selection, NGS report interpretation, mutation analysis, biomarker assessment and precision oncology. Contact MGA to confirm the Hybrid training centre, schedule, duration, supervision and practical arrangements before enrolment.",
+    },
+    {
+      q: "What are the fees for the Online and Hybrid Fellowship in Cancer Genomics?",
+      a: "The total programme fee is ₹1,50,000 for Online Mode and ₹1,80,000 for Hybrid Mode. Both fees include the ₹50,000 registration fee, so there is no additional registration charge. Contact MGA to confirm the latest fee details and available payment options.",
+    },
+  ],
+  "fellowship-in-cancer-biomarker-testing": [
+    {
+      q: "Who is eligible for the Fellowship in Cancer Biomarker Testing?",
+      a: "MBBS doctors with valid NMC or State Medical Council registration and at least one year of post-qualification clinical experience can apply. The programme is open to eligible doctors practising in India and internationally. International applicants should contact MGA to confirm the applicable medical registration and admission requirements.",
+    },
+    {
+      q: "What topics are covered in the Fellowship in Cancer Biomarker Testing?",
+      a: "The curriculum covers diagnostic, prognostic, predictive and monitoring biomarkers, immunohistochemistry (IHC), marker selection, scoring systems and molecular diagnostics. Doctors also study next-generation sequencing (NGS), targeted gene panels, molecular profiling and biomarker testing in breast, lung, colorectal, gastrointestinal and haematological cancers. Other topics include ER, PR, HER2, PD-L1, MSI, MMR, TMB, liquid biopsy and biomarker interpretation for targeted therapy and immunotherapy.",
+    },
+    {
+      q: "Is an Online Fellowship in Cancer Biomarker Testing available?",
+      a: "Yes. MGA offers an Online Mode for eligible MBBS doctors who want to study cancer biomarker testing remotely. The curriculum includes IHC, molecular testing, NGS, genomic profiling, cancer-specific biomarkers and molecular report interpretation. The Online Mode does not include clinical training. Doctors interested in clinical case discussions can enquire about the Hybrid Mode.",
+    },
+    {
+      q: "What is the difference between the Online and Hybrid Fellowship in Cancer Biomarker Testing?",
+      a: "The Online Mode provides remote learning through the programme curriculum but does not include clinical training. The Hybrid Mode includes clinical training through case discussions covering biomarker selection, testing strategies, IHC results, molecular reports, genomic alterations, predictive biomarkers and treatment response monitoring. Contact MGA to confirm the Hybrid training centre, schedule, duration, supervision and practical activities before enrolment.",
+    },
+    {
+      q: "What are the fees for the Online and Hybrid Fellowship in Cancer Biomarker Testing?",
+      a: "The total programme fee is ₹1,50,000 for Online Mode and ₹1,80,000 for Hybrid Mode. Both fees include the ₹50,000 registration fee, so there is no additional registration charge. Contact MGA to confirm the latest fee details and available payment options.",
+    },
+  ],
+  "fellowship-in-cancer-research": [
+    {
+      q: "Who is eligible for the Fellowship in Cancer Research?",
+      a: "MBBS doctors with valid NMC or State Medical Council registration and at least one year of post-qualification clinical experience can apply. The programme is open to eligible doctors practising in India and internationally. International applicants should contact MGA to confirm the applicable medical registration and admission requirements.",
+    },
+    {
+      q: "What topics are covered in the Fellowship in Cancer Research?",
+      a: "The curriculum covers cancer biology, molecular mechanisms, tumour research, research methodology, hypothesis formulation, study design and protocol development. Doctors also study cancer epidemiology, biostatistics, oncology clinical trial design, research ethics, literature review, critical appraisal, systematic reviews, meta-analysis, scientific writing, publication strategies, translational oncology, cancer genomics, biomarkers and precision oncology.",
+    },
+    {
+      q: "Is an Online Fellowship in Cancer Research available for MBBS doctors?",
+      a: "Yes. MGA offers an Online Mode for eligible MBBS doctors who want to study cancer research remotely. The curriculum includes cancer biology, research methodology, study design, biostatistics, clinical trials, research ethics, literature review, scientific writing and research data analysis. The Online Mode does not include clinical training.",
+    },
+    {
+      q: "What is the difference between the Online and Hybrid Fellowship in Cancer Research?",
+      a: "The Online Mode provides remote learning through the programme curriculum. The Hybrid Mode includes clinical training through oncology research case discussions covering research question development, hypothesis formulation, study planning, trial protocols, endpoint selection, data interpretation, statistical analysis and evidence appraisal. Contact MGA to confirm the Hybrid training centre, schedule, duration, supervision and practical activities included before enrolment.",
+    },
+    {
+      q: "What are the fees for the Online and Hybrid Fellowship in Cancer Research?",
+      a: "The total programme fee is ₹1,50,000 for Online Mode and ₹1,80,000 for Hybrid Mode. Both fees include the ₹50,000 registration fee, so there is no additional registration charge. Contact MGA to confirm the latest fee details and available payment options.",
+    },
+  ],
+  "fellowship-in-immunohistochemistry": [
+    {
+      q: "Who is eligible for the Fellowship in Immunohistochemistry?",
+      a: "MBBS doctors with valid NMC or State Medical Council registration and at least one year of post-qualification clinical experience can apply. The programme is open to eligible doctors practising in India and internationally. International applicants should contact MGA to confirm the applicable medical registration and admission requirements.",
+    },
+    {
+      q: "What topics are covered in the Fellowship in Immunohistochemistry?",
+      a: "The curriculum covers IHC principles, antigen–antibody interactions, tissue preparation, fixation, processing, antigen retrieval, antibody selection and staining protocols. Doctors also study IHC workflows, detection systems, positive and negative controls, assay optimisation, validation, quality assurance, microscopic evaluation and staining interpretation. Cancer-related applications include ER, PR, HER2 and Ki-67 in breast cancer, along with PD-L1, MMR and IHC applications in lung, gastrointestinal, colorectal, ovarian and prostate cancers, and haematolymphoid malignancies.",
+    },
+    {
+      q: "Is an Online Immunohistochemistry Fellowship available for MBBS doctors?",
+      a: "Yes. MGA offers an online immunohistochemistry fellowship for eligible MBBS doctors who want to study IHC remotely. This immunohistochemistry online course covers tissue preparation, antigen retrieval, antibody selection, staining protocols, detection systems, quality assurance and biomarker interpretation. The Online Mode does not include clinical training.",
+    },
+    {
+      q: "Does the Hybrid Fellowship in Immunohistochemistry include clinical training?",
+      a: "Yes. The Hybrid Mode includes clinical training through IHC slide interpretation and histopathology case discussions. These cover microscopic evaluation, staining patterns, HER2 scoring, hormone receptor assessment, IHC panels in solid tumours and haematolymphoid malignancies, marker selection, differential diagnosis and clinicopathological correlation. Contact MGA to confirm the training centre, schedule, duration, supervision and practical activities included before enrolment. The Online Mode does not include clinical training.",
+    },
+    {
+      q: "What are the fees for the Online and Hybrid Fellowship in Immunohistochemistry?",
+      a: "The total programme fee is ₹1,50,000 for Online Mode and ₹1,80,000 for Hybrid Mode. Both fees include the ₹50,000 registration fee, so there is no additional registration charge. Contact MGA to confirm the latest fee details and available payment options.",
+    },
+  ],
+  "fellowship-in-clinical-trials-in-oncology": [
+    {
+      q: "Who is eligible for the Fellowship in Clinical Trials in Oncology?",
+      a: "MBBS doctors with valid NMC or State Medical Council registration and at least one year of post-qualification clinical experience can apply. The programme is open to eligible doctors practising in India and internationally. International applicants should contact MGA to confirm the applicable medical registration and admission requirements.",
+    },
+    {
+      q: "What topics are covered in the Fellowship in Clinical Trials in Oncology?",
+      a: "The curriculum covers oncology clinical research, cancer research methodology and Phase I, II, III and IV clinical trials. Doctors study clinical trial design, protocols, research objectives, patient selection, eligibility criteria, randomisation, blinding and control groups. It also includes cancer drug development, investigational therapies, informed consent, ethical patient communication, research ethics and regulatory responsibilities. Doctors also learn how clinical trials assess treatment efficacy and safety.",
+    },
+    {
+      q: "Is an Online Oncology Clinical Trial Course available for MBBS doctors?",
+      a: "Yes. MGA offers an Online Mode for eligible MBBS doctors who want to study oncology clinical trials remotely. The programme covers clinical trial development, trial phases, protocols, randomisation, patient eligibility, informed consent, research ethics and cancer drug development. The Online Mode does not include clinical training.",
+    },
+    {
+      q: "Does the Hybrid Fellowship in Clinical Trials in Oncology include clinical training?",
+      a: "Yes. The Hybrid Mode includes clinical training, while the Online Mode does not. Before enrolment, applicants should contact MGA to confirm the training centre, schedule, duration, supervision and specific clinical activities included in the programme. This helps doctors understand the practical training arrangements before choosing a learning mode.",
+    },
+    {
+      q: "What are the fees for the Online and Hybrid Fellowship in Clinical Trials in Oncology?",
+      a: "The total programme fee is ₹1,50,000 for Online Mode and ₹1,80,000 for Hybrid Mode. Both fees include the ₹50,000 registration fee, so there is no additional registration charge. Contact MGA to confirm the latest fee details and available payment options.",
+    },
+  ],
+  "fellowship-in-cancer-pharmacology": [
+    {
+      q: "Who is eligible for the Fellowship in Cancer Pharmacology?",
+      a: "MBBS doctors with valid NMC or State Medical Council registration and at least one year of post-qualification clinical experience can apply. The programme is open to eligible doctors practising in India and internationally. International applicants should contact MGA to confirm the applicable medical registration and admission requirements.",
+    },
+    {
+      q: "What topics are covered in the Fellowship in Cancer Pharmacology?",
+      a: "The curriculum covers anticancer drug mechanisms, cytotoxic chemotherapy, targeted therapies, immunotherapy and hormonal treatments. Doctors also study biomarker-guided treatment, pharmacokinetics, pharmacodynamics, drug interactions, adverse drug reactions, toxicity assessment, supportive care medications and pharmacovigilance. The Hybrid curriculum also includes cancer drug case studies and pharmacotherapy discussions.",
+    },
+    {
+      q: "Is the Fellowship in Cancer Pharmacology available online?",
+      a: "Yes. MGA offers an Online Mode for eligible MBBS doctors who want to study cancer pharmacology remotely. This cancer pharmacology course covers anticancer drug mechanisms, chemotherapy, targeted therapy, immunotherapy, hormonal treatments, pharmacokinetics, pharmacodynamics and drug interactions. The Online Mode does not include clinical training.",
+    },
+    {
+      q: "Does the Hybrid Fellowship in Cancer Pharmacology include clinical training?",
+      a: "Yes. The Hybrid Mode includes clinical training through cancer drug case studies, toxicity assessment and pharmacotherapy discussions. Topics include commonly used anticancer drugs and their indications, cancer treatment regimens, adverse event scenarios, drug interactions, supportive care, medication safety and personalised cancer treatment approaches. Contact MGA to confirm the training centre, schedule, duration, supervision and specific activities before enrolment. The Online Mode does not include clinical training.",
+    },
+    {
+      q: "What are the fees for the Online and Hybrid Fellowship in Cancer Pharmacology?",
+      a: "The total programme fee is ₹1,50,000 for Online Mode and ₹1,80,000 for Hybrid Mode. Both fees include the ₹50,000 registration fee, so there is no additional registration charge. Contact MGA to confirm the latest fee details and available payment options.",
+    },
+  ],
+  "fellowship-in-cancer-genetics": [
+    {
+      q: "Who is eligible for the Fellowship in Cancer Genetics?",
+      a: "Applicants interested in the Fellowship in Cancer Genetics should contact Medical Global Academy (MGA) to confirm the admission requirements. The accepted medical qualifications, registration requirements and minimum clinical experience should be verified with the admissions team before applying.",
+    },
+    {
+      q: "What topics are covered in the Fellowship in Cancer Genetics?",
+      a: "The programme covers cancer genetics, oncogenes, tumour suppressor genes and hereditary cancer syndromes. Doctors study BRCA-associated cancers, Lynch syndrome, germline and somatic genetic alterations, genetic testing, gene panels and next-generation sequencing. The curriculum also includes genetic variant classification and interpretation, molecular profiling, genetic counselling and cancer risk assessment.",
+    },
+    {
+      q: "Is the Fellowship in Cancer Genetics available online?",
+      a: "Yes. MGA offers an Online Mode for doctors who want to study cancer genetics remotely. This cancer genetics online course covers cancer genomics, hereditary cancer syndromes, genetic testing, gene panels, next-generation sequencing, genetic variant interpretation and precision oncology. Doctors looking for a cancer genetics course online can choose this learning mode. Online learning does not include clinical training.",
+    },
+    {
+      q: "Does the Hybrid Fellowship in Cancer Genetics include clinical training?",
+      a: "Yes. The Hybrid Mode includes clinical training through hereditary cancer case studies and genomic interpretation discussions. Activities cover family history assessment, BRCA-associated cancers, Lynch syndrome, genetic testing reports and molecular profiling. Discussions also explore the implications of genomic findings for cancer risk, surveillance and preventive approaches. Contact MGA to confirm the training centre, schedule, duration, supervision and specific activities before enrolment. The Online Mode does not include clinical training.",
+    },
+    {
+      q: "What are the duration and fees for the Fellowship in Cancer Genetics?",
+      a: "The Fellowship in Cancer Genetics runs for 12 months. The total programme fee is ₹1,50,000 for Online Mode and ₹1,80,000 for Hybrid Mode. Both fees include the ₹50,000 registration fee, so there is no additional registration charge. The programme also includes mentorship from practising faculty. Contact MGA to confirm the latest fee details, payment options and completion requirements.",
+    },
+  ],
+  "fellowship-in-precision-diagnostic-oncology": [
+    {
+      q: "Who is eligible for the Fellowship in Precision Diagnostic Oncology?",
+      a: "MBBS-qualified doctors with valid NMC or State Medical Council registration and at least one year of post-qualification clinical experience can apply. Doctors practising in India and internationally are eligible, subject to applicable medical registration requirements.",
+    },
+    {
+      q: "What is the duration and learning mode of the Fellowship in Precision Diagnostic Oncology?",
+      a: "The fellowship is a 12-month program with online and hybrid learning options. Both modes include online training, while the hybrid mode also includes clinical training.",
+    },
+    {
+      q: "Does the online fellowship in Precision Diagnostic Oncology include clinical training?",
+      a: "No. Clinical training is available only in the hybrid mode. The online mode focuses on online learning covering molecular diagnostics, cancer biomarkers, genomic profiling and related subjects.",
+    },
+    {
+      q: "What is the total fee for the Precision Diagnostic Oncology course?",
+      a: "The total online program fee is ₹1,50,000, while the total hybrid program fee is ₹1,80,000. The ₹50,000 registration fee is included in both total program fees and is not an additional charge.",
+    },
+    {
+      q: "What clinical learning is included in the hybrid Diagnostic Oncology Fellowship?",
+      a: "The hybrid mode includes molecular diagnostic case studies and precision oncology discussions. Doctors review molecular diagnostic reports, cancer biomarker results, genomic findings and actionable therapeutic targets through case-based learning.",
+    },
+  ],
 };
 
 /* ==================================================================

@@ -11,12 +11,20 @@ const load = (kind, slug) => {
   return loader ? loader() : Promise.resolve(null);
 };
 
+/* JSON nahi mile to courseSeo.js se SEO data lo (lazy load) */
+const loadFallbackSeo = async (slug) => {
+  const { COURSE_SEO } = await import("./courseSeo.js");
+  return COURSE_SEO[slug] || null;
+};
+
 export async function loadCourseData(slug) {
-  const [meta, seo, overview] = await Promise.all([
+  const [meta, seoJson, overview] = await Promise.all([
     load("meta", slug),
     load("seo", slug),
     load("overview", slug),
   ]);
+
+  const seo = seoJson || (await loadFallbackSeo(slug));
 
   /* Purana getCourseMeta() ka behaviour: title se brand hata do */
   const cleanedMeta = meta
