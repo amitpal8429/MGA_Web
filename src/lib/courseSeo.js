@@ -4822,6 +4822,178 @@ export const COURSE_SEO = {
     ],
   },
 
+  // ===== Cardiology fellowships (added from sheet) =====
+ 
+  "fellowship-in-artificial-intelligence-in-cardiology": {
+    metaTitle: "Fellowship in Artificial Intelligence in Cardiology | EMI",
+    metaDescription:
+      "Specialise in AI-driven cardiology using this CPD & ACTD-accredited fellowship for MBBS doctors, through case-based learning and flexible EMI today",
+    primaryKeyword: "fellowship in artificial intelligence in cardiology",
+    tags:
+      "fellowship in artificial intelligence in cardiology, ai in cardiology course, artificial intelligence in cardiology, ai applications in cardiovascular care, ai model performance, model validation, bias in cardiovascular applications, cardiovascular applications, ai-based findings, clinical decision-making",
+    altText: "fellowship in artificial intelligence in cardiology doctor using AI on a laptop to analyse a 3D heart, ECG waves and echo images",
+    overview:
+      "The Fellowship in Artificial Intelligence in Cardiology at Medical Global Academy (MGA) is a 12-month programme designed for MBBS doctors seeking structured learning in AI applications in cardiovascular care. It focuses on AI model performance, validation and bias in cardiovascular applications. Doctors explore how AI model performance is assessed, why model validation is important and how bias can affect the reliability of AI-based findings. The programme also helps doctors understand the limitations of available evidence, assess findings carefully and recognise when specialist input may be needed. These learning areas provide a foundation for understanding the role of artificial intelligence in cardiology and its relevance to clinical decision-making. MGA offers Online and Hybrid learning modes. The Online Mode allows eligible doctors to study remotely, while the Hybrid Mode includes clinical training. Clinical training is not available in the Online Mode. Doctors considering the Hybrid Mode should contact MGA to confirm the training centre, schedule, duration, supervision and practical activities. Applicants must hold an MBBS degree, have valid NMC or State Medical Council registration and at least one year of post-qualification clinical experience. The programme is open to eligible doctors practising in India and internationally, subject to applicable registration and admission requirements. Participants receive mentorship from practising faculty. On meeting the programme completion requirements, they receive a certificate. The programme offers CPD-aligned and ACTD-aligned certification. The total fee is ₹1,50,000 for Online Mode and ₹1,80,000 for Hybrid Mode. Both fees include the ₹50,000 registration fee, with no additional registration charge. Contact MGA to check your eligibility, compare the learning modes and enquire about admission.",
+    faqs: [
+      {
+        q: "Who is eligible for the Fellowship in Artificial Intelligence in Cardiology?",
+        a: "MBBS doctors with valid NMC or State Medical Council registration and at least one year of post-qualification clinical experience can apply. The programme is open to eligible doctors practising in India and internationally. International applicants should contact MGA to confirm the applicable registration and admission requirements.",
+      },
+      {
+        q: "What topics are covered in the Artificial Intelligence in Cardiology Fellowship?",
+        a: "The programme focuses on three key areas: AI model performance, model validation and bias in cardiovascular applications. Doctors explore how model performance is assessed, why validation matters and how bias can affect the reliability of AI-based findings. They also learn to recognise the limitations of available evidence when evaluating these findings. Contact MGA for the detailed curriculum and module-wise learning outcomes.",
+      },
+      {
+        q: "Is an Online AI in Cardiology course available for MBBS doctors?",
+        a: "Yes. MGA offers an Online Fellowship in Artificial Intelligence in Cardiology for eligible MBBS doctors who want to study remotely. The programme covers AI model performance, validation and bias in cardiovascular applications. The Online Mode does not include clinical training. Doctors who prefer a programme with clinical training can enquire about the Hybrid Mode.",
+      },
+      {
+        q: "What is the difference between the Online and Hybrid Fellowship in Artificial Intelligence in Cardiology?",
+        a: "The Online Mode allows doctors to study remotely without clinical training, while the Hybrid Mode includes clinical training. Before enrolling in the Hybrid Mode, contact MGA to confirm the training centre, schedule, duration, supervision and practical activities included in the programme.",
+      },
+      {
+        q: "What are the duration, fees and certification details of the Fellowship in Artificial Intelligence in Cardiology?",
+        a: "The programme runs for 12 months and includes mentorship from practising faculty. Participants who meet the completion requirements receive a certificate, and the programme offers CPD-aligned and ACTD-aligned certification. The total fee is ₹1,50,000 for Online Mode and ₹1,80,000 for Hybrid Mode. Both fees include the ₹50,000 registration fee, so there is no additional registration charge. Contact MGA to confirm certificate details and available payment options.",
+      },
+    ],
+  },
+
+  "fellowship-in-telecardiology": {
+    metaTitle: "Fellowship in Telecardiology | CPD & ACTD Accredited | EMI",
+    metaDescription:
+      "Build expertise in telecardiology with this CPD & ACTD-accredited fellowship for MBBS doctors — case-based learning, valid certification, flexible EMI today",
+    primaryKeyword: "fellowship in telecardiology",
+    tags:
+      "fellowship in telecardiology, telecardiology fellowship for doctors, telecardiology, remote consultation, patient triage, continuity of cardiovascular care, cardiovascular assessment, telecardiology fellowship fees, telecardiology eligibility",
+    altText: "fellowship in telecardiology doctor on a video call with an elderly patient, tracking heart rate and ECG remotely on a laptop",
+    overview:
+      "The Fellowship in Telecardiology at Medical Global Academy (MGA) is a 12-month programme designed for MBBS doctors seeking structured learning in telecardiology. This telecardiology fellowship for doctors focuses on remote consultation, patient triage and continuity of cardiovascular care. The programme helps doctors understand how remote consultations support cardiovascular assessment, how patient triage guides care decisions and how follow-up processes help maintain continuity of care. It also highlights the limitations of remote assessment, the role of available clinical findings in decision-making and when specialist input may be needed. MGA offers Online and Hybrid learning modes. The Online Mode allows eligible doctors to study remotely, while the Hybrid Mode includes clinical training. Clinical training is not available in the Online Mode. Doctors considering the Hybrid Mode should contact MGA to confirm the training centre, schedule, duration, supervision and practical activities. Applicants must hold an MBBS degree, have valid NMC or State Medical Council registration and at least one year of post-qualification clinical experience. The programme is open to eligible doctors practising in India and internationally, subject to applicable registration and admission requirements. Participants receive mentorship from practising faculty. On meeting the programme completion requirements, they receive a certificate. The programme offers CPD-aligned and ACTD-aligned certification. The total fee is ₹1,50,000 for Online Mode and ₹1,80,000 for Hybrid Mode. Both fees include the ₹50,000 registration fee, so there is no additional registration charge. Contact MGA to check your eligibility, compare the learning modes and enquire about admission.",
+    faqs: [
+      {
+        q: "Who is eligible for the Fellowship in Telecardiology?",
+        a: "MBBS doctors with valid NMC or State Medical Council registration and at least one year of post-qualification clinical experience can apply. The programme is open to eligible doctors practising in India and internationally. International applicants should contact MGA to confirm the applicable registration and admission requirements.",
+      },
+      {
+        q: "What topics are covered in the Telecardiology Fellowship?",
+        a: "The programme focuses on three key areas: remote consultation, patient triage and continuity of cardiovascular care. These areas help doctors understand remote cardiovascular assessment, care decisions and follow-up processes. The programme also covers the limitations of remote assessment and when specialist input may be needed. Contact MGA for the detailed curriculum and module-wise learning outcomes.",
+      },
+      {
+        q: "Is an Online Fellowship in Telecardiology available for MBBS doctors?",
+        a: "Yes. MGA offers an Online Mode for eligible MBBS doctors who want to study telecardiology remotely. This mode does not include clinical training. Doctors who prefer a programme with clinical training can enquire about the Hybrid Mode.",
+      },
+      {
+        q: "What is the difference between the Online and Hybrid Fellowship in Telecardiology?",
+        a: "The Online Mode allows doctors to study remotely without clinical training, while the Hybrid Mode includes clinical training. Before enrolling in the Hybrid Mode, contact MGA to confirm the training centre, schedule, duration, supervision and practical activities included in the programme.",
+      },
+      {
+        q: "What are the duration, fees and certification details of the Fellowship in Telecardiology?",
+        a: "The programme runs for 12 months and includes mentorship from practising faculty. Participants who meet the completion requirements receive a certificate, and the programme offers CPD-aligned and ACTD-aligned certification. The total fee is ₹1,50,000 for Online Mode and ₹1,80,000 for Hybrid Mode. Both fees include the ₹50,000 registration fee, so there is no additional registration charge. Contact MGA to confirm certificate details and available payment options.",
+      },
+    ],
+  },
+
+  "fellowship-in-remote-cardiac-monitoring": {
+    metaTitle: "Fellowship in Remote Cardiac Monitoring | CPD Accredited",
+    metaDescription:
+      "Gain expertise in remote cardiac monitoring through this CPD & ACTD-accredited fellowship for MBBS doctors, with case-based learning and flexible EMI today",
+    primaryKeyword: "fellowship in remote cardiac monitoring",
+    tags:
+      "fellowship in remote cardiac monitoring, remote cardiac monitoring fellowship, online remote cardiac monitoring fellowship mbbs, remote cardiac monitoring, remote patient monitoring, monitoring sensor selection, alert interpretation, follow-up workflows, clinical assessment, clinical decision-making",
+    altText: "fellowship in remote cardiac monitoring bedside monitor with ECG, heart rate 72, SpO2 98% and BP 118/76 of a patient on oxygen",
+    overview:
+      "The Fellowship in Remote Cardiac Monitoring at Medical Global Academy (MGA) is a 12-month programme designed for MBBS doctors seeking structured learning in remote cardiac monitoring. The programme covers monitoring sensor selection, alert interpretation and follow-up workflows used in remote patient monitoring. Doctors explore how to select monitoring sensors, review alerts and understand follow-up processes. They also learn how monitoring findings can support clinical assessment and decision-making, recognise the limits of available information and identify when specialist input may be needed. MGA offers Online and Hybrid learning modes. The Online Mode allows eligible doctors to study remotely and is suitable for those seeking an online fellowship in remote cardiac monitoring. The Hybrid Mode includes clinical training, which is not available in the Online Mode. Contact MGA to confirm the Hybrid training centre, schedule, duration, supervision and practical arrangements before enrolment. Applicants must hold an MBBS degree, have valid NMC or State Medical Council registration and at least one year of post-qualification clinical experience. Doctors practising in India and international applicants can apply, subject to applicable registration and admission requirements. The programme includes mentorship from practising faculty. Participants who meet the completion requirements receive a certificate with CPD-aligned and ACTD-aligned certification. The total fee is ₹1,50,000 for Online Mode and ₹1,80,000 for Hybrid Mode. Both fees include the ₹50,000 registration fee, with no additional registration charge. Contact MGA to check your eligibility, compare the learning modes and enquire about admission.",
+    faqs: [
+      {
+        q: "Who is eligible for the Fellowship in Remote Cardiac Monitoring?",
+        a: "MBBS doctors with at least one year of post-qualification clinical experience can apply. Applicants practising in India must have valid NMC or State Medical Council registration. International doctors can also apply, subject to applicable registration and admission requirements. Contact MGA to confirm your eligibility before applying.",
+      },
+      {
+        q: "What topics are covered in the Remote Cardiac Monitoring Fellowship?",
+        a: "The programme focuses on three main learning areas: monitoring sensor selection, alert interpretation and follow-up workflows. Doctors explore how to review monitoring information, understand follow-up processes and use available findings to support clinical assessment. The programme also highlights the importance of recognising when specialist input may be needed. Contact MGA for the detailed curriculum and module-wise learning outcomes.",
+      },
+      {
+        q: "Is an online Remote Cardiac Monitoring Fellowship available for MBBS doctors?",
+        a: "Yes. MGA offers an Online Mode for eligible MBBS doctors seeking structured learning in remote cardiac monitoring. This option allows doctors to study remotely but does not include clinical training. Doctors who want a programme with clinical training can enquire about the Hybrid Mode.",
+      },
+      {
+        q: "Does the Hybrid Fellowship in Remote Cardiac Monitoring include clinical training?",
+        a: "Yes. Clinical training is available only in the Hybrid Mode. Before enrolling, contact MGA to confirm the training centre, schedule, duration, supervision and practical activities included in the programme. The Online Mode does not include clinical training.",
+      },
+      {
+        q: "What are the duration, fees and certification details of the Fellowship in Remote Cardiac Monitoring?",
+        a: "The programme runs for 12 months and includes mentorship from practising faculty. Participants who meet the completion requirements receive a certificate with CPD-aligned and ACTD-aligned certification. The total fee is ₹1,50,000 for Online Mode and ₹1,80,000 for Hybrid Mode. Both totals include the ₹50,000 registration fee, so there is no additional registration charge. Contact MGA to confirm certificate details and available payment options.",
+      },
+    ],
+  },
+
+  "fellowship-in-cardiovascular-imaging": {
+    metaTitle: "Fellowship in Cardiovascular Imaging | CPD Accredited | EMI",
+    metaDescription:
+      "Specialise in cardiovascular imaging with this CPD & ACTD-accredited fellowship for MBBS doctors, featuring case-based learning and flexible EMI plans today",
+    primaryKeyword: "fellowship in cardiovascular imaging",
+    tags:
+      "fellowship in cardiovascular imaging, cardiovascular imaging fellowship, cardiovascular imaging fellowship online, cardiovascular imaging, cardiac imaging, echocardiography, cardiac ct, cardiac mri, nuclear imaging, cardiovascular assessment, cardiac imaging techniques, cardiovascular imaging methods, clinical decision-making, imaging findings",
+    altText: "fellowship in cardiovascular imaging cardiologist comparing angiogram, echo Doppler, nuclear perfusion and cardiac ct images",
+    overview:
+      "The Fellowship in Cardiovascular Imaging at Medical Global Academy (MGA) is a 12-month programme for MBBS doctors seeking structured learning in cardiac imaging. It covers echocardiography, cardiac CT, cardiac MRI and nuclear imaging, focusing on their role in cardiovascular assessment and clinical decision-making. The programme introduces key concepts in cardiovascular imaging and the use of different imaging methods in clinical practice. Doctors explore how imaging findings support clinical assessment and when specialist input may be needed. MGA offers Online and Hybrid learning modes. The Online Mode provides remote learning for doctors seeking a cardiovascular imaging fellowship online. The Hybrid Mode includes clinical training. Clinical training is available only in Hybrid Mode; Online Mode does not include it. Contact MGA to confirm the curriculum, schedule and Hybrid training arrangements. Applicants must hold an MBBS degree, valid NMC or State Medical Council registration and at least one year of post-qualification clinical experience. Doctors practising in India and international applicants can apply, subject to applicable registration and admission requirements. The programme includes mentorship from practising faculty. Participants who meet completion requirements receive a certificate with CPD-aligned and ACTD-aligned certification. The total fee is ₹1,50,000 for Online Mode and ₹1,80,000 for Hybrid Mode. Both fees include the ₹50,000 registration fee, with no additional charge. Contact MGA to check eligibility and enquire about admission",
+    faqs: [
+      {
+        q: "Who is eligible for the Fellowship in Cardiovascular Imaging?",
+        a: "MBBS doctors with at least one year of post-qualification clinical experience can apply. Applicants practising in India must have valid NMC or State Medical Council registration. International doctors can also apply, subject to applicable registration and admission requirements. Contact MGA to confirm your eligibility before applying.",
+      },
+      {
+        q: "What imaging techniques are covered in the Fellowship in Cardiovascular Imaging?",
+        a: "The programme covers four key areas: echocardiography, cardiac CT, cardiac MRI and nuclear imaging. These imaging methods are introduced in the context of cardiovascular assessment and clinical decision-making. Contact MGA for the detailed curriculum and module information.",
+      },
+      {
+        q: "Is an online Fellowship in Cardiovascular Imaging available?",
+        a: "Yes. MGA offers an Online Mode for eligible MBBS doctors who want to study cardiovascular imaging remotely. This mode provides remote learning without the Hybrid clinical training component. Online Mode does not include clinical training. Contact MGA to confirm the learning schedule and admission details.",
+      },
+      {
+        q: "Does the Hybrid Fellowship in Cardiovascular Imaging include clinical training?",
+        a: "Yes. Clinical training is available only in the Hybrid Mode. Doctors considering this option should contact MGA to confirm the training centre, schedule, duration, supervision and practical activities included in the programme. The Online Mode does not include clinical training.",
+      },
+      {
+        q: "What is the duration, fee and certification of the Fellowship in Cardiovascular Imaging?",
+        a: "The programme runs for 12 months and includes mentorship from practising faculty. Participants who meet the completion requirements receive a certificate with CPD-aligned and ACTD-aligned certification. The total fee is ₹1,50,000 for Online Mode and ₹1,80,000 for Hybrid Mode. The ₹50,000 registration fee is included in both totals, so there is no additional registration charge. Contact MGA to confirm certificate details and available payment options.",
+      },
+    ],
+  },
+
+  "fellowship-in-precision-cardiovascular-medicine": {
+    metaTitle: "Fellowship in Precision Cardiovascular Medicine | Accredited",
+    metaDescription:
+      "Deepen your expertise in precision cardiovascular medicine with this CPD & ACTD-accredited fellowship for MBBS doctors, through case-based learning and EMI",
+    primaryKeyword: "fellowship in precision cardiovascular medicine",
+    tags:
+      "fellowship in precision cardiovascular medicine, precision cardiovascular medicine fellowship online, online precision cardiovascular medicine fellowship mbbs, precision cardiovascular medicine, precision cardiology, personalised cardiovascular medicine, individualised cardiovascular care, patient phenotyping, cardiovascular biomarker interpretation, cardiovascular biomarkers, cardiovascular assessment, clinical decision-making, precision medicine in cardiology, patient-specific characteristics, biomarker interpretation",
+    altText: "fellowship in precision cardiovascular medicine cardiologist reviewing a patient's heart scans to plan personalised care",
+    overview:
+      "The Fellowship in Precision Cardiovascular Medicine at Medical Global Academy (MGA) is a 12-month programme for MBBS doctors seeking learning in precision medicine and cardiovascular care. It focuses on patient phenotyping, cardiovascular biomarker interpretation and individualised patient care. Doctors explore how patient characteristics and biomarker findings support cardiovascular assessment and clinical decision-making. The programme introduces key concepts in precision cardiology and personalised cardiovascular medicine. MGA offers Online and Hybrid learning modes. The Online Mode provides remote learning for doctors seeking a precision cardiovascular medicine fellowship online. The Hybrid Mode includes clinical training. Clinical training is available only in Hybrid Mode; Online Mode does not include it. Contact MGA to confirm the learning schedule and Hybrid training arrangements. Applicants must hold an MBBS degree and have at least one year of post-qualification clinical experience. Doctors practising in India must have valid NMC or State Medical Council registration. International applicants should confirm applicable registration and admission requirements with MGA. The programme includes mentorship from practising faculty. Participants who meet the completion requirements receive a certificate with CPD-aligned and ACTD-aligned certification. The total fee is ₹1,50,000 for Online Mode and ₹1,80,000 for Hybrid Mode. Both fees include the ₹50,000 registration fee, with no additional charge. Contact MGA to check your eligibility and enquire about admission.",
+    faqs: [
+      {
+        q: "Who is eligible for the Fellowship in Precision Cardiovascular Medicine?",
+        a: "MBBS doctors with at least one year of post-qualification clinical experience can apply. Doctors practising in India must have valid NMC or State Medical Council registration. International applicants can also apply, subject to applicable registration and admission requirements. Contact MGA to confirm your eligibility before applying.",
+      },
+      {
+        q: "What topics are covered in the Fellowship in Precision Cardiovascular Medicine?",
+        a: "The programme focuses on patient phenotyping, cardiovascular biomarker interpretation, precision cardiology and individualised cardiovascular care. It introduces how patient-specific characteristics and biomarker findings can support cardiovascular assessment and clinical decision-making. Contact MGA for the detailed curriculum and module information.",
+      },
+      {
+        q: "Can MBBS doctors pursue the Fellowship in Precision Cardiovascular Medicine online?",
+        a: "Yes. MGA offers an Online Mode for eligible MBBS doctors seeking an online precision cardiovascular medicine fellowship. It provides a remote learning option for doctors who meet the admission requirements. Online Mode does not include clinical training. Contact MGA to confirm the learning schedule and admission details.",
+      },
+      {
+        q: "Does the Hybrid Fellowship in Precision Cardiovascular Medicine include clinical training?",
+        a: "Yes. Clinical training is available only in the Hybrid Mode. Doctors considering this option should contact MGA to confirm the training centre, schedule, duration, supervision and practical activities included in the programme. The Online Mode does not include clinical training.",
+      },
+      {
+        q: "What is the duration, fee and certification of the fellowship?",
+        a: "The Fellowship in Precision Cardiovascular Medicine runs for 12 months and includes mentorship from practising faculty. Participants who meet the completion requirements receive a certificate with CPD-aligned and ACTD-aligned certification. The total fee is ₹1,50,000 for Online Mode and ₹1,80,000 for Hybrid Mode. The ₹50,000 registration fee is included in both totals, so there is no additional registration charge. Contact MGA to confirm certificate details and available payment options.",
+      },
+    ],
+  },
+
 };
 
 // Sheet URL slug: /pg-diploma-in-pediatric-infectious-disease (same content as pg-in-pediatric-infectious-disease)

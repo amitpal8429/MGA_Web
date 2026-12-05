@@ -93,17 +93,32 @@ const REDIRECTS = {
   "about1": "about",
   "blogs": "blog",
   "terms-condition": "terms",
-  "refund-policy": "refund",
+  /* /refund-policy ko /refund par bhejna band kiya (loop se bachne ke liye), ab ulta hai */
+  "refund": "refund-policy",
+
+  /* NEW: doctor page -> faculty */
+  "doctor": "faculty",
+
+  /* NEW: feed URL -> course page */
+  "fellowship-in-neonatal-echocardiography/feed": "fellowship-in-neonatal-echocardiography",
 
   /* Junk / extra URLs -> home */
   "google": "",
   "page": "",
+  
   "49226-2": "",
 
   /* ===== Existing: blog redirects ===== */
   "what-to-do-after-mbbs-in-india": "blog/what-to-do-after-mbbs",
   "blog/what-to-do-after-mbbs-in-india": "blog/what-to-do-after-mbbs",
 
+
+
+    /* NEW: oral oncology blog -> otorhinolaryngology course */
+  "blog/fellowship-in-oral-oncology": "blog/otorhinolaryngology-course",
+
+  /* NEW: hand surgery privacy policy -> hand surgery course page */
+  "fellowship-in-hand-surgery/privacy-policy": "fellowship-in-hand-surgery",
   "types-of-genetic-testing": "blog/genetic-testing",
   "blog/types-of-genetic-testing": "blog/genetic-testing",
   "congenital-heart-disease": "blog/congenital-heart-disease-types",

@@ -40,6 +40,16 @@ const RAW_BLOG_META = {
     "image": null,
   },
 
+
+    "otorhinolaryngology-course": {
+    "h1": "Otorhinolaryngology Course: A Complete Guide for MBBS Doctors",
+    "keywords": "otorhinolaryngology course",
+    "title": "Otorhinolaryngology Course for MBBS Doctors",
+    "canonical": "otorhinolaryngology-course",
+    "description": "Explore an Otorhinolaryngology Course for MBBS doctors covering ENT disorders, diagnosis and clinical management. Discover course benefits and career scope.",
+    "image": null,
+  },
+
   "pg-diploma-in-ophthalmology": {
     "h1": "PG Diploma in Ophthalmology (Online): Curriculum, Eligibility & Fees",
     "keywords": "pg diploma in ophthalmology",
