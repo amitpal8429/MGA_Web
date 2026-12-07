@@ -10,7 +10,6 @@ import ErrorState from "../components/ErrorState";
 
 const SITE_URL = "https://medicalglobalacademy.com";
 
-/* "Pain Management " -> "pain management" (URL ke slug ke saath match karne ke liye) */
 const keywordOf = (text) => {
   const t = String(text || "").trim();
   return t ? toSlug(t).replace(/-/g, " ") : "";
@@ -66,34 +65,29 @@ export default function Courses() {
     return types.find((t) => toSlug(t) === wanted) || "";
   }, [types, typeSlug]);
 
-  /* URL ka slug -> asli category name. Jaise "nephrology" -> "Nephrology" */
   const activeCategory = useMemo(() => {
     if (!typeSlug || activeType) return "";
     const wanted = toSlug(typeSlug);
     return categories.find((c) => toSlug(c) === wanted) || "";
   }, [categories, typeSlug, activeType]);
 
-  /* /courses/<kuch> jo type ya category na ho, woh search keyword hai.
-     Data load hone ke baad hi pakka hota hai. */
   const isKeywordPath =
     Boolean(typeSlug) && courses !== null && !activeType && !activeCategory;
 
   /* Jo search text abhi "route" se aana chahiye */
   const routeQuery = isKeywordPath ? typeSlug.replace(/-/g, " ") : urlQuery;
 
-  /* Search ho rahi hai (type/category nahi chuna hua, par keyword hai) */
+
   const isSearch = !activeType && !activeCategory && routeQuery !== "";
 
-  /* URL -> input: back/forward ya seedha link khulne par input bhi update ho */
+
   useEffect(() => {
     if (routeQuery === syncedRef.current) return;
     syncedRef.current = routeQuery;
     setSearchText(routeQuery);
   }, [routeQuery]);
 
-  /* Input -> URL (debounced)
-     - type/category chuna ho: ?q= mein likho
-     - warna: /courses/<keyword> mein likho */
+
   useEffect(() => {
     if (courses === null) return undefined;
 
