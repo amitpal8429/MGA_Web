@@ -1,0 +1,18 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # 1) API requests ko backend par forward karo
+  RewriteRule ^api/(.*)$ https://24x7.medicalglobalacademy.com/api/$1 [P,QSA,L]
+
+  # 2) Asli files aur folders seedha serve hon
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # 3) Missing static files par HTML nahi, seedha 404
+  RewriteRule \.(js|css|png|jpe?g|gif|svg|webp|ico|json|map|woff2?|ttf|otf)$ - [R=404,L]
+
+  # 4) React Router ke routes index.html par jayein
+  RewriteRule ^ /index.html [L]
+</IfModule>

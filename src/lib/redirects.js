@@ -1,5 +1,5 @@
 const REDIRECTS = {
-  /* ===== Existing: course slug redirects ===== */
+  /* ===== Course slug redirects ===== */
   "fetal-medicine-fellowship": "fellowship-in-fetal-medicine",
   "fellowship-in-obstetrics-gynaecology": "fellowship-in-obstetrics-and-gynaecology",
   "fellowship-in-anorectal-and-laser-proctology": "fellowship-in-anorectal-plus-laser-proctology",
@@ -20,7 +20,7 @@ const REDIRECTS = {
   "fellowship-in-pediatrics-neurology": "fellowship-in-pediatric-neurology",
   "fellowship-in-clinical-embryology": "fellowship-in-embryology",
   "fellowship-in-pediatric-ophthalmology-strabismus": "fellowship-in-pediatric-ophthalmology",
-  "fellowship-in-pulmonology-medicine-course": "fellowship-in-pulmonary-medicine", // verify live slug
+  "fellowship-in-pulmonology-medicine-course": "fellowship-in-pulmonary-medicine",
   "fellowship-in-pulmonology": "fellowship-in-pulmonology-medicine",
   "certificate-in-diabetic-footcare": "certificate-in-diabetic-foot-care",
   "fellowship-in-anesthesiology": "fellowship-in-anesthesia",
@@ -38,7 +38,7 @@ const REDIRECTS = {
   "fellowship-in-gynecologic-oncology": "fellowship-in-gynaecologic-oncology",
   "fellowship-in-hematology-oncology": "fellowship-in-hemato-oncology",
 
-  /* ===== NEW (3-12-2026): /courses/<slug> -> /<slug> course detail pages ===== */
+  /* ===== /courses/<slug> -> /<slug> ===== */
   "courses/fellowship-in-dermatosurgery": "fellowship-in-dermatosurgery",
   "courses/fellowship-in-heart-failure-management": "fellowship-in-heart-failure-management",
   "courses/fellowship-in-cardiac-rehabilitation": "fellowship-in-cardiac-rehabilitation",
@@ -72,59 +72,49 @@ const REDIRECTS = {
   "courses/fellowship-in-cardiothoracic-surgery": "fellowship-in-cardiothoracic-surgery",
   "courses/fellowship-in-cardiac-surgery": "fellowship-in-cardiac-surgery",
 
-  /* ===== NEW: sheet se (purane / galat URL -> sahi URL) ===== */
-
-  /* Course pages */
+  /* ===== Course pages (sheet) ===== */
   "pg-diploma-in-maternal-child-health": "pg-diploma-in-maternal-and-child-health",
   "pg-diploma-in-obstetrics-gynecology": "pg-diploma-in-obstetrics-and-gynaecology",
 
-  /* Type pages (naye type route par) */
+  /* ===== Type / category pages ===== */
   "fellowship": "courses/fellowship",
   "pg-diploma-courses": "courses/pg-diploma",
-
-  /* Certificate pages (NEW) */
   "certificate": "courses/certificate",
   "category/certificate": "courses/certificate",
-
-  /* Category PG diploma (NEW) */
   "category/pg-diploma": "courses/pg-diploma",
+  "blog/category/blog": "blog",
 
-  /* Static pages */
+  /* ===== Static pages ===== */
   "about1": "about",
   "blogs": "blog",
   "terms-condition": "terms",
-  /* /refund-policy ko /refund par bhejna band kiya (loop se bachne ke liye), ab ulta hai */
   "refund": "refund-policy",
-
-  /* NEW: doctor page -> faculty */
   "doctor": "faculty",
 
-  /* NEW: feed URL -> course page */
+  /* ===== Feed URL -> course page ===== */
   "fellowship-in-neonatal-echocardiography/feed": "fellowship-in-neonatal-echocardiography",
 
-  /* Junk / extra URLs -> home */
+  /* ===== Junk / extra URLs -> home ===== */
   "google": "",
   "page": "",
-  
   "49226-2": "",
 
-  /* ===== Existing: blog redirects ===== */
+  /* ===== Oral oncology / hand surgery ===== */
+  "fellowship-in-oral-oncology": "blog/otorhinolaryngology-course",
+  "blog/fellowship-in-oral-oncology": "blog/otorhinolaryngology-course",
+  "fellowship-in-hand-surgery/privacy-policy": "fellowship-in-hand-surgery",
+
+  /* ===== Blog redirects ===== */
   "what-to-do-after-mbbs-in-india": "blog/what-to-do-after-mbbs",
   "blog/what-to-do-after-mbbs-in-india": "blog/what-to-do-after-mbbs",
-
-
-
-    /* NEW: oral oncology blog -> otorhinolaryngology course */
-  "blog/fellowship-in-oral-oncology": "blog/otorhinolaryngology-course",
-
-  /* NEW: hand surgery privacy policy -> hand surgery course page */
-  "fellowship-in-hand-surgery/privacy-policy": "fellowship-in-hand-surgery",
   "types-of-genetic-testing": "blog/genetic-testing",
   "blog/types-of-genetic-testing": "blog/genetic-testing",
   "congenital-heart-disease": "blog/congenital-heart-disease-types",
   "blog/congenital-heart-disease": "blog/congenital-heart-disease-types",
   "cancer-screening-guidelines-india": "blog/cancer-screening-guidelines",
+  "blog/cancer-screening-guidelines-india": "blog/cancer-screening-guidelines",
   "how-to-become-an-orthopedic-surgeon-after-mbbs": "blog/orthopedic-surgeon-after-mbbs",
+  "blog/how-to-become-an-orthopedic-surgeon-after-mbbs": "blog/orthopedic-surgeon-after-mbbs",
   "medical-writing-career-after-mbbs": "blog/medical-writing-career-after-mbbs",
   "clinical-research-pharma-careers-after-mbbs": "blog/clinical-research-pharma-careers-after-mbbs",
   "hospital-administration-career-after-mbbs": "blog/hospital-administration-career-after-mbbs",
@@ -135,8 +125,11 @@ const REDIRECTS = {
   "fellowship-in-oncology-vs-dm-medical-oncology": "blog/fellowship-in-oncology-vs-dm-medical-oncology",
   "easiest-medical-specialization-to-get-india": "blog/easiest-medical-specialization-to-get-india",
   "dermoscopy-for-general-physicians": "blog/dermoscopy-for-general-physicians-clinical-benefits",
+  "blog/dermoscopy-for-general-physicians": "blog/dermoscopy-for-general-physicians-clinical-benefits",
   "heart-failure-and-cardiomyopathies": "blog/heart-failure-and-cardiomyopathies-diagnosis-management",
+  "blog/heart-failure-and-cardiomyopathies": "blog/heart-failure-and-cardiomyopathies-diagnosis-management",
   "dermoscopy-training-general-physicians": "blog/dermoscopy-training-for-general-physicians",
+  "blog/dermoscopy-training-general-physicians": "blog/dermoscopy-training-for-general-physicians",
   "doctor-specialization-salary-comparison": "blog/doctor-specialization-salary-comparison",
   "medical-vs-surgical-specialization": "blog/medical-vs-surgical-specialization",
   "future-scope-medical-specialization-india": "blog/future-scope-medical-specialization-india",
@@ -245,29 +238,23 @@ const REDIRECTS = {
   "fellowship-in-pediatric-opportunities-in-government-private-sector": "blog/fellowship-in-pediatric-opportunities-in-government-private-sector",
   "the-importance-of-fellowship-in-interventional-cardiology": "blog/the-importance-of-fellowship-in-interventional-cardiology",
 
-  /* NEW: laser proctology blog redirect */
+
+    "medical-writing-career-after-mbbs": "blog/medical-writing-career-after-mbbs-jobs-salary-guide",
+  "blog/medical-writing-career-after-mbbs": "blog/medical-writing-career-after-mbbs-jobs-salary-guide",
+  /* Laser proctology blog */
   "blog/laser-proctology-procedures": "blog/laser-proctology-procedures-a-complete-guide-for-doctors",
   "laser-proctology-procedures": "blog/laser-proctology-procedures-a-complete-guide-for-doctors",
 
-  /* NEW: cancer care capacity blog redirect */
+  /* Cancer care capacity blog */
   "blog/cancer-care-capacity-in-india": "blog/cancer-care-capacity-india-infrastructure-gaps",
   "cancer-care-capacity-in-india": "blog/cancer-care-capacity-india-infrastructure-gaps",
 
-  /* Blog ke purane / galat URL (sheet se) */
-  "blog/cancer-screening-guidelines-india": "blog/cancer-screening-guidelines",
+  /* Other blog fixes */
   "blog/ai-in-healthcare-fellowship": "blog/ai-in-healthcare",
   "blog/fellowship-in-gi-endoscopyfellowship-in-gi-endoscopy-eligibility-curriculum-scope":
     "blog/fellowship-in-gi-endoscopy-eligibility-curriculum-scope",
 
-  /* Blog URLs with the blog/ prefix (added so the full URLs redirect) */
-  "blog/dermoscopy-for-general-physicians": "blog/dermoscopy-for-general-physicians-clinical-benefits",
-  "blog/heart-failure-and-cardiomyopathies": "blog/heart-failure-and-cardiomyopathies-diagnosis-management",
-  "blog/how-to-become-an-orthopedic-surgeon-after-mbbs": "blog/orthopedic-surgeon-after-mbbs",
-
-  /* Dermoscopy training: purana URL naye URL par (single hop) */
-  "blog/dermoscopy-training-general-physicians": "blog/dermoscopy-training-for-general-physicians",
-
-  /* Pediatric skin conditions: purana URL naye URL par (single hop) */
+  /* Pediatric skin conditions */
   "pediatric-skin-conditions-physician-guide":
     "blog/pediatric-skin-conditions-a-physicians-guide-to-diagnosis-and-care",
   "blog/pediatric-skin-conditions-physician-guide":
@@ -275,7 +262,6 @@ const REDIRECTS = {
 };
 
 export const ALIASES = {};
-
 
 function lookup(input) {
   if (input == null) return null;

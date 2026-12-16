@@ -1,51 +1,134 @@
+
 const FAQ_HEADING = /^(faqs?|frequently asked questions)$/i;
 
-// WordPress content HTML se FAQ section ke Q&A nikaalta hai.
-// FAQ heading (H2) ke baad har H3/H4 = question.
-// Us question ke baad ka saara text = answer. Agla H1/H2 aane par section khatam.
-export function extractFaqsFromHtml(html = "") {
-  if (!html || typeof DOMParser === "undefined") return [];
+const cleanText = (text = "") =>
+  text
+    .replace(/\s+/g, " ")
+    .replace(/\u00a0/g, " ")
+    .trim();
 
-  const doc = new DOMParser().parseFromString(html, "text/html");
-  const walker = doc.createTreeWalker(
-    doc.body,
-    NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT
+const isQuestion = (text = "") => {
+  const value = cleanText(text);
+  return value.length > 3 && value.length < 300;
+};
+
+export function extractFaqsFromHtml(html = "") {
+  if (
+    !html ||
+    typeof html !== "string" ||
+    typeof DOMParser === "undefined"
+  ) {
+    return [];
+  }
+
+  const doc = new DOMParser().parseFromString(
+    html,
+    "text/html"
   );
 
   const faqs = [];
+  const elements = Array.from(
+    doc.body.querySelectorAll("*")
+  );
+
   let inFaq = false;
   let current = null;
 
-  while (walker.nextNode()) {
-    const node = walker.currentNode;
+  const saveCurrent = () => {
+    if (!current) return;
 
-    if (node.nodeType === Node.ELEMENT_NODE) {
-      const tag = node.tagName;
+    const question = cleanText(current.question);
+    const answer = cleanText(current.parts.join(" "));
 
-      if (tag === "H1" || tag === "H2") {
-        if (inFaq) break; // agla main section shuru
-        if (FAQ_HEADING.test(node.textContent.trim())) inFaq = true;
+    if (question && answer) {
+      const alreadyExists = faqs.some(
+        (faq) =>
+          faq.question.toLowerCase() ===
+          question.toLowerCase()
+      );
+
+      if (!alreadyExists) {
+        faqs.push({ question, answer });
+      }
+    }
+
+    current = null;
+  };
+
+  for (const element of elements) {
+    const tag = element.tagName;
+
+    // FAQ section start/end
+    if (tag === "H1" || tag === "H2") {
+      const heading = cleanText(element.textContent);
+
+      if (!inFaq) {
+        if (FAQ_HEADING.test(heading)) {
+          inFaq = true;
+        }
         continue;
       }
 
-      if (inFaq && (tag === "H3" || tag === "H4")) {
-        if (current) faqs.push(current);
-        current = { question: node.textContent.trim(), parts: [] };
+      // FAQ ke baad next main heading aa gaya
+      saveCurrent();
+      break;
+    }
+
+    if (!inFaq) continue;
+
+    // FAQ question
+    if (tag === "H3" || tag === "H4") {
+      saveCurrent();
+
+      const question = cleanText(element.textContent);
+
+      if (isQuestion(question)) {
+        current = {
+          question,
+          parts: [],
+        };
       }
+
       continue;
     }
 
-    // Text node: sirf FAQ ke andar, question ke baad, aur heading ke bahar
-    if (!inFaq || !current) continue;
-    if (node.parentElement?.closest("h3, h4")) continue;
+    if (!current) continue;
 
-    const text = node.textContent.trim();
-    if (text) current.parts.push(text);
+    // Answer elements
+    const answerTags = [
+      "P",
+      "UL",
+      "OL",
+      "BLOCKQUOTE",
+    ];
+
+    if (!answerTags.includes(tag)) continue;
+
+    // Nested answer elements ko dobara collect nahi karna
+    const parentAnswer = element.parentElement?.closest(
+      "p, ul, ol, blockquote"
+    );
+
+    if (parentAnswer) continue;
+
+    const clone = element.cloneNode(true);
+
+    clone
+      .querySelectorAll(
+        "script, style, noscript, iframe, svg"
+      )
+      .forEach((node) => node.remove());
+
+    const answerText = cleanText(
+      clone.textContent || ""
+    );
+
+    if (answerText) {
+      current.parts.push(answerText);
+    }
   }
 
-  if (current) faqs.push(current);
+  saveCurrent();
 
-  return faqs
-    .map((f) => ({ question: f.question, answer: f.parts.join(" ") }))
-    .filter((f) => f.question && f.answer);
+  return faqs;
 }

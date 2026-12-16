@@ -40,13 +40,70 @@ const RAW_BLOG_META = {
     "image": null,
   },
 
+    "pediatrician-doctor-course": {
+    "h1": "Pediatrician Doctor Course: A Complete Guide for MBBS Doctors",
+    "keywords": "pediatrician doctor course",
+    "title": "Pediatrician Doctor Course: Guide for MBBS Doctors",
+    "canonical": "pediatrician-doctor-course",
+    "description": "Explore the pediatrician doctor course for MBBS doctors. Learn about course options, eligibility, duration, career scope and opportunities in paediatrics",
+    "image": null,
+  },
+
+  "otorhinolaryngology-course": {
+  "h1": "Otorhinolaryngology Course: A Complete Guide for MBBS Doctors",
+  "keywords": "otorhinolaryngology course",
+  "title": "Otorhinolaryngology Course for MBBS Doctors | MGA",
+  "canonical": "otorhinolaryngology-course",
+  "description": "Explore an Otorhinolaryngology Course for MBBS doctors covering ENT disorders, diagnosis and clinical management. Discover course benefits and career scope.",
+  "image": null,
+
+    "best-pg-diploma-courses-after-mbbs": {
+    "h1": "Best PG Diploma Courses After MBBS in India (2026): Full List, Duration & Career Scope",
+    "keywords": "best pg diploma courses after mbbs",
+    "title": "Best PG Diploma Courses After MBBS: 2026 Career Guide",
+    "canonical": "best-pg-diploma-courses-after-mbbs",
+    "description": "Explore the best PG diploma courses after MBBS with details on specialisations, eligibility, duration and career opportunities to plan your medical career in 2026.",
+    "image": "",
+  },
+
+  "medical-writing-career-after-mbbs-jobs-salary-guide": {
+    "h1": "Medical Writing Career After MBBS: Jobs & Salary Guide",
+    "keywords": "medical writing career after mbbs, medical writing jobs, medical writing salary",
+    "title": "Medical Writing Career After MBBS: Jobs & Salary Guide",
+    "canonical": "medical-writing-career-after-mbbs-jobs-salary-guide",
+    "description": "Medical Writing Career After MBBS graduates, salary prospects, eligibility, essential skills and practical steps to build a career in India.",
+    "image": "",
+  },
+
+
+},
+  "surgical-oncology-education-training-and-career-path": {
+    "h1": "Surgical Oncology Training: Career Path & Requirements",
+    "keywords": "Surgical oncology Training",
+    "title": "Surgical Oncology Training: Skills, Scope & Career Growth",
+    "canonical": "surgical-oncology-education-training-and-career-path",
+    "description": "Explore Surgical Oncology Training for doctors, including essential skills, training requirements, career opportunities and pathways to specialize in cancer surgery",
+    "image": "",
+  },
+
+
 
     "otorhinolaryngology-course": {
     "h1": "Otorhinolaryngology Course: A Complete Guide for MBBS Doctors",
     "keywords": "otorhinolaryngology course",
-    "title": "Otorhinolaryngology Course for MBBS Doctors",
+    "title": "Otorhinolaryngology Course for MBBS Doctors | MGA",
     "canonical": "otorhinolaryngology-course",
-    "description": "Explore an Otorhinolaryngology Course for MBBS doctors covering ENT disorders, diagnosis and clinical management. Discover course benefits and career scope.",
+    "description": "Explore an Otorhinolaryngology Course for MBBS doctors covering ENT disorders, diagnosis and clinical management. Discover course benefits and career scope. ",
+    "image": null,
+  },
+
+
+    "cardiologist-salary-in-india-a-clear-pay-guide-from-dm-to-senior-consultant": {
+    "h1": "Cardiologist Salary in India 2026: Pay Scale & Career Growth",
+    "keywords": "cardiologist salary in india",
+    "title": "Cardiologist Salary in India 2026: Pay Scale & Career Growth",
+    "canonical": "cardiologist-salary-in-india-a-clear-pay-guide-from-dm-to-senior-consultant",
+    "description": "What do cardiologists earn in India? Discover salary ranges by qualification, experience and hospital type, from DM graduates to senior consultants.",
     "image": null,
   },
 
@@ -75,6 +132,15 @@ const RAW_BLOG_META = {
     "canonical": "orthopedic-surgeon-after-mbbs",
     "description": "Want to become an orthopedic surgeon after MBBS? Explore the career path, eligibility, NEET PG, specialization, training and future opportunities.",
     "image": null,
+  },
+
+    "diploma-in-dermatology-after-mbbs": {
+    "h1": "Diploma in Dermatology After MBBS: Complete Course Guide 2026",
+    "keywords": "Diploma in Dermatology After MBBS",
+    "title": "Diploma in Dermatology After MBBS: Eligibility & Career Scope",
+    "canonical": "diploma-in-dermatology-after-mbbs",
+    "description": "Explore Diploma in Dermatology After MBBS, including eligibility, course duration, fees, career opportunities and how to choose the right programme.",
+    "image": "https://medicalglobalacademy.com/wp-content/uploads/2026/02/diploma-in-dermatology-india.jpeg",
   },
 
   "heart-failure-and-cardiomyopathies-diagnosis-management": {
@@ -201,6 +267,15 @@ const RAW_BLOG_META = {
     "canonical": "medical-vs-surgical-vs-radiation-oncology-fellowship",
     "description": "Medical vs surgical vs radiation oncology fellowship — compare the three paths, their eligibility routes, and which fits your clinical interests best.",
     "image": "https://medicalglobalacademy.com/wp-content/uploads/2026/09/WhatsApp-Image-2026-09-10-at-4.27.37-PM-1.jpeg",
+  },
+
+    "fellowship-in-laparoscopy-skills-every-surgeon-should-master": {
+    "h1": "Fellowship in Laparoscopy Skills Every Surgeon Should Master",
+    "keywords": "Laparoscopy skills",
+    "title": "Laparoscopy Skills: 7 Essential Techniques for Surgeons",
+    "canonical": "fellowship-in-laparoscopy-skills-every-surgeon-should-master",
+    "description": "Master essential laparoscopy skills every surgeon should know. Explore key surgical techniques, clinical applications and fellowship training opportunities.",
+    "image": "https://medicalglobalacademy.com/wp-content/uploads/2026/03/ChatGPT-Image-Mar-3-2026-05_11_45-PM.png",
   },
 
   "fellowship-in-oncology-vs-dm-medical-oncology": {

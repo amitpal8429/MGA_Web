@@ -507,7 +507,7 @@ textarea {
 
 /* =========================================================
    COURSE GRID + CARD
-   Image ratio 16:9 CourseImage ke width/height (600x338) se match karta hai.
+   Image ratio 16:9 CourseImage ke width/height (1200x675) se match karta hai.
    ========================================================= */
 
 .course-grid {
@@ -2121,14 +2121,18 @@ textarea {
   border-color: #cbd5e1;
 }
 
+/* Card image: container hamesha 16:9 ratio reserve kare (CLS ke liye) */
 .blog-card-media {
   position: relative;
+  width: 100%;
   aspect-ratio: 16 / 9;
   overflow: hidden;
   background: #f3f4f6;
 }
 
 .blog-card-media img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -2299,8 +2303,8 @@ textarea {
   color: #1f2937;
 }
 
+/* Article body ki images, videos aur iframes ka responsive size */
 .detail-article .content img,
-.detail-article .content iframe,
 .detail-article .content video,
 .detail-article .content embed {
   max-width: 100%;
@@ -2308,8 +2312,10 @@ textarea {
 }
 
 .detail-article .content iframe {
+  max-width: 100%;
   width: 100%;
   aspect-ratio: 16 / 9;
+  height: auto;
 }
 
 .detail-article .content pre,
@@ -2879,8 +2885,6 @@ textarea {
 
   .of-overlay, .of-card, .of-flyer, .of-sheen { animation: none; }
 }
-
-
 
 /* =========================================================
    COURSE DETAIL: highlights, outcomes, audience, PG note
@@ -3678,9 +3682,3 @@ textarea {
     border-radius: 16px;
   }
 }
-
- 
-
-
-
-

@@ -8,7 +8,6 @@ const TITLE = "Accreditation | Medical Global Academy";
 const DESCRIPTION =
   "Verify Medical Global Academy's CPD (UK) and ACTD accreditation directly with the accrediting bodies, and view our accreditation certificate.";
 
-
 const ACCREDITATIONS = [
   {
     id: "cpd",
@@ -245,6 +244,13 @@ export default function Accreditation() {
         <link rel="canonical" href={canonicalUrl} />
         <meta name="robots" content="index, follow" />
 
+        {/* Pehla logo LCP ho sakta hai, isliye origin ko pehle se connect karo */}
+        <link
+          rel="preconnect"
+          href="https://medicalglobalacademy.com"
+          crossOrigin="anonymous"
+        />
+
         <meta property="og:type" content="website" />
         <meta property="og:title" content={TITLE} />
         <meta property="og:description" content={DESCRIPTION} />
@@ -272,14 +278,18 @@ export default function Accreditation() {
       <section className="mga-acc-section">
         <div className="wrap">
           <div className="mga-acc-grid">
-            {ACCREDITATIONS.map((a) => (
+            {ACCREDITATIONS.map((a, i) => (
               <article className="mga-acc-card" key={a.id}>
                 <div className="mga-acc-card-top">
                   <img
                     src={a.logo}
                     alt={`${a.name} accreditation logo`}
                     className="mga-acc-logo"
-                    loading="lazy"
+                    width={300}
+                    height={200}
+                    loading={i === 0 ? "eager" : "lazy"}
+                    fetchPriority={i === 0 ? "high" : undefined}
+                    decoding="async"
                     draggable={false}
                   />
                 </div>
@@ -315,7 +325,10 @@ export default function Accreditation() {
                       <img
                         src={a.certificate.image}
                         alt={a.certificate.alt}
+                        width={600}
+                        height={424}
                         loading="lazy"
+                        decoding="async"
                         draggable={false}
                       />
                     </div>

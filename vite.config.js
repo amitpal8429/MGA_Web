@@ -1,19 +1,25 @@
-import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
-import { visualizer } from 'rollup-plugin-visualizer'
+
+import react from "@vitejs/plugin-react";
+import { defineConfig } from "vite";
+import { visualizer } from "rollup-plugin-visualizer";
 
 export default defineConfig({
   plugins: [
     react(),
-    visualizer({ open: true, filename: 'stats.html', gzipSize: true }),
+    visualizer({
+      open: true,
+      filename: "stats.html",
+      gzipSize: true,
+    }),
   ],
+
   build: {
     rolldownOptions: {
       output: {
         codeSplitting: {
           groups: [
             {
-              name: 'vendor',
+              name: "vendor",
               test: /node_modules/,
             },
           ],
@@ -21,18 +27,20 @@ export default defineConfig({
       },
     },
   },
+
   server: {
     proxy: {
-      '/api': {
-        target: 'https://24x7.medicalglobalacademy.com',
+      "/api": {
+        target: "https://24x7.medicalglobalacademy.com",
         changeOrigin: true,
         secure: true,
       },
-      '/wp-json': {
-        target: 'https://medicalglobalacademy.com',
+
+      "/wp-json": {
+        target: "https://medicalglobalacademy.com",
         changeOrigin: true,
         secure: true,
       },
     },
   },
-})
+});

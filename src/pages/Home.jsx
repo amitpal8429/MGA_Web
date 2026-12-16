@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import {
@@ -11,7 +11,13 @@ import {
   Sparkles,
   ShieldCheck,
 } from "lucide-react";
-import { fetchCourseList, fetchFacultyList } from "../lib/api";
+import {
+  fetchCourseList,
+  fetchFacultyList,
+  fetchPosts,
+  hasWordPress,
+} from "../lib/api";
+import { ACCREDITATION_IMAGES } from "../lib/assets";
 import CourseCard from "../components/CourseCard";
 import { CourseGridSkeleton } from "../components/Skeletons";
 import ErrorState from "../components/ErrorState";
@@ -20,12 +26,10 @@ import { initials } from "../lib/format";
 import LeadForm from "../components/LeadForm";
 
 const SITE_URL = "https://medicalglobalacademy.com";
-
 const HOME_TITLE = "Online Medical Courses: Fellowship, PG Diploma & Certificate";
 const HOME_DESCRIPTION =
   "Certificate, PG Diploma and fellowship programs for doctors across medicine and surgery. UK CPD accredited, live online classes, 1-year mentorship.";
 
-/* Course type detection (case-insensitive) */
 const PG_TYPE_RE = /\bpg\b|post[\s-]?graduate|diploma/i;
 const CERT_TYPE_RE = /certificate/i;
 
@@ -62,31 +66,30 @@ const FEATURES = [
   },
 ];
 
-// Accreditation data. Each logo links to its verification page.
+// Accreditation images WordPress media se (assets.js). Logo aur certificate dono.
 const ACCREDITATIONS = [
   {
     id: 1,
-    src: "https://medicalglobalacademy.com/wp-content/uploads/2026/09/Untitled-design-8.png",
+    src: ACCREDITATION_IMAGES.cpdLogo,
     alt: "CPD Accreditation",
     href: "https://directory.cpdstandards.com/providers/medical-global-academy/",
     certificate: {
-      src: "https://medicalglobalacademy.com/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-17-at-10.15.41-AM.jpeg",
+      src: ACCREDITATION_IMAGES.cpdCertificate,
       alt: "CPD accreditation certificate – Medical Global Academy",
     },
   },
   {
     id: 2,
-    src: "https://medicalglobalacademy.com/wp-content/uploads/2026/09/WhatsApp-Image-2026-09-24-at-12.17.06-PM.jpeg",
+    src: ACCREDITATION_IMAGES.actdLogo,
     alt: "ACTD Accreditation",
     href: "https://www.actd.us/medicalglobalacademy/",
     certificate: {
-      src: "https://medicalglobalacademy.com/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-17-at-5.58.43-PM.jpeg",
+      src: ACCREDITATION_IMAGES.actdCertificate,
       alt: "ACTD accreditation certificate – Medical Global Academy",
     },
   },
 ];
 
-// Instagram reels (student reviews)
 const REVIEW_REELS = [
   "https://www.instagram.com/p/DcJeMk5h_RQ/",
   "https://www.instagram.com/p/Db2exf_BHJl/",
@@ -103,41 +106,19 @@ const REVIEW_REELS = [
 ];
 
 const HOME_CSS = `
-  /* ---------- Hero grid: no stretching, so no extra white space ---------- */
-  .hero-grid {
-    align-items: start;
-  }
+  .hero-grid { align-items: start; }
 
-  /* ---------- Compact hero form (shorter height) ---------- */
   .hero-form-card {
     max-width: 370px;
     width: 100%;
     justify-self: end;
     align-self: start;
   }
-
   .hero-form-card .hero-form-head,
-  .hero-form-card .hero-form-body {
-    padding: 14px 16px;
-  }
-
-  .hero-form-card h2 {
-    font-size: 17px;
-    margin: 4px 0;
-    color: #ffffff;
-  }
-
-  .hero-form-card h3 {
-    font-size: 15px;
-    margin: 0 0 4px;
-  }
-
-  .hero-form-card .hero-form-desc {
-    margin: 0 0 8px;
-    font-size: 12px;
-    line-height: 1.4;
-  }
-
+  .hero-form-card .hero-form-body { padding: 14px 16px; }
+  .hero-form-card h2 { font-size: 17px; margin: 4px 0; color: #ffffff; }
+  .hero-form-card h3 { font-size: 15px; margin: 0 0 4px; }
+  .hero-form-card .hero-form-desc { margin: 0 0 8px; font-size: 12px; line-height: 1.4; }
   .hero-form-card input,
   .hero-form-card select,
   .hero-form-card textarea {
@@ -145,25 +126,13 @@ const HOME_CSS = `
     padding-bottom: 7px !important;
     font-size: 13px !important;
   }
-
-  .hero-form-card label {
-    margin-bottom: 3px !important;
-    font-size: 12px !important;
-  }
-
+  .hero-form-card label { margin-bottom: 3px !important; font-size: 12px !important; }
   .hero-form-card form > * + *,
   .hero-form-card form .field,
-  .hero-form-card form .form-group {
-    margin-top: 6px;
-  }
-
+  .hero-form-card form .form-group { margin-top: 6px; }
   .hero-form-card button[type="submit"],
-  .hero-form-card .btn {
-    padding-top: 9px !important;
-    padding-bottom: 9px !important;
-  }
+  .hero-form-card .btn { padding-top: 9px !important; padding-bottom: 9px !important; }
 
-  /* ---------- Hero stat boxes ---------- */
   .hero-stat-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -171,7 +140,6 @@ const HOME_CSS = `
     margin-top: 28px;
     max-width: 680px;
   }
-
   .hero-stat-card {
     background: #ffffff;
     border: 1px solid #dce4ea;
@@ -184,7 +152,6 @@ const HOME_CSS = `
     flex-direction: column;
     justify-content: center;
   }
-
   .hero-stat-card strong {
     display: block;
     font-size: 32px;
@@ -192,7 +159,6 @@ const HOME_CSS = `
     color: #1e3a5f;
     line-height: 1.1;
   }
-
   .hero-stat-card span {
     display: block;
     margin-top: 8px;
@@ -202,14 +168,12 @@ const HOME_CSS = `
     line-height: 1.3;
   }
 
-  /* ---------- Section headings (same style on every section) ---------- */
   .section-head.section-head-center {
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
   }
-
   .section-head.section-head-center .eyebrow-sm {
     font-size: 20px;
     font-weight: 700;
@@ -218,7 +182,6 @@ const HOME_CSS = `
     color: #1e3a5f;
     margin: 0 0 6px;
   }
-
   .section-head.section-head-center h2 {
     font-size: 15px;
     font-weight: 700;
@@ -227,7 +190,6 @@ const HOME_CSS = `
     line-height: 1.4;
   }
 
-  /* ---------- Accreditation boxes ---------- */
   .accred-single-row {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -236,13 +198,7 @@ const HOME_CSS = `
     margin: 0 auto;
     align-items: stretch;
   }
-
-  .accred-item {
-    min-width: 0;
-    width: 100%;
-  }
-
-  /* Same fixed size for logo boxes and certificate boxes */
+  .accred-item { min-width: 0; width: 100%; }
   .accred-box {
     display: flex;
     align-items: center;
@@ -259,11 +215,7 @@ const HOME_CSS = `
     text-decoration: none;
     color: inherit;
   }
-
-  a.accred-box {
-    cursor: pointer;
-  }
-
+  a.accred-box { cursor: pointer; }
   .accred-box img {
     display: block;
     max-width: 100%;
@@ -273,7 +225,6 @@ const HOME_CSS = `
     object-fit: contain;
   }
 
-  /* ---------- Programs box ---------- */
   .course-box {
     background: #ffffff;
     border: 1px solid #dce4ea;
@@ -283,7 +234,6 @@ const HOME_CSS = `
     box-sizing: border-box;
   }
 
-  /* ---------- Reviews / Instagram slider ---------- */
   .reviews-section { background: #f7fafc; overflow: hidden; }
   .review-slider-wrap { position: relative; }
   .review-slider {
@@ -368,13 +318,11 @@ const HOME_CSS = `
     transform: none;
   }
 
-  /* ---------- Blog cards ---------- */
   .blog-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 24px;
   }
-
   .blog-card {
     background: #ffffff;
     border: 1px solid #dce4ea;
@@ -384,26 +332,31 @@ const HOME_CSS = `
     flex-direction: column;
     transition: transform 0.2s, box-shadow 0.2s;
   }
-
   .blog-card:hover {
     transform: translateY(-4px);
     box-shadow: 0 12px 24px rgba(15, 39, 68, 0.08);
   }
-
-  .blog-img {
+  .blog-img-wrap {
+    position: relative;
     width: 100%;
-    height: 200px;
-    object-fit: cover;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
     background: #f1f5f9;
   }
-
+  .blog-img-wrap img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
   .blog-content {
     padding: 20px;
     display: flex;
     flex-direction: column;
     flex: 1;
   }
-
   .blog-date {
     font-size: 12px;
     font-weight: 600;
@@ -412,7 +365,6 @@ const HOME_CSS = `
     letter-spacing: 0.05em;
     margin-bottom: 8px;
   }
-
   .blog-title {
     font-size: 17px;
     font-weight: 700;
@@ -424,16 +376,8 @@ const HOME_CSS = `
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
-
-  .blog-title a {
-    color: inherit;
-    text-decoration: none;
-  }
-
-  .blog-title a:hover {
-    color: #066daf;
-  }
-
+  .blog-title a { color: inherit; text-decoration: none; }
+  .blog-title a:hover { color: #066daf; }
   .blog-excerpt {
     font-size: 14px;
     color: #64748b;
@@ -445,14 +389,14 @@ const HOME_CSS = `
     overflow: hidden;
     flex: 1;
   }
+  .blog-card-skel .blog-img-wrap { background: #e9edf2; }
+  .blog-card-skel-line { background: #e9edf2; border-radius: 6px; }
 
-  /* ---------- Blog footer: View all button below cards ---------- */
   .blog-footer {
     display: flex;
     justify-content: center;
     margin-top: 32px;
   }
-
   .blog-view-all-btn {
     display: inline-flex;
     align-items: center;
@@ -467,36 +411,23 @@ const HOME_CSS = `
     text-decoration: none;
     transition: background 0.2s, color 0.2s;
   }
+  .blog-view-all-btn:hover { background: #066daf; color: #ffffff; }
 
-  .blog-view-all-btn:hover {
-    background: #066daf;
-    color: #ffffff;
-  }
-
-  /* ---------- Media queries ---------- */
   @media (max-width: 1024px) {
     .accred-single-row {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       max-width: 760px;
     }
-    .blog-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+    .blog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
-
   @media (max-width: 760px) {
-    .hero-stat-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+    .hero-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .accred-single-row {
       grid-template-columns: 1fr;
       max-width: 420px;
     }
-    .blog-grid {
-      grid-template-columns: 1fr;
-    }
+    .blog-grid { grid-template-columns: 1fr; }
   }
-
   @media (max-width: 560px) {
     .course-box { padding: 16px; border-radius: 16px; }
     .accred-box { height: 200px; }
@@ -510,56 +441,101 @@ const HOME_CSS = `
 
 export default function Home() {
   const [courses, setCourses] = useState(null);
+  const [courseError, setCourseError] = useState(null);
   const [faculty, setFaculty] = useState(null);
-  const [error, setError] = useState(null);
-  const [tick, setTick] = useState(0);
-
-  // Blog state
   const [blogs, setBlogs] = useState(null);
   const [blogError, setBlogError] = useState(null);
+  const [tick, setTick] = useState(0);
 
-  // Reviews slider state
   const [sliderRef, setSliderRef] = useState(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
 
+  const reviewsRef = useRef(null);
+  const [reviewsVisible, setReviewsVisible] = useState(false);
+
+  // Courses: alag fetch. Fail hone par sirf programs section mein error dikhega.
   useEffect(() => {
     let cancelled = false;
-    setError(null);
+    setCourseError(null);
     setCourses(null);
-    Promise.all([fetchCourseList(), fetchFacultyList()])
-      .then(([c, f]) => {
-        if (cancelled) return;
-        setCourses(c);
-        setFaculty(f);
+
+    fetchCourseList()
+      .then((c) => {
+        if (!cancelled) setCourses(Array.isArray(c) ? c : []);
       })
-      .catch((e) => !cancelled && setError(e.message));
+      .catch((e) => {
+        if (!cancelled) setCourseError(e.message);
+      });
+
     return () => {
       cancelled = true;
     };
   }, [tick]);
 
-  // Fetch latest 3 blogs from WordPress API
+  // Faculty: fail hone par section chhup jayega
   useEffect(() => {
     let cancelled = false;
-    fetch("https://medicalglobalacademy.com/wp-json/wp/v2/posts?per_page=3&_embed")
-      .then((res) => {
-        if (!res.ok) throw new Error("Failed to fetch blogs");
-        return res.json();
+    setFaculty(null);
+
+    fetchFacultyList()
+      .then((f) => {
+        if (!cancelled) setFaculty(Array.isArray(f) ? f : []);
       })
-      .then((data) => {
+      .catch(() => {
+        if (!cancelled) setFaculty([]);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [tick]);
+
+  // Blogs: sirf tab jab WordPress configured ho
+  useEffect(() => {
+    if (!hasWordPress) return undefined;
+    let cancelled = false;
+
+    fetchPosts({ perPage: 3 })
+      .then(({ data }) => {
         if (!cancelled) setBlogs(data);
       })
       .catch((err) => {
         if (!cancelled) setBlogError(err.message);
       });
+
     return () => {
       cancelled = true;
     };
   }, []);
 
-  // Load Instagram embed script
+  // Reviews: viewport ke paas aane par hi Instagram embeds load hon
   useEffect(() => {
+    if (reviewsVisible) return undefined;
+    const el = reviewsRef.current;
+
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setReviewsVisible(true);
+      return undefined;
+    }
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setReviewsVisible(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "300px 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [reviewsVisible]);
+
+  // Instagram embed script
+  useEffect(() => {
+    if (!reviewsVisible) return;
+
     if (window.instgrm) {
       window.instgrm.Embeds.process();
       return;
@@ -575,7 +551,7 @@ export default function Home() {
     script.async = true;
     script.onload = () => window.instgrm?.Embeds.process();
     document.body.appendChild(script);
-  }, []);
+  }, [reviewsVisible]);
 
   useEffect(() => {
     if (window.instgrm && sliderRef) {
@@ -615,14 +591,15 @@ export default function Home() {
     const typeOf = (c) => String(c.type || "");
     return {
       total: courses.length,
-      fellowships: courses.filter((c) => c.type === "Fellowship").length,
+      fellowships: courses.filter((c) => /fellowship/i.test(typeOf(c))).length,
       pgDiplomas: courses.filter((c) => PG_TYPE_RE.test(typeOf(c))).length,
       certificates: courses.filter(
         (c) => CERT_TYPE_RE.test(typeOf(c)) && !PG_TYPE_RE.test(typeOf(c))
       ).length,
-      faculty: faculty?.length ?? null,
     };
-  }, [courses, faculty]);
+  }, [courses]);
+
+  const statValue = (n) => (stats && n != null ? `${n}+` : "–");
 
   return (
     <>
@@ -652,7 +629,8 @@ export default function Home() {
               Online Medical Courses for Doctors – Fellowship, PG Diploma & Certificate Programs
             </h1>
             <p className="hero-lede">
-              Online certificate, PG Diploma and fellowship programs for doctors across medicine, surgery, radiology and obstetrics — combining advanced medical education with live clinical mentorship.
+              Online certificate, PG Diploma and fellowship programs for doctors across medicine, surgery,
+              radiology and obstetrics — combining advanced medical education with live clinical mentorship.
             </p>
             <div className="hero-actions">
               <Link
@@ -672,41 +650,36 @@ export default function Home() {
               </a>
             </div>
 
-            {stats && (
-              <div className="hero-stat-grid">
-                <div className="hero-stat-card">
-                  <strong>{stats.total}+</strong>
-                  <span>Active programs</span>
-                </div>
-                <div className="hero-stat-card">
-                  <strong>{stats.fellowships}+</strong>
-                  <span>Fellowships</span>
-                </div>
-                <div className="hero-stat-card">
-                  <strong>{stats.certificates}+</strong>
-                  <span>Certificates</span>
-                </div>
-                <div className="hero-stat-card">
-                  <strong>{stats.pgDiplomas}+</strong>
-                  <span>PG diplomas</span>
-                </div>
+            <div className="hero-stat-grid">
+              <div className="hero-stat-card">
+                <strong>{statValue(stats?.total)}</strong>
+                <span>Active programs</span>
               </div>
-            )}
+              <div className="hero-stat-card">
+                <strong>{statValue(stats?.fellowships)}</strong>
+                <span>Fellowships</span>
+              </div>
+              <div className="hero-stat-card">
+                <strong>{statValue(stats?.certificates)}</strong>
+                <span>Certificates</span>
+              </div>
+              <div className="hero-stat-card">
+                <strong>{statValue(stats?.pgDiplomas)}</strong>
+                <span>PG diplomas</span>
+              </div>
+            </div>
           </div>
 
           <div className="hero-form-card">
             <div className="hero-form-head">
               <p className="hero-form-eyebrow">⚡ PRIORITY 2026 BATCH APPLICATION</p>
               <h2>Advance Your Medical Career with Clinical Fellowship Programs</h2>
-              <p className="hero-form-sub">
-                Get full clinical curriculum & hospital slots on WhatsApp
-              </p>
+              <p className="hero-form-sub">Get full clinical curriculum & hospital slots on WhatsApp</p>
             </div>
             <div className="hero-form-body">
               <h3>Fast-Track Your Medical Career</h3>
               <p className="hero-form-desc">
-                Advance your clinical expertise with CPD-accredited
-                Fellowship, PG Diploma, and Certification programs.
+                Advance your clinical expertise with CPD-accredited Fellowship, PG Diploma, and Certification programs.
               </p>
               <LeadForm idPrefix="hero" />
             </div>
@@ -714,285 +687,307 @@ export default function Home() {
         </div>
       </section>
 
-      {error && (
+      {/* ---------- ACCREDITATION ---------- */}
+      <section className="section section-alt">
         <div className="wrap">
-          <ErrorState message={error} onRetry={() => setTick((t) => t + 1)} />
-        </div>
-      )}
+          <div className="section-head section-head-center">
+            <p className="eyebrow eyebrow-sm">
+              <ShieldCheck size={18} style={{ marginRight: 8, verticalAlign: "-3px" }} />
+              Accreditation
+            </p>
+            <h2>CPD & ACTD-Aligned Medical Certification Programs</h2>
+          </div>
 
-      {!error && (
-        <>
-          {/* ---------- ACCREDITATION ---------- */}
-          <section className="section section-alt">
-            <div className="wrap">
-              <div className="section-head section-head-center">
-                <p className="eyebrow eyebrow-sm">
-                  <ShieldCheck size={18} style={{ marginRight: 8, verticalAlign: "-3px" }} />
-                  Accreditation
-                </p>
-                <h2>CPD & ACTD-Aligned Medical Certification Programs</h2>
-              </div>
-
-              <div className="accred-single-row">
-                {ACCREDITATIONS.map((a) => (
-                  <div className="accred-item" key={`logo-${a.id}`}>
-                    <a
-                      className="accred-box"
-                      href={a.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${a.alt} - verify accreditation (opens in new tab)`}
-                    >
-                      <img src={a.src} alt={a.alt} loading="lazy" draggable={false} />
-                    </a>
-                  </div>
-                ))}
-
-                {ACCREDITATIONS.filter((a) => a.certificate).map((a) => (
-                  <div className="accred-item" key={`cert-${a.id}`}>
-                    <figure className="accred-box" onContextMenu={(e) => e.preventDefault()}>
-                      <img
-                        src={a.certificate.src}
-                        alt={a.certificate.alt}
-                        loading="lazy"
-                        draggable={false}
-                      />
-                    </figure>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </section>
-
-          {/* ---------- PROGRAMS ---------- */}
-          <section className="section">
-            <div className="wrap">
-              <div className="section-head section-head-center">
-                <p className="eyebrow eyebrow-sm">Our programs</p>
-                <h2>Explore Medical Fellowship, PG Diploma & Certificate Courses for Doctors</h2>
-              </div>
-
-              <div className="course-box">
-                {courses === null ? (
-                  <CourseGridSkeleton count={6} />
-                ) : (
-                  <div className="course-grid">
-                    {featured.map((c) => (
-                      <CourseCard key={c.id} course={c} />
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              <div className="blog-footer">
-                <Link to="/courses" className="blog-view-all-btn">
-                  View all courses <ArrowRight size={15} />
-                </Link>
-              </div>
-            </div>
-          </section>
-
-          {/* ---------- WHAT TO EXPECT ---------- */}
-          <section className="section section-alt">
-            <div className="wrap">
-              <div className="section-head section-head-center">
-                <p className="eyebrow eyebrow-sm">What to expect</p>
-                <h2>A Complete Learning Experience for Practising Doctors</h2>
-                <p className="muted section-sub">
-                  Expert guidance, flexible learning and clinical
-                  training, all built around your existing practice.
-                </p>
-              </div>
-
-              <div className="feature-grid">
-                {FEATURES.map((f) => (
-                  <div className="feature-card" key={f.title}>
-                    <span className="feature-icon"><f.icon size={22} /></span>
-                    <h3 className="feature-title">{f.title}</h3>
-                    <p className="muted">{f.text}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </section>
-
-          {/* ---------- FACULTY ---------- */}
-          <section className="section">
-            <div className="wrap">
-              <div className="section-head section-head-center">
-                <p className="eyebrow eyebrow-sm">Our faculty</p>
-                <h2>Learn from Experienced Practising Medical Specialists</h2>
-              </div>
-
-              {faculty === null ? (
-                <div className="skel" style={{ height: 110, borderRadius: 16 }} />
-              ) : (
-                <div className="faculty-strip">
-                  {faculty.slice(0, 6).map((f) => (
-                    <div className="faculty-chip" key={f.id}>
-                      <span className="avatar">{initials(f.name)}</span>
-                      <span className="faculty-chip-text">
-                        <strong>{f.name}</strong>
-                        <span className="muted">{f.department}</span>
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          </section>
-
-          {/* ---------- REVIEWS (Instagram reels slider) ---------- */}
-          <section className="section reviews-section">
-            <div className="wrap">
-              <div className="section-head section-head-center">
-                <p className="eyebrow eyebrow-sm">Student reviews</p>
-                <h2>What Doctors Say About Their Learning Experience</h2>
-              </div>
-
-              <div className="review-slider-wrap">
-                <div
-                  className="review-slider"
-                  ref={setSliderRef}
-                  onScroll={updateScrollButtons}
-                >
-                  {REVIEW_REELS.map((url) => (
-                    <div className="review-card" key={url}>
-                      <div className="review-card-inner">
-                        <blockquote
-                          className="instagram-media"
-                          data-instgrm-permalink={`${url}?utm_source=ig_embed&utm_campaign=loading`}
-                          data-instgrm-version="14"
-                        >
-                          <a href={url} target="_blank" rel="noopener noreferrer">
-                            View this reel on Instagram
-                          </a>
-                        </blockquote>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="review-nav">
-                  <button
-                    type="button"
-                    onClick={() => scrollSlider(-1)}
-                    disabled={!canScrollLeft}
-                    aria-label="Previous reviews"
-                  >
-                    <ArrowRight size={18} style={{ transform: "rotate(180deg)" }} />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => scrollSlider(1)}
-                    disabled={!canScrollRight}
-                    aria-label="Next reviews"
-                  >
-                    <ArrowRight size={18} />
-                  </button>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* ---------- LATEST BLOGS ---------- */}
-          <section className="section">
-            <div className="wrap">
-              <div className="section-head section-head-center">
-                <p className="eyebrow eyebrow-sm">Latest Insights</p>
-                <h2>Medical Blogs and Clinical Learning Resources</h2>
-              </div>
-
-              {!blogs && !blogError && (
-                <div className="blog-grid">
-                  {[1, 2, 3].map((n) => (
-                    <div key={n} className="skel" style={{ height: 350, borderRadius: 16 }} />
-                  ))}
-                </div>
-              )}
-
-              {blogError && (
-                <p className="muted" style={{ textAlign: "center" }}>
-                  Could not load blogs at the moment.
-                </p>
-              )}
-
-              {blogs && (
-                <div className="blog-grid">
-                  {blogs.map((post) => {
-                    const imageUrl =
-                      post._embedded?.["wp:featuredmedia"]?.[0]?.source_url ||
-                      "https://medicalglobalacademy.com/wp-content/uploads/2026/10/placeholder.jpg";
-                    const date = new Date(post.date).toLocaleDateString("en-IN", {
-                      day: "numeric",
-                      month: "short",
-                      year: "numeric",
-                    });
-                    const cleanExcerpt = post.excerpt?.rendered.replace(/<[^>]+>/g, "");
-
-                    return (
-                      <div className="blog-card" key={post.id}>
-                        <Link to={`/blog/${post.slug}`}>
-                          <img
-                            src={imageUrl}
-                            alt={post.title.rendered}
-                            className="blog-img"
-                            loading="lazy"
-                          />
-                        </Link>
-                        <div className="blog-content">
-                          <span className="blog-date">{date}</span>
-                          <h3 className="blog-title">
-                            <Link
-                              to={`/blog/${post.slug}`}
-                              dangerouslySetInnerHTML={{ __html: post.title.rendered }}
-                            />
-                          </h3>
-                          <p className="blog-excerpt">{cleanExcerpt}</p>
-                          <Link
-                            to={`/blog/${post.slug}`}
-                            style={{
-                              color: "#066daf",
-                              fontWeight: 600,
-                              fontSize: 14,
-                              display: "flex",
-                              alignItems: "center",
-                              gap: 4,
-                            }}
-                          >
-                            Read Article <ArrowRight size={14} />
-                          </Link>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              )}
-
-              <div className="blog-footer">
+          <div className="accred-single-row">
+            {ACCREDITATIONS.map((a) => (
+              <div className="accred-item" key={`logo-${a.id}`}>
                 <a
-                  href="https://medicalglobalacademy.com/blog/"
+                  className="accred-box"
+                  href={a.href}
                   target="_blank"
-                  rel="noreferrer"
-                  className="blog-view-all-btn"
+                  rel="noopener noreferrer"
+                  aria-label={`${a.alt} - verify accreditation (opens in new tab)`}
                 >
-                  View all blogs <ArrowRight size={15} />
+                  <img
+                    src={a.src}
+                    alt={a.alt}
+                    width={300}
+                    height={200}
+                    loading="lazy"
+                    decoding="async"
+                    draggable={false}
+                  />
                 </a>
               </div>
-            </div>
-          </section>
+            ))}
 
-          {/* ---------- FAQ ---------- */}
-          <section className="section section-alt" id="faq">
-            <div className="wrap">
-              <div className="section-head section-head-center">
-                <p className="eyebrow eyebrow-sm">Frequently asked questions</p>
+            {ACCREDITATIONS.map((a) => (
+              <div className="accred-item" key={`cert-${a.id}`}>
+                <figure className="accred-box" onContextMenu={(e) => e.preventDefault()}>
+                  <img
+                    src={a.certificate.src}
+                    alt={a.certificate.alt}
+                    width={600}
+                    height={424}
+                    loading="lazy"
+                    decoding="async"
+                    draggable={false}
+                  />
+                </figure>
               </div>
-              <Faq />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- PROGRAMS ---------- */}
+      <section className="section">
+        <div className="wrap">
+          <div className="section-head section-head-center">
+            <p className="eyebrow eyebrow-sm">Our programs</p>
+            <h2>Explore Medical Fellowship, PG Diploma & Certificate Courses for Doctors</h2>
+          </div>
+
+          <div className="course-box">
+            {courseError ? (
+              <ErrorState message={courseError} onRetry={() => setTick((t) => t + 1)} />
+            ) : courses === null ? (
+              <CourseGridSkeleton count={6} />
+            ) : (
+              <div className="course-grid">
+                {featured.map((c, i) => (
+                  <CourseCard key={c.id} course={c} priority={i < 3} />
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div className="blog-footer">
+            <Link to="/courses" className="blog-view-all-btn">
+              View all courses <ArrowRight size={15} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- WHAT TO EXPECT ---------- */}
+      <section className="section section-alt">
+        <div className="wrap">
+          <div className="section-head section-head-center">
+            <p className="eyebrow eyebrow-sm">What to expect</p>
+            <h2>A Complete Learning Experience for Practising Doctors</h2>
+            <p className="muted section-sub">
+              Expert guidance, flexible learning and clinical training, all built around your existing practice.
+            </p>
+          </div>
+
+          <div className="feature-grid">
+            {FEATURES.map((f) => (
+              <div className="feature-card" key={f.title}>
+                <span className="feature-icon">
+                  <f.icon size={22} />
+                </span>
+                <h3 className="feature-title">{f.title}</h3>
+                <p className="muted">{f.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- FACULTY (error par chhup jayega) ---------- */}
+      {(faculty === null || faculty.length > 0) && (
+        <section className="section">
+          <div className="wrap">
+            <div className="section-head section-head-center">
+              <p className="eyebrow eyebrow-sm">Our faculty</p>
+              <h2>Learn from Experienced Practising Medical Specialists</h2>
             </div>
-          </section>
-        </>
+
+            {faculty === null ? (
+              <div className="faculty-strip">
+                {Array.from({ length: 6 }).map((_, i) => (
+                  <div key={i} className="skel" style={{ height: 78, borderRadius: 16 }} />
+                ))}
+              </div>
+            ) : (
+              <div className="faculty-strip">
+                {faculty.slice(0, 6).map((f) => (
+                  <div className="faculty-chip" key={f.id}>
+                    <span className="avatar">{initials(f.name)}</span>
+                    <span className="faculty-chip-text">
+                      <strong>{f.name}</strong>
+                      <span className="muted">{f.department}</span>
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
       )}
+
+      {/* ---------- REVIEWS ---------- */}
+      <section className="section reviews-section" ref={reviewsRef}>
+        <div className="wrap">
+          <div className="section-head section-head-center">
+            <p className="eyebrow eyebrow-sm">Student reviews</p>
+            <h2>What Doctors Say About Their Learning Experience</h2>
+          </div>
+
+          <div className="review-slider-wrap">
+            <div className="review-slider" ref={setSliderRef} onScroll={updateScrollButtons}>
+              {REVIEW_REELS.map((url) => (
+                <div className="review-card" key={url}>
+                  <div className="review-card-inner">
+                    {reviewsVisible && (
+                      <blockquote
+                        className="instagram-media"
+                        data-instgrm-permalink={`${url}?utm_source=ig_embed&utm_campaign=loading`}
+                        data-instgrm-version="14"
+                      >
+                        <a href={url} target="_blank" rel="noopener noreferrer">
+                          View this reel on Instagram
+                        </a>
+                      </blockquote>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="review-nav">
+              <button
+                type="button"
+                onClick={() => scrollSlider(-1)}
+                disabled={!canScrollLeft}
+                aria-label="Previous reviews"
+              >
+                <ArrowRight size={18} style={{ transform: "rotate(180deg)" }} />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollSlider(1)}
+                disabled={!canScrollRight}
+                aria-label="Next reviews"
+              >
+                <ArrowRight size={18} />
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- BLOGS (sirf tab jab VITE_WP_API_URL set ho) ---------- */}
+      {hasWordPress && (
+        <section className="section">
+          <div className="wrap">
+            <div className="section-head section-head-center">
+              <p className="eyebrow eyebrow-sm">Latest Insights</p>
+              <h2>Medical Blogs and Clinical Learning Resources</h2>
+            </div>
+
+            {!blogs && !blogError && (
+              <div className="blog-grid">
+                {[1, 2, 3].map((n) => (
+                  <div key={n} className="blog-card blog-card-skel" aria-hidden="true">
+                    <div className="blog-img-wrap" />
+                    <div className="blog-content">
+                      <div className="blog-card-skel-line" style={{ height: 12, width: "40%" }} />
+                      <div className="blog-card-skel-line" style={{ height: 20, width: "90%", marginTop: 12 }} />
+                      <div className="blog-card-skel-line" style={{ height: 14, width: "100%", marginTop: 12 }} />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {blogError && (
+              <p className="muted" style={{ textAlign: "center" }}>
+                Could not load blogs at the moment.
+              </p>
+            )}
+
+            {blogs && (
+              <div className="blog-grid">
+                {blogs.map((post, i) => {
+                  const imageUrl =
+                    post._embedded?.["wp:featuredmedia"]?.[0]?.source_url ||
+                    "/images/blog-placeholder.jpg";
+                  const date = new Date(post.date).toLocaleDateString("en-IN", {
+                    day: "numeric",
+                    month: "short",
+                    year: "numeric",
+                  });
+                  const cleanExcerpt = (post.excerpt?.rendered || "").replace(/<[^>]+>/g, "");
+
+                  return (
+                    <div className="blog-card" key={post.id}>
+                      <Link to={`/blog/${post.slug}`}>
+                        <div className="blog-img-wrap">
+                          <img
+                            src={imageUrl}
+                            alt={post.title?.rendered || ""}
+                            width={1200}
+                            height={675}
+                            loading={i < 3 ? "eager" : "lazy"}
+                            decoding="async"
+                            fetchPriority={i === 0 ? "high" : undefined}
+                          />
+                        </div>
+                      </Link>
+                      <div className="blog-content">
+                        <span className="blog-date">{date}</span>
+                        <h3 className="blog-title">
+                          <Link
+                            to={`/blog/${post.slug}`}
+                            dangerouslySetInnerHTML={{ __html: post.title?.rendered || "" }}
+                          />
+                        </h3>
+                        <p className="blog-excerpt">{cleanExcerpt}</p>
+                        <Link
+                          to={`/blog/${post.slug}`}
+                          style={{
+                            color: "#066daf",
+                            fontWeight: 600,
+                            fontSize: 14,
+                            display: "flex",
+                            alignItems: "center",
+                            gap: 4,
+                          }}
+                        >
+                          Read Article <ArrowRight size={14} />
+                        </Link>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+
+       <div className="blog-footer">
+  <a
+    href="https://medicalglobalacademy.com/blog/"
+    target="_blank"
+    rel="noreferrer"
+    className="blog-view-all-btn"
+  >
+    View all blogs <ArrowRight size={15} />
+  </a>
+</div>
+          </div>
+        </section>
+      )}
+
+      {/* ---------- FAQ ---------- */}
+      <section className="section section-alt" id="faq">
+        <div className="wrap">
+          <div className="section-head section-head-center">
+            <p className="eyebrow eyebrow-sm">Frequently asked questions</p>
+          </div>
+          <Faq />
+        </div>
+      </section>
     </>
   );
 }

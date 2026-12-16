@@ -80,18 +80,7 @@ export default function Navbar() {
       `}</style>
       <header className="nav-wrap" ref={headerRef}>
         <div className="topbar">
-          <div className="wrap topbar-inner">
-            <span>
-              {offerLive
-                ? OFFER.topbarText
-                : "New intake now open — enroll before seats fill up"}
-            </span>
-            {offerLive && (
-              <button type="button" className="topbar-offer-btn" onClick={showOffer}>
-                View offer
-              </button>
-            )}
-          </div>
+         
         </div>
 
         <div className="nav">

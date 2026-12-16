@@ -1,24 +1,39 @@
+
 import { Helmet } from "react-helmet-async";
 
 export default function BlogFaqSchema({ faqs = [] }) {
-  if (!faqs.length) return null;
+  const validFaqs = faqs.filter(
+    (faq) =>
+      faq &&
+      typeof faq.question === "string" &&
+      typeof faq.answer === "string" &&
+      faq.question.trim().length > 0 &&
+      faq.answer.trim().length > 0
+  );
+
+  if (validFaqs.length === 0) return null;
 
   const schema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: faqs.map((f) => ({
+    mainEntity: validFaqs.map((faq) => ({
       "@type": "Question",
-      name: f.question,
+      name: faq.question.trim(),
       acceptedAnswer: {
         "@type": "Answer",
-        text: f.answer,
+        text: faq.answer.trim(),
       },
     })),
   };
 
   return (
     <Helmet>
-      <script type="application/ld+json">{JSON.stringify(schema)}</script>
+      <script
+        type="application/ld+json"
+        id="blog-faq-schema"
+      >
+        {JSON.stringify(schema)}
+      </script>
     </Helmet>
   );
 }

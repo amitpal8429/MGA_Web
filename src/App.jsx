@@ -1,5 +1,11 @@
 import { useEffect, lazy, Suspense } from "react";
-import { Routes, Route, useLocation, Navigate } from "react-router-dom";
+import {
+  Routes,
+  Route,
+  useLocation,
+  useNavigate,
+  Navigate,
+} from "react-router-dom";
 
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -7,6 +13,7 @@ import ScrollToTop from "./components/ScrollToTop";
 import StickyContactBar from "./components/StickyContactBar";
 import RemoveTrailingSlash from "./components/RemoveTrailingSlash";
 import SiteBreadcrumb from "./components/SiteBreadcrumb";
+import SantaOfferPopup from "./components/SantaOfferPopup";
 
 import { CartProvider } from "./context/CartContext";
 import { getRedirectSlug } from "./lib/redirects";
@@ -44,6 +51,7 @@ const STANDALONE_PATHS = ["/hr-form", "/ad"];
 
 export default function App() {
   const location = useLocation();
+  const navigate = useNavigate();
 
   const isStandalone = STANDALONE_PATHS.includes(location.pathname);
 
@@ -189,6 +197,10 @@ export default function App() {
         {!isStandalone && <Footer />}
 
         {!isStandalone && <StickyContactBar />}
+
+        {!isStandalone && (
+          <SantaOfferPopup onClaim={() => navigate("/support")} />
+        )}
       </div>
     </CartProvider>
   );

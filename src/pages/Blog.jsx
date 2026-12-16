@@ -29,7 +29,6 @@ function formatPostDate(dateStr) {
   });
 }
 
-
 function toCard(post) {
   const manualMeta = getBlogMeta(post.slug);
 
@@ -58,6 +57,51 @@ const SEARCH_PER_PAGE = 50;
 const SEARCH_MAX_PAGES = 60;
 const MIN_QUERY_LENGTH = 2;
 
+const SKEL_BG = "#e9edf2";
+
+/* Card image: size pehle se reserved (width/height + aspect ratio),
+   pehle 3 cards eager + high priority (above the fold) */
+function CardImage({ src, alt, priority }) {
+  const [failed, setFailed] = useState(false);
+  if (!src || failed) return null;
+
+  return (
+    <img
+      src={src}
+      alt={alt}
+      width={1200}
+      height={675}
+      loading={priority ? "eager" : "lazy"}
+      decoding="async"
+      fetchPriority={priority ? "high" : undefined}
+      onError={() => setFailed(true)}
+      style={{
+        width: "100%",
+        height: "100%",
+        objectFit: "cover",
+        display: "block",
+      }}
+    />
+  );
+}
+
+/* Loading ke time same grid layout, taaki data aane par page na hile */
+function BlogGridSkeleton({ count = PER_PAGE }) {
+  return Array.from({ length: count }).map((_, i) => (
+    <div key={i} className="blog-card" aria-hidden="true">
+      <div
+        className="blog-card-media"
+        style={{ aspectRatio: "16 / 9", background: SKEL_BG }}
+      />
+      <div className="blog-card-body">
+        <div style={{ height: 14, width: "40%", background: SKEL_BG, borderRadius: 6 }} />
+        <div style={{ height: 22, width: "90%", marginTop: 12, background: SKEL_BG, borderRadius: 6 }} />
+        <div style={{ height: 14, width: "100%", marginTop: 10, background: SKEL_BG, borderRadius: 6 }} />
+      </div>
+    </div>
+  ));
+}
+
 export default function Blog() {
   const [posts, setPosts] = useState([]);
   const [error, setError] = useState(null);
@@ -81,7 +125,6 @@ export default function Blog() {
       aliveRef.current = false;
     };
   }, []);
-
 
   useEffect(() => {
     let cancelled = false;
@@ -108,7 +151,6 @@ export default function Blog() {
   }, [page]);
 
   const handleLoadMore = () => setPage((p) => p + 1);
-
 
   const loadAllForSearch = useCallback(async () => {
     if (searchStartedRef.current) return;
@@ -151,7 +193,6 @@ export default function Blog() {
     if (isSearching) loadAllForSearch();
   }, [isSearching, loadAllForSearch]);
 
-
   const searchIndex = useMemo(() => {
     if (!isSearching) return [];
 
@@ -173,16 +214,12 @@ export default function Blog() {
   const clearSearch = () => setQuery("");
 
   if (error) return <p className="blog-status">Could not load blog: {error}</p>;
-  if (initialLoading) return <p className="blog-status">Loading articles…</p>;
 
   return (
     <section className="blog-section">
-      
       <BlogSchema />
 
       <div className="container">
-    
-
         <div className="blog-search" role="search">
           <Search size={18} className="blog-search-icon" aria-hidden="true" />
 
@@ -219,24 +256,35 @@ export default function Blog() {
           </p>
         )}
 
-
         <div className="blog-grid">
-          {cards.map((card) => (
-            <Link key={card.id} to={`/blog/${card.slug}`} className="blog-card">
-              <div className="blog-card-media">
-                {card.img && <img src={card.img} alt={card.title} loading="lazy" />}
-              </div>
-              <div className="blog-card-body">
-                {formatPostDate(card.date) && (
-                  <time className="blog-card-date" dateTime={card.date}>
-                    {formatPostDate(card.date)}
-                  </time>
-                )}
-                <h3 className="blog-card-title">{card.title}</h3>
-                <p className="blog-card-excerpt">{card.excerpt}</p>
-              </div>
-            </Link>
-          ))}
+          {initialLoading ? (
+            <BlogGridSkeleton count={PER_PAGE} />
+          ) : (
+            cards.map((card, i) => (
+              <Link key={card.id} to={`/blog/${card.slug}`} className="blog-card">
+                <div
+                  className="blog-card-media"
+                  style={{ aspectRatio: "16 / 9", background: SKEL_BG, overflow: "hidden" }}
+                >
+                  <CardImage
+                    src={card.img}
+                    alt={card.title}
+                    priority={i < 3}
+                  />
+                </div>
+
+                <div className="blog-card-body">
+                  {formatPostDate(card.date) && (
+                    <time className="blog-card-date" dateTime={card.date}>
+                      {formatPostDate(card.date)}
+                    </time>
+                  )}
+                  <h3 className="blog-card-title">{card.title}</h3>
+                  <p className="blog-card-excerpt">{card.excerpt}</p>
+                </div>
+              </Link>
+            ))
+          )}
         </div>
 
         {isSearching && !searchLoading && results.length === 0 && (

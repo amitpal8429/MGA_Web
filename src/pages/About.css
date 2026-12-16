@@ -335,6 +335,22 @@
   font-size: 12px;
   font-weight: 700;
   text-align: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Data aane tak skeleton jaisa slot, taaki chip ki width na badle */
+.about-chip-count.is-loading {
+  background: #e3ebf3;
+  color: transparent;
+  user-select: none;
+  animation: about-chip-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes about-chip-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
 }
 
 .about-chip:hover .about-chip-count,
@@ -699,6 +715,10 @@
   .about-chip,
   .about-btn {
     transition: none;
+  }
+
+  .about-chip-count.is-loading {
+    animation: none;
   }
 }
 

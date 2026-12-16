@@ -1,57 +1,125 @@
-const BASE_URL = "https://medicalglobalacademy.com/wp-json/mga/v1";
-const WP_BASE = "https://medicalglobalacademy.com/wp-json/wp/v2";
 
-async function getJSON(url) {
-  const res = await fetch(url, { headers: { Accept: "application/json" } });
+/* ---------- API configuration ---------- */
+
+// MGA backend API
+const API_BASE = (
+  import.meta.env.VITE_API_BASE_URL || "/api"
+).replace(/\/+$/, "");
+
+// WordPress root
+const WP_ROOT = import.meta.env.DEV
+  ? "/wp-json"
+  : "https://medicalglobalacademy.com/wp-json";
+
+// WordPress REST API
+const WP_API = (
+  import.meta.env.VITE_WP_API_URL ||
+  `${WP_ROOT}/wp/v2`
+).replace(/\/+$/, "");
+
+// Google Sheets lead URL
+export const LEAD_SHEET_URL =
+  import.meta.env.VITE_LEAD_SHEET_URL || "";
+
+/* ---------- Backward compatibility ---------- */
+
+export const BASE_URL = `${WP_ROOT}/mga/v1`;
+
+export const WP_BASE = WP_API;
+
+export const hasWordPress = Boolean(WP_API);
+
+/* ---------- Common request function ---------- */
+
+async function request(url, { withMeta = false } = {}) {
+  const res = await fetch(url, {
+    method: "GET",
+    headers: {
+      Accept: "application/json",
+    },
+  });
+
   if (!res.ok) {
-    const err = new Error(`Request failed (${res.status})`);
+    const err = new Error(
+      `Request failed (${res.status}): ${url}`
+    );
+
     err.status = res.status;
     throw err;
   }
-  return res.json();
+
+  const data = await res.json();
+
+  if (!withMeta) {
+    return data;
+  }
+
+  return {
+    data,
+    totalPages: Number(
+      res.headers.get("X-WP-TotalPages") || 1
+    ),
+    total: Number(
+      res.headers.get("X-WP-Total") || 0
+    ),
+  };
 }
 
+/* ---------- MGA backend: Courses and Faculty ---------- */
+
 export function fetchCourseList() {
-  return getJSON("https://24x7.medicalglobalacademy.com/api/course-list");
+  return request(`${API_BASE}/course-list`);
 }
 
 export function fetchCourseDetails(slug) {
-  return getJSON(
-    `https://24x7.medicalglobalacademy.com/api/course-details/${encodeURIComponent(slug)}`
+  return request(
+    `${API_BASE}/course-details/${encodeURIComponent(slug)}`
   );
 }
 
 export function fetchFacultyList() {
-  return getJSON("https://24x7.medicalglobalacademy.com/api/faculty-list");
+  return request(`${API_BASE}/faculty-list`);
 }
 
-async function getJSONWithMeta(url) {
-  const res = await fetch(url, { headers: { Accept: "application/json" } });
-  if (!res.ok) {
-    const err = new Error(`Request failed (${res.status})`);
-    err.status = res.status;
-    throw err;
-  }
-  const totalPages = Number(res.headers.get("X-WP-TotalPages") || 1);
-  const total = Number(res.headers.get("X-WP-Total") || 0);
-  return { data: await res.json(), totalPages, total };
-}
+/* ---------- WordPress Blogs ---------- */
 
-export function fetchPosts({ page = 1, perPage = 9, search = "" } = {}) {
+// Fetch blog listing
+export function fetchPosts({
+  page = 1,
+  perPage = 9,
+  search = "",
+} = {}) {
   const params = new URLSearchParams({
     _embed: "1",
     per_page: String(perPage),
     page: String(page),
   });
-  if (search) params.set("search", search);
-  return getJSONWithMeta(`${WP_BASE}/posts?${params.toString()}`);
-}
 
-export async function fetchPostBySlug(slug) {
-  const { data } = await getJSONWithMeta(
-    `${WP_BASE}/posts?slug=${encodeURIComponent(slug)}&_embed=1`
+  if (search) {
+    params.set("search", search);
+  }
+
+  return request(
+    `${WP_API}/posts?${params.toString()}`,
+    { withMeta: true }
   );
-  return data[0] || null;
 }
 
-export { BASE_URL, WP_BASE };
+// Fetch individual blog by slug
+export async function fetchPostBySlug(slug) {
+  if (!slug) {
+    throw new Error("Blog slug is required");
+  }
+
+  const params = new URLSearchParams({
+    slug: String(slug),
+    _embed: "1",
+  });
+
+  const result = await request(
+    `${WP_API}/posts?${params.toString()}`,
+    { withMeta: true }
+  );
+
+  return result.data[0] || null;
+}

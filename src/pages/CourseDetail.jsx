@@ -247,6 +247,8 @@ const PROGRAM_VIDEO_THUMB = `https://img.youtube.com/vi/${PROGRAM_VIDEO_ID}/maxr
 
 const SITE_URL = "https://medicalglobalacademy.com";
 
+const isAbsolute = (s) => /^https?:\/\//i.test(s || "");
+
 /* =========================================================
    BUTTON COLORS
    ========================================================= */
@@ -902,6 +904,18 @@ export default function CourseDetail() {
         <meta name="twitter:title" content={metaTitle} />
         <meta name="twitter:description" content={metaDescription} />
         {course.image && <meta name="twitter:image" content={course.image} />}
+
+        {/* Hero image ko jaldi discover karwane ke liye (sirf full URL par) */}
+        {isAbsolute(course.image) && (
+          <link
+            rel="preconnect"
+            href={new URL(course.image).origin}
+            crossOrigin="anonymous"
+          />
+        )}
+        {isAbsolute(course.image) && (
+          <link rel="preload" as="image" href={course.image} fetchPriority="high" />
+        )}
       </Helmet>
 
       <MetaDescription content={metaDescription} />

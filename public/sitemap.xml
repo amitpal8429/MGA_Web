@@ -377,7 +377,7 @@
 
   <url><loc>https://medicalglobalacademy.com/blog/types-of-genetic-testing</loc><lastmod>2026-10-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://medicalglobalacademy.com/blog/congenital-heart-disease</loc><lastmod>2026-10-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://medicalglobalacademy.com/blog/cancer-screening-guidelines-india</loc><lastmod>2026-10-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://medicalglobalacademy.com/blog/cancer-screening-guidelines</loc><lastmod>2026-10-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://medicalglobalacademy.com/blog/how-to-become-an-orthopedic-surgeon-after-mbbs</loc><lastmod>2026-10-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://medicalglobalacademy.com/blog/medical-writing-career-after-mbbs</loc><lastmod>2026-10-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://medicalglobalacademy.com/blog/clinical-research-pharma-careers-after-mbbs</loc><lastmod>2026-10-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -463,7 +463,7 @@
   <url><loc>https://medicalglobalacademy.com/blog/how-is-ai-changing-the-curriculum-of-a-dermatology-fellowship</loc><lastmod>2026-10-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://medicalglobalacademy.com/blog/best-career-paths-after-a-fellowship-in-emergency-medicine</loc><lastmod>2026-10-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://medicalglobalacademy.com/blog/how-general-laparoscopic-surgery-change-the-patient-experience</loc><lastmod>2026-10-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://medicalglobalacademy.com/blog/best-dermatology-courses-for-medical-students-in-2026</loc><lastmod>2026-10-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://medicalglobalacademy.com/blog/dermatology-courses</loc><lastmod>2026-10-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://medicalglobalacademy.com/blog/fellowship-in-pediatric-dermatology-help-you-start-your-own-clinic</loc><lastmod>2026-10-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://medicalglobalacademy.com/blog/pg-diploma-in-dermatology-after-mbbs</loc><lastmod>2026-10-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://medicalglobalacademy.com/blog/career-options-after-a-fellowship-in-reproductive-medicine</loc><lastmod>2026-10-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -511,7 +511,7 @@
   <url><loc>https://medicalglobalacademy.com/blog/stroke-management-guidelines-india</loc><lastmod>2026-10-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://medicalglobalacademy.com/blog/high-risk-pregnancy-management</loc><lastmod>2026-10-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://medicalglobalacademy.com/blog/digital-health-literacy</loc><lastmod>2026-10-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://medicalglobalacademy.com/blog/ai-in-healthcare-fellowship</loc><lastmod>2026-10-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://medicalglobalacademy.com/blog/ai-in-healthcare</loc><lastmod>2026-10-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://medicalglobalacademy.com/blog/interventional-radiology-vs-diagnostic-radiology</loc><lastmod>2026-10-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://medicalglobalacademy.com/blog/fellowship-programs-in-india</loc><lastmod>2026-10-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://medicalglobalacademy.com/blog/laser-proctology-procedures</loc><lastmod>2026-10-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -683,5 +683,59 @@
   <url><loc>https://medicalglobalacademy.com/fellowship-in-remote-cardiac-monitoring</loc><lastmod>2026-11-20</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://medicalglobalacademy.com/fellowship-in-cardiovascular-imaging</loc><lastmod>2026-11-20</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://medicalglobalacademy.com/fellowship-in-precision-cardiovascular-medicine</loc><lastmod>2026-11-20</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-
+  <!-- ADDED 2026-12-14: missing certificate, fellowship and PG diploma URLs -->
+  <url><loc>https://medicalglobalacademy.com/certificate-in-hematology</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://medicalglobalacademy.com/certificate-in-oncopathology</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://medicalglobalacademy.com/pg-diploma-in-pediatric-infectious-disease</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://medicalglobalacademy.com/fellowship-in-advanced-fetal-imaging</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://medicalglobalacademy.com/fellowship-in-anaemia-in-pregnancy</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://medicalglobalacademy.com/fellowship-in-aesthetic-dentistry</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://medicalglobalacademy.com/fellowship-in-anorectal-plus-laser-proctology</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://medicalglobalacademy.com/fellowship-in-brain-tumour-medicine</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://medicalglobalacademy.com/fellowship-in-breast-onco-surgery</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://medicalglobalacademy.com/fellowship-in-cns-oncology</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://medicalglobalacademy.com/fellowship-in-cervical-cancer</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://medicalglobalacademy.com/fellowship-in-clinical-neuro-oncology</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://medicalglobalacademy.com/fellowship-in-clinical-neurophysiology</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://medicalglobalacademy.com/fellowship-in-clinical-nutrition</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://medicalglobalacademy.com/fellowship-in-clinical-obstetric-ultrasound</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://medicalglobalacademy.com/fellowship-in-cornea</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://medicalglobalacademy.com/fellowship-in-dermatosurgery</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://medicalglobalacademy.com/fellowship-in-diabetes-and-metabolic-disorders-in-pregnancy</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://medicalglobalacademy.com/fellowship-in-fetal-doppler-studies</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://medicalglobalacademy.com/fellowship-in-first-trimester-screening</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://medicalglobalacademy.com/fellowship-in-gynaecological-ultrasound</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://medicalglobalacademy.com/fellowship-in-gynecological-endocrinology</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://medicalglobalacademy.com/fellowship-in-hormone-replacement-therapy</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://medicalglobalacademy.com/fellowship-in-hysteroscopy</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://medicalglobalacademy.com/fellowship-in-joint-replacement</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://medicalglobalacademy.com/fellowship-in-lymphoma-pathology</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://medicalglobalacademy.com/fellowship-in-male-and-female-infertility</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://medicalglobalacademy.com/fellowship-in-maternal-metabolic-medicine</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://medicalglobalacademy.com/fellowship-in-maternal-nutrition</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://medicalglobalacademy.com/fellowship-in-menopause-medicine</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://medicalglobalacademy.com/fellowship-in-metastatic-brain-tumour-management</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://medicalglobalacademy.com/fellowship-in-midlife-womens-health</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://medicalglobalacademy.com/fellowship-in-molecular-neuro-oncology</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://medicalglobalacademy.com/fellowship-in-musculoskeletal-radiology</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://medicalglobalacademy.com/fellowship-in-neuro-oncology-imaging</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://medicalglobalacademy.com/fellowship-in-nutrition-in-pregnancy</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://medicalglobalacademy.com/fellowship-in-obesity-management-in-pregnancy</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://medicalglobalacademy.com/fellowship-in-obstetrics-medicine</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://medicalglobalacademy.com/fellowship-in-osteoporosis-in-women</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://medicalglobalacademy.com/fellowship-in-paediatric-cancer-supportive-care</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://medicalglobalacademy.com/fellowship-in-paediatric-cancer-survivorship</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://medicalglobalacademy.com/fellowship-in-paediatric-leukaemia</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://medicalglobalacademy.com/fellowship-in-paediatric-lymphoma</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://medicalglobalacademy.com/fellowship-in-paediatric-solid-tumour-oncology</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://medicalglobalacademy.com/fellowship-in-perimenopause-management</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://medicalglobalacademy.com/fellowship-in-pneumatology</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://medicalglobalacademy.com/fellowship-in-postmenopausal-health</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://medicalglobalacademy.com/fellowship-in-psychiatry-medicine</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://medicalglobalacademy.com/fellowship-in-rhinoplasty</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://medicalglobalacademy.com/fellowship-in-stereotactic-body-radiotherapy</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://medicalglobalacademy.com/fellowship-in-stereotactic-radiosurgery</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://medicalglobalacademy.com/fellowship-in-tuberculosis</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://medicalglobalacademy.com/fellowship-in-ultrasound-in-high-risk-pregnancy</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://medicalglobalacademy.com/fellowship-in-pediatric-ophthalmology</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>

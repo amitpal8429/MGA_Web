@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { Helmet } from "react-helmet-async";
 import "./About.css";
 
 const COURSE_API = "https://24x7.medicalglobalacademy.com/api/course-list";
@@ -11,7 +12,6 @@ const FALLBACK = {
   pgDiploma: 64,
 };
 
-/* Speciality chips. `match` = category.name values from the API. */
 /* Speciality chips. `match` = category.name values from the API. `href` = path-based category URL. */
 const SPECIALITIES = [
   { name: "Cardiology", match: ["Cardiology"], href: "/courses/cardiology" },
@@ -157,6 +157,12 @@ export default function About() {
 
   return (
     <main className="mga-about">
+      <Helmet>
+        {/* Course API aur logo images ke liye jaldi connection */}
+        <link rel="preconnect" href="https://24x7.medicalglobalacademy.com" crossOrigin="anonymous" />
+        <link rel="preconnect" href="https://medicalglobalacademy.com" crossOrigin="anonymous" />
+      </Helmet>
+
       {/* HERO */}
       <section className="about-hero">
         <div className="about-container">
@@ -307,7 +313,7 @@ export default function About() {
             {SPECIALITIES.map((s) => {
               const n = courses
                 ? courses.filter((c) => s.match.includes(c.category?.name)).length
-                : 0;
+                : null;
               return (
                 <a
                   key={s.name}
@@ -316,7 +322,13 @@ export default function About() {
                   title={`View ${s.name} programmes`}
                 >
                   {s.name}
-                  {n > 0 && <span className="about-chip-count">{n}</span>}
+                  {/* Count slot hamesha render hota hai, taaki data aane par chip ki width na badle */}
+                  <span
+                    className={`about-chip-count${n === null ? " is-loading" : ""}`}
+                    aria-hidden={n === null ? "true" : undefined}
+                  >
+                    {n === null ? "00" : n}
+                  </span>
                 </a>
               );
             })}
@@ -418,7 +430,6 @@ export default function About() {
             <a href="/courses" className="about-btn about-btn-light">
               Explore Programs
             </a>
-           
           </div>
         </div>
       </section>

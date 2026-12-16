@@ -77,16 +77,13 @@ export default function Courses() {
   /* Jo search text abhi "route" se aana chahiye */
   const routeQuery = isKeywordPath ? typeSlug.replace(/-/g, " ") : urlQuery;
 
-
   const isSearch = !activeType && !activeCategory && routeQuery !== "";
-
 
   useEffect(() => {
     if (routeQuery === syncedRef.current) return;
     syncedRef.current = routeQuery;
     setSearchText(routeQuery);
   }, [routeQuery]);
-
 
   useEffect(() => {
     if (courses === null) return undefined;
@@ -306,8 +303,9 @@ export default function Courses() {
 
         {!error && courses !== null && filtered.length > 0 && (
           <div className="course-grid">
-            {filtered.map((c) => (
-              <CourseCard key={c.id} course={c} />
+            {filtered.map((c, i) => (
+              // Pehli 3 cards (mobile par above the fold) eager load hongi
+              <CourseCard key={c.id} course={c} priority={i < 3} />
             ))}
           </div>
         )}
