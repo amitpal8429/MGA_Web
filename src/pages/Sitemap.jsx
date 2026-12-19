@@ -24,16 +24,7 @@ const MAIN_PAGES = [
 ];
 
 const TAG_PAGES = [
-  { title: "Diploma in Pulmonology", to: "/tag/diploma-in-pulmonology" },
-  {
-    title: "Reproductive & Child Health",
-    to: "/tag/pg-diploma-in-reproductive-in-child-health",
-  },
-  { title: "Internal Medicine", to: "/tag/pg-diploma-in-internal-medicine" },
-  {
-    title: "Cosmetic Gynecology",
-    to: "/tag/fellowship-in-cosmetic-gynecology",
-  },
+ 
 ];
 
 const TYPE_ORDER = ["Certificate", "Fellowship", "PG Diploma"];

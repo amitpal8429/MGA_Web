@@ -1,10 +1,14 @@
-
 /* ---------- API configuration ---------- */
 
 // MGA backend API
 const API_BASE = (
   import.meta.env.VITE_API_BASE_URL || "/api"
 ).replace(/\/+$/, "");
+
+// Website faculty API (separate host from API_BASE)
+const FACULTY_API_URL =
+  import.meta.env.VITE_FACULTY_API_URL ||
+  "https://24x7.medicalglobalacademy.com/api/website-faculty-list";
 
 // WordPress root
 const WP_ROOT = import.meta.env.DEV
@@ -65,7 +69,7 @@ async function request(url, { withMeta = false } = {}) {
   };
 }
 
-/* ---------- MGA backend: Courses and Faculty ---------- */
+/* ---------- MGA backend: Courses ---------- */
 
 export function fetchCourseList() {
   return request(`${API_BASE}/course-list`);
@@ -77,8 +81,23 @@ export function fetchCourseDetails(slug) {
   );
 }
 
-export function fetchFacultyList() {
-  return request(`${API_BASE}/faculty-list`);
+/* ---------- Faculty (website endpoint) ---------- */
+
+export async function fetchFacultyList() {
+  const json = await request(FACULTY_API_URL);
+
+  if (!json.success || !Array.isArray(json.data)) {
+    throw new Error("Faculty list abhi available nahi hai");
+  }
+
+  // API mein id nahi hai, isliye index + name se unique key banate hain
+  return json.data.map((f, i) => ({
+    id: `${i}-${f.name}`,
+    name: f.name,
+    qualification: f.qualification || "",
+    department: f.department?.trim() || "General",
+    photo: f.image_url || null,
+  }));
 }
 
 /* ---------- WordPress Blogs ---------- */

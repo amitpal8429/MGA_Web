@@ -8,10 +8,14 @@ import SiteSchema from "./SiteSchema";
 import InstallButton from "./InstallButton";
 import { OFFER, isOfferLive } from "../config/offer";
 
+// Enquiry popup ek browser mein sirf ek baar auto-open hoga.
+// Naya campaign ho to key name badal dena (e.g. "_v2").
+const ENQUIRY_SEEN_KEY = "mga_enquiry_popup_seen";
+const LEAD_SUBMITTED_KEY = "mga_lead_submitted";
+
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [authOpen, setAuthOpen] = useState(false);
-  const [offerSignal, setOfferSignal] = useState(0);
   const offerLive = isOfferLive();
   const { count } = useCart();
 
@@ -29,35 +33,27 @@ export default function Navbar() {
     return () => ro.disconnect();
   }, []);
 
+  // Enquiry popup: sirf ek baar, 10 sec baad auto-open
   useEffect(() => {
-    if (localStorage.getItem("mga_lead_submitted")) return;
+    if (localStorage.getItem(LEAD_SUBMITTED_KEY)) return;
+    if (localStorage.getItem(ENQUIRY_SEEN_KEY)) return;
 
-    const firstTimer = setTimeout(() => setAuthOpen(true), 10000);
-
-    let interval = null;
-    const repeatTimer = setTimeout(() => {
-      interval = setInterval(() => {
-        if (localStorage.getItem("mga_lead_submitted")) {
-          clearInterval(interval);
-          return;
-        }
-        setAuthOpen((isOpen) => (isOpen ? isOpen : true));
-      }, 60000);
-    }, 10000);
-
-    return () => {
-      clearTimeout(firstTimer);
-      clearTimeout(repeatTimer);
-      if (interval) clearInterval(interval);
-    };
+    const t = setTimeout(() => setAuthOpen(true), 10000);
+    return () => clearTimeout(t);
   }, []);
 
   const openSignup = () => {
     setOpen(false);
     setAuthOpen(true);
   };
-  const closeAuth = () => setAuthOpen(false);
-  const showOffer = () => setOfferSignal((n) => n + 1);
+
+  // Band karte hi yaad rakho ki popup dikha tha, taki dobara na aaye
+  const closeAuth = () => {
+    setAuthOpen(false);
+    try {
+      localStorage.setItem(ENQUIRY_SEEN_KEY, "1");
+    } catch {}
+  };
 
   return (
     <>
@@ -78,10 +74,9 @@ export default function Navbar() {
           background: #ef4444; color: #fff; font-size: 11px; font-weight: 700; line-height: 1; border-radius: 999px;
         }
       `}</style>
+
       <header className="nav-wrap" ref={headerRef}>
-        <div className="topbar">
-         
-        </div>
+        <div className="topbar"></div>
 
         <div className="nav">
           <div className="wrap nav-row">
@@ -152,7 +147,7 @@ export default function Navbar() {
       <SiteSchema />
 
       {/* Offer popup (flyer + countdown) */}
-      <OfferCracker onClaim={openSignup} openSignal={offerSignal} />
+      <OfferCracker onClaim={openSignup} />
 
       {/* Simple enquiry form popup (no flyer) */}
       {authOpen && (

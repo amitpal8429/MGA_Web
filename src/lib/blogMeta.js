@@ -40,7 +40,7 @@ const RAW_BLOG_META = {
     "image": null,
   },
 
-    "pediatrician-doctor-course": {
+  "pediatrician-doctor-course": {
     "h1": "Pediatrician Doctor Course: A Complete Guide for MBBS Doctors",
     "keywords": "pediatrician doctor course",
     "title": "Pediatrician Doctor Course: Guide for MBBS Doctors",
@@ -50,55 +50,15 @@ const RAW_BLOG_META = {
   },
 
   "otorhinolaryngology-course": {
-  "h1": "Otorhinolaryngology Course: A Complete Guide for MBBS Doctors",
-  "keywords": "otorhinolaryngology course",
-  "title": "Otorhinolaryngology Course for MBBS Doctors | MGA",
-  "canonical": "otorhinolaryngology-course",
-  "description": "Explore an Otorhinolaryngology Course for MBBS doctors covering ENT disorders, diagnosis and clinical management. Discover course benefits and career scope.",
-  "image": null,
-
-    "best-pg-diploma-courses-after-mbbs": {
-    "h1": "Best PG Diploma Courses After MBBS in India (2026): Full List, Duration & Career Scope",
-    "keywords": "best pg diploma courses after mbbs",
-    "title": "Best PG Diploma Courses After MBBS: 2026 Career Guide",
-    "canonical": "best-pg-diploma-courses-after-mbbs",
-    "description": "Explore the best PG diploma courses after MBBS with details on specialisations, eligibility, duration and career opportunities to plan your medical career in 2026.",
-    "image": "",
-  },
-
-  "medical-writing-career-after-mbbs-jobs-salary-guide": {
-    "h1": "Medical Writing Career After MBBS: Jobs & Salary Guide",
-    "keywords": "medical writing career after mbbs, medical writing jobs, medical writing salary",
-    "title": "Medical Writing Career After MBBS: Jobs & Salary Guide",
-    "canonical": "medical-writing-career-after-mbbs-jobs-salary-guide",
-    "description": "Medical Writing Career After MBBS graduates, salary prospects, eligibility, essential skills and practical steps to build a career in India.",
-    "image": "",
-  },
-
-
-},
-  "surgical-oncology-education-training-and-career-path": {
-    "h1": "Surgical Oncology Training: Career Path & Requirements",
-    "keywords": "Surgical oncology Training",
-    "title": "Surgical Oncology Training: Skills, Scope & Career Growth",
-    "canonical": "surgical-oncology-education-training-and-career-path",
-    "description": "Explore Surgical Oncology Training for doctors, including essential skills, training requirements, career opportunities and pathways to specialize in cancer surgery",
-    "image": "",
-  },
-
-
-
-    "otorhinolaryngology-course": {
     "h1": "Otorhinolaryngology Course: A Complete Guide for MBBS Doctors",
     "keywords": "otorhinolaryngology course",
     "title": "Otorhinolaryngology Course for MBBS Doctors | MGA",
     "canonical": "otorhinolaryngology-course",
-    "description": "Explore an Otorhinolaryngology Course for MBBS doctors covering ENT disorders, diagnosis and clinical management. Discover course benefits and career scope. ",
+    "description": "Explore an Otorhinolaryngology Course for MBBS doctors covering ENT disorders, diagnosis and clinical management. Discover course benefits and career scope.",
     "image": null,
   },
 
-
-    "cardiologist-salary-in-india-a-clear-pay-guide-from-dm-to-senior-consultant": {
+  "cardiologist-salary-in-india-a-clear-pay-guide-from-dm-to-senior-consultant": {
     "h1": "Cardiologist Salary in India 2026: Pay Scale & Career Growth",
     "keywords": "cardiologist salary in india",
     "title": "Cardiologist Salary in India 2026: Pay Scale & Career Growth",
@@ -134,7 +94,7 @@ const RAW_BLOG_META = {
     "image": null,
   },
 
-    "diploma-in-dermatology-after-mbbs": {
+  "diploma-in-dermatology-after-mbbs": {
     "h1": "Diploma in Dermatology After MBBS: Complete Course Guide 2026",
     "keywords": "Diploma in Dermatology After MBBS",
     "title": "Diploma in Dermatology After MBBS: Eligibility & Career Scope",
@@ -224,6 +184,51 @@ const RAW_BLOG_META = {
     "image": "https://medicalglobalacademy.com/wp-content/uploads/2026/09/WhatsApp-Image-2026-09-03-at-5.02.07-PM-2.jpeg",
   },
 
+  "career-options-for-doctors-in-india": {
+    "h1": "Career Options for Doctors in India: A Complete Guide for MBBS Graduates",
+    "keywords": "career options for doctors in india, career after mbbs, doctor career options",
+    "title": "Career Options for Doctors in India: Complete Guide",
+    "canonical": "career-options-for-doctors-in-india",
+    "description": "Explore career options for doctors in India after MBBS, including clinical practice, specialisation, fellowships, hospital administration, and medical research.",
+    "image": null,
+  },
+
+  "medical-writing-career-after-mbbs-jobs-salary-guide": {
+    "h1": "Medical Writer Career in India: Job Description, Salary, Eligibility and How to Begin",
+    "keywords": "medical writing career after mbbs, medical writing jobs, medical writing salary",
+    "title": "Medical Writing Career After MBBS: Jobs & Salary Guide",
+    "canonical": "medical-writing-career-after-mbbs-jobs-salary-guide",
+    "description": "Medical Writing Career After MBBS graduates, salary prospects, eligibility, essential skills and practical steps to build a career in India.",
+    "image": "",
+  },
+
+  "diabetes-fellowship-for-doctors": {
+    "h1": "Diabetes Fellowship for Doctors: Eligibility, Curriculum and Course Details",
+    "keywords": "diabetes fellowship for doctors",
+    "title": "Diabetes Fellowship for Doctors: Eligibility & Curriculum",
+    "canonical": "diabetes-fellowship-for-doctors",
+    "description": "Explore the Diabetes Fellowship for Doctors — eligibility, curriculum, and course details for MBBS doctors pursuing structured diabetology training.",
+    "image": null,
+  },
+
+  "why-you-should-consider-a-fellowship-in-fetal-medicine": {
+    "h1": "Fetal Medicine Course: What It Covers, Who It’s For, and How to Choose a Fellowship",
+    "keywords": "fetal medicine course, fetal medicine fellowship, prenatal screening",
+    "title": "Fetal Medicine Course for Doctors: Key Benefits",
+    "canonical": "why-you-should-consider-a-fellowship-in-fetal-medicine",
+    "description": "Understand how a fetal medicine course supports specialised learning through fellowship training, fetal assessment, prenatal screening, and diagnostic knowledge.",
+    "image": null,
+  },
+
+  "hospital-administration-career-after-mbbs-scope-jobs": {
+    "h1": "Hospital Administration Career After MBBS: Complete Guide",
+    "keywords": "hospital administration career after mbbs, hospital administration jobs, healthcare management",
+    "title": "Hospital Administration Career After MBBS: Scope & Jobs",
+    "canonical": "hospital-administration-career-after-mbbs-scope-jobs",
+    "description": "Explore hospital administration career options after MBBS, including job roles, required skills, salary prospects and career growth",
+    "image": "",
+  },
+
   "precision-oncology-fellowship": {
     "h1": "Precision Oncology & Immunotherapy: Why Every Oncology Fellow Needs This in 2026",
     "keywords": "precision oncology fellowship",
@@ -251,6 +256,15 @@ const RAW_BLOG_META = {
     "image": "https://medicalglobalacademy.com/wp-content/uploads/2026/09/WhatsApp-Image-2026-09-10-at-4.27.37-PM.jpeg",
   },
 
+  "gynecologist-salary-in-india-real-pay-by-experience-and-sector": {
+    "h1": "Gynecologist Salary in India: Real Pay by Experience and Sector",
+    "keywords": "gynecologist salary in india",
+    "title": "Gynecologist Salary in India: How Much Do They Earn?",
+    "canonical": "gynecologist-salary-in-india-real-pay-by-experience-and-sector",
+    "description": "Find out how much gynecologists earn in India. Compare salaries by experience, government and private sectors, and career opportunities.",
+    "image": null,
+  },
+
   "radiology-courses-after-mbbs": {
     "h1": "Radiology Courses After MBBS: Which Route Fits Your Career Stage?",
     "keywords": "radiology courses after mbbs",
@@ -269,7 +283,7 @@ const RAW_BLOG_META = {
     "image": "https://medicalglobalacademy.com/wp-content/uploads/2026/09/WhatsApp-Image-2026-09-10-at-4.27.37-PM-1.jpeg",
   },
 
-    "fellowship-in-laparoscopy-skills-every-surgeon-should-master": {
+  "fellowship-in-laparoscopy-skills-every-surgeon-should-master": {
     "h1": "Fellowship in Laparoscopy Skills Every Surgeon Should Master",
     "keywords": "Laparoscopy skills",
     "title": "Laparoscopy Skills: 7 Essential Techniques for Surgeons",
@@ -512,6 +526,65 @@ const RAW_BLOG_META = {
     "image": "https://medicalglobalacademy.com/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-19-at-4.36.12-PM-1.jpeg",
   },
 
+
+/* ============================================================
+   PART 1: NEW ENTRIES (3)
+   RAW_BLOG_META ke andar kahin bhi top-level par paste karein,
+   jaise "career-options-for-doctors-in-india" ke baad.
+   ============================================================ */
+
+  "highest-paying-doctors-in-india": {
+    "h1": "Doctor salary in india 2026: MBBS,MD,MS & DM Pay Scale",
+    "keywords": "highest paying doctors in india",
+    "title": "Highest Paying Doctors in India 2026: Full Salary Guide",
+    "canonical": "highest-paying-doctors-in-india",
+    "description": "Want to know the highest paying doctors in India? Compare real 2026 salary data for MBBS, MD, MS and DM doctors, with monthly pay for every specialty.",
+    "image": null,
+  },
+
+  "pg-diploma-nutrition-dietetics-for-doctors": {
+    "h1": "PG Diploma in Nutrition and Dietetics for Doctors: Eligibility, Curriculum and Course Details",
+    "keywords": "pg diploma in nutrition and dietetics for doctors",
+    "title": "PG Diploma in Nutrition and Dietetics for Doctors: Course Guide",
+    "canonical": "pg-diploma-nutrition-dietetics-for-doctors",
+    "description": "Explore PG Diploma in Nutrition and Dietetics for Doctors, including eligibility, curriculum, course duration and career opportunities in nutrition and dietetics.",
+    "image": null,
+  },
+
+  "critical-care-fellowship-icu-emergencies-guide": {
+    "h1": "Critical Care Fellowship ICU Emergencies Guide for MBBS Doctors",
+    "keywords": "critical care fellowship icu emergencies guide",
+    "title": "Critical Care Fellowship ICU Emergencies Guide for Doctors",
+    "canonical": "critical-care-fellowship-icu-emergencies-guide",
+    "description": "The Critical Care Fellowship ICU Emergencies Guide for MBBS doctors, covering ICU emergencies, critical care skills and clinical learning.",
+    "image": null,
+  },
+
+
+/* ============================================================
+   PART 2: UPDATED ENTRIES (2)
+   Inke purane blocks ko poora replace karein.
+   ============================================================ */
+
+  "cme-full-form-doctors": {
+    "h1": "CME Full Form: What Is Continuing Medical Education and Why Is It Important for Doctors?",
+    "keywords": "CME full form",
+    "title": "CME Full Form: What Is Continuing Medical Education?",
+    "canonical": "cme-full-form-doctors",
+    "description": "CME full form is Continuing Medical Education. Learn CME credit points, NMC guidelines in India, online vs offline CME, and CME vs CPD difference.",
+    "image": null,
+  },
+
+  "heart-failure-and-cardiomyopathies-diagnosis-management": {
+    "h1": "Heart Failure and Cardiomyopathies: A Clinical Overview for Practicing Physicians",
+    "keywords": "heart failure and cardiomyopathies",
+    "title": "Heart Failure & Cardiomyopathy: Diagnosis & Management",
+    "canonical": "heart-failure-and-cardiomyopathies-diagnosis-management",
+    "description": "Heart failure & cardiomyopathy: NYHA classification, HFrEF vs HFpEF, diagnostic workup, and evidence-based management for clinicians.",
+    "image": null,
+  },
+
+
   "certificate-ecg-interpretation-vs-echocardiography": {
     "h1": "Certificate in ECG Interpretation vs Certificate in Echocardiography: Which Cardiac Skill First?",
     "keywords": "certificate in ecg interpretation",
@@ -621,11 +694,11 @@ const RAW_BLOG_META = {
   },
 
   "molecular-pathology-fellowship-in-india-complete-career-guide-for-doctors": {
-    "h1": "Molecular Pathology Fellowship in India: Courses & Career",
+    "h1": "Molecular Pathology Fellowship in India: Complete Career Guide for Doctors",
     "keywords": "molecular pathology fellowship in india",
-    "title": "Molecular Pathology Fellowship in India: Courses & Scope",
+    "title": "Molecular Pathology Fellowship in India: Courses & Career",
     "canonical": "molecular-pathology-fellowship-in-india-complete-career-guide-for-doctors",
-    "description": "Explore Molecular Pathology Fellowship in India, course options, eligibility, training and career opportunities for MD Pathology and DNB doctors.",
+    "description": "Explore Molecular Pathology Fellowship in India. Check eligibility, course options, training and career opportunities for doctors.",
     "image": null,
   },
 
@@ -1025,15 +1098,6 @@ const RAW_BLOG_META = {
     "image": "https://medicalglobalacademy.com/wp-content/uploads/2026/03/WhatsApp-Image-2026-05-14-at-4.04.06-PM.jpeg",
   },
 
-  "echocardiography-worth-it-for-career-advancement": {
-    "h1": "Fellowship in Echocardiography Worth It for Career Advancement",
-    "keywords": "Echocardiography",
-    "title": "Fellowship in Echocardiography Worth It for Career Advancement",
-    "canonical": "echocardiography-worth-it-for-career-advancement",
-    "description": "Fellowship in echocardiography worth it for career advancement. Learn about salary prospects, certification pathways.",
-    "image": "https://medicalglobalacademy.com/wp-content/uploads/2026/03/Gemini_Generated_Image_brlkacbrlkacbrlk.png",
-  },
-
   "scope-of-ultrasonography-in-2026": {
     "h1": "In 2026 What is the Scope of a PG Diploma in Ultrasonography",
     "keywords": "scope-of-ultrasonograph",
@@ -1041,15 +1105,6 @@ const RAW_BLOG_META = {
     "canonical": "scope-of-ultrasonography-in-2026",
     "description": "Explore the career scope, AI trends, and high-paying roles for doctors with a PG Diploma in Ultrasonography in 2026. Stay ahead in medicine",
     "image": "https://medicalglobalacademy.com/wp-content/uploads/2026/03/WhatsApp-Image-2026-05-14-at-4.04.05-PM-4.jpeg",
-  },
-
-  "fellowship-in-laparoscopy-skills-every-surgeon-should-master": {
-    "h1": "Fellowship in Laparoscopy Skills Every Surgeon Should Master",
-    "keywords": "Laparoscopy skills",
-    "title": "Fellowship in Laparoscopy Skills Every Surgeon Should Master",
-    "canonical": "fellowship-in-laparoscopy-skills-every-surgeon-should-master",
-    "description": "Master essential Laparoscopy skills in a Fellowship in Laparoscopy and advance your surgical career with expert training.",
-    "image": "https://medicalglobalacademy.com/wp-content/uploads/2026/03/ChatGPT-Image-Mar-3-2026-05_11_45-PM.png",
   },
 
   "career-scope-after-fellowship-in-oncopathology-in-2026": {
@@ -1131,15 +1186,6 @@ const RAW_BLOG_META = {
     "canonical": "diabetology-after-mbbs-eligibility",
     "description": "Diabetology course after MBBS — F.Diab full form, FIDM degree, fellowship eligibility, fees & salary in India. Complete 2026 guide for MBBS doctors.",
     "image": "https://medicalglobalacademy.com/wp-content/uploads/2026/02/ChatGPT-Image-Feb-23-2026-01_47_48-PM.png",
-  },
-
-  "diploma-in-dermatology-after-mbbs": {
-    "h1": "Diploma in Dermatology After MBBS: Complete Course Guide 2026",
-    "keywords": "Diploma in Dermatology After MBBS",
-    "title": "Diploma in Dermatology After MBBS: DDVL, DVD Course & Fees",
-    "canonical": "diploma-in-dermatology-after-mbbs",
-    "description": "Diploma in Dermatology after MBBS — DDVL, DVD course details, fees ₹50K–2L, eligibility & career scope. 2-year program for MBBS doctors in India 2026.",
-    "image": "https://medicalglobalacademy.com/wp-content/uploads/2026/02/diploma-in-dermatology-india.jpeg",
   },
 
   "interventional-radiology-after-md-radiology": {
@@ -1233,7 +1279,7 @@ const RAW_BLOG_META = {
   },
 
   "advances-in-pediatric-oncology-care": {
-    "h1": "Advances in Pediatric Oncology Care: Latest Updates for Doctors",
+    "h1": "Advances in Pediatric Oncology Care: What Doctors Need to Know",
     "keywords": "advances in pediatric oncology care",
     "title": "Advances in Pediatric Oncology Care: Latest Updates for Doctors",
     "canonical": "advances-in-pediatric-oncology-care",
@@ -1241,8 +1287,7 @@ const RAW_BLOG_META = {
     "image": null,
   },
 
-
-    "echocardiography-worth-it-for-career-advancement": {
+  "echocardiography-worth-it-for-career-advancement": {
     "h1": "Fellowship in Echocardiography Worth It for Career Advancement",
     "keywords": "Echocardiography",
     "title": "Echocardiography: Career Scope, Benefits & Fellowship",

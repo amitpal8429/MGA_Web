@@ -5,6 +5,14 @@ import { OFFER, isOfferLive } from "../config/offer";
 
 const pad = (n) => String(n).padStart(2, "0");
 
+// Crawler / preview bots / headless browsers ko pehchanne ke liye
+const isBot = () =>
+  typeof navigator !== "undefined" &&
+  (navigator.webdriver ||
+    /bot|crawl|spider|google|preview|facebookexternalhit|whatsapp|headless|lighthouse/i.test(
+      navigator.userAgent
+    ));
+
 function getTimeLeft() {
   const diff = new Date(OFFER.expiresOn + "T23:59:59") - new Date();
   if (diff <= 0) return null;
@@ -16,19 +24,32 @@ function getTimeLeft() {
   };
 }
 
+const storageKey = () => "mga_offer_" + OFFER.id;
+
 function alreadyShown() {
-  const key = "mga_offer_" + OFFER.id;
-  if (OFFER.showOn === "oncePerSession") return !!sessionStorage.getItem(key);
-  if (OFFER.showOn === "oncePerDay") {
-    return localStorage.getItem(key) === new Date().toDateString();
+  try {
+    const key = storageKey();
+    switch (OFFER.showOn) {
+      case "once":           return !!localStorage.getItem(key);
+      case "oncePerSession": return !!sessionStorage.getItem(key);
+      case "oncePerDay":     return localStorage.getItem(key) === new Date().toDateString();
+      default:               return false;
+    }
+  } catch {
+    return false; // storage band ho to bhi crash na ho
   }
-  return false;
 }
 
 function markShown() {
-  const key = "mga_offer_" + OFFER.id;
-  if (OFFER.showOn === "oncePerSession") sessionStorage.setItem(key, "1");
-  if (OFFER.showOn === "oncePerDay") localStorage.setItem(key, new Date().toDateString());
+  try {
+    const key = storageKey();
+    switch (OFFER.showOn) {
+      case "once":           localStorage.setItem(key, "1"); break;
+      case "oncePerSession": sessionStorage.setItem(key, "1"); break;
+      case "oncePerDay":     localStorage.setItem(key, new Date().toDateString()); break;
+      default: break;
+    }
+  } catch {}
 }
 
 export default function OfferCracker({ onClaim }) {
@@ -36,15 +57,34 @@ export default function OfferCracker({ onClaim }) {
   const [show, setShow] = useState(false);
   const [left, setLeft] = useState(getTimeLeft());
 
-  // Page change par popup trigger
+  // Popup sirf real user ke interaction (scroll/click/touch/key) ke baad dikhega.
+  // Bots/crawlers ke liye popup kabhi render nahi hoga.
   useEffect(() => {
-    if (!isOfferLive() || alreadyShown()) return;
-    const t = setTimeout(() => {
-      setLeft(getTimeLeft());
-      setShow(true);
-      markShown();
-    }, 1200);
-    return () => clearTimeout(t);
+    if (!isOfferLive() || alreadyShown() || isBot()) return;
+
+    let t;
+    const events = ["scroll", "click", "touchstart", "keydown"];
+
+    const cleanup = () =>
+      events.forEach((e) => window.removeEventListener(e, trigger));
+
+    function trigger() {
+      cleanup();
+      t = setTimeout(() => {
+        setLeft(getTimeLeft());
+        setShow(true);
+        markShown();
+      }, 1200);
+    }
+
+    events.forEach((e) =>
+      window.addEventListener(e, trigger, { once: true, passive: true })
+    );
+
+    return () => {
+      cleanup();
+      clearTimeout(t);
+    };
   }, [pathname]);
 
   // Countdown, scroll lock, Esc to close
@@ -63,7 +103,10 @@ export default function OfferCracker({ onClaim }) {
   }, [show]);
 
   const close = () => setShow(false);
-  const claim = () => { setShow(false); onClaim?.(); };
+  const claim = () => {
+    setShow(false);
+    onClaim?.();
+  };
 
   if (!show) return null;
 
