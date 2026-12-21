@@ -29,17 +29,25 @@ function formatPostDate(dateStr) {
   });
 }
 
+/* Post se card data banana mehenga hai (DOMParser + regex),
+   isliye har post ka result ek baar cache hota hai (WeakMap, post object ki key se). */
+const cardCache = new WeakMap();
+
 function toCard(post) {
+  const cached = cardCache.get(post);
+  if (cached) return cached;
+
   const manualMeta = getBlogMeta(post.slug);
 
   const wpImage = post._embedded?.["wp:featuredmedia"]?.[0]?.source_url;
   const title = manualMeta?.h1 || decodeEntities(post.title?.rendered);
   const excerptText = stripHtml(post.excerpt?.rendered);
 
-  return {
+  const card = {
     id: post.id ?? post.slug,
     slug: post.slug,
     date: post.date,
+    dateLabel: formatPostDate(post.date),
     img: manualMeta?.image || wpImage,
     title,
     excerpt: manualMeta?.description || excerptText.slice(0, 100) + "…",
@@ -48,6 +56,9 @@ function toCard(post) {
       .join(" ")
       .toLowerCase(),
   };
+
+  cardCache.set(post, card);
+  return card;
 }
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -206,10 +217,16 @@ export default function Blog() {
   const results = useMemo(() => {
     if (!isSearching) return [];
     const words = trimmedQuery.toLowerCase().split(/\s+/).filter(Boolean);
-    return searchIndex.filter((c) => words.every((w) => c.haystack.includes(w)));
+    return searchIndex.filter((c) =>
+      words.every((w) => c.haystack.includes(w))
+    );
   }, [isSearching, trimmedQuery, searchIndex]);
 
-  const cards = isSearching ? results : posts.map(toCard);
+  // Memoized so typing in the search box or clicking "Load More"
+  // does not rebuild every card from scratch.
+  const postCards = useMemo(() => posts.map(toCard), [posts]);
+
+  const cards = isSearching ? results : postCards;
 
   const clearSearch = () => setQuery("");
 
@@ -274,9 +291,9 @@ export default function Blog() {
                 </div>
 
                 <div className="blog-card-body">
-                  {formatPostDate(card.date) && (
+                  {card.dateLabel && (
                     <time className="blog-card-date" dateTime={card.date}>
-                      {formatPostDate(card.date)}
+                      {card.dateLabel}
                     </time>
                   )}
                   <h3 className="blog-card-title">{card.title}</h3>

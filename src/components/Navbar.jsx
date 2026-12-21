@@ -1,6 +1,7 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { Menu, X, ShoppingCart } from "lucide-react";
+
 import { useCart } from "../context/CartContext";
 import LeadForm from "./LeadForm";
 import OfferCracker from "./OfferCracker";
@@ -8,131 +9,227 @@ import SiteSchema from "./SiteSchema";
 import InstallButton from "./InstallButton";
 import { OFFER, isOfferLive } from "../config/offer";
 
-// Enquiry popup ek browser mein sirf ek baar auto-open hoga.
-// Naya campaign ho to key name badal dena (e.g. "_v2").
 const ENQUIRY_SEEN_KEY = "mga_enquiry_popup_seen";
 const LEAD_SUBMITTED_KEY = "mga_lead_submitted";
+const MOBILE_BREAKPOINT = 1024;
+
+const LOGO_URL =
+  "https://medicalglobalacademy.com/wp-content/uploads/2026/08/logo_new.png";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [authOpen, setAuthOpen] = useState(false);
-  const offerLive = isOfferLive();
+  const [isMobile, setIsMobile] = useState(false);
+
   const { count } = useCart();
+  const offerLive = isOfferLive();
 
-  const headerRef = useRef(null);
-  const [headerH, setHeaderH] = useState(0);
-
-  // Measure header height so the spacer keeps page content from hiding under it
-  useEffect(() => {
-    const el = headerRef.current;
-    if (!el) return;
-    const update = () => setHeaderH(el.offsetHeight);
-    update();
-    const ro = new ResizeObserver(update);
-    ro.observe(el);
-    return () => ro.disconnect();
+  // Safely access localStorage
+  const hasStorageValue = useCallback((key) => {
+    try {
+      return Boolean(localStorage.getItem(key));
+    } catch {
+      return false;
+    }
   }, []);
 
-  // Enquiry popup: sirf ek baar, 10 sec baad auto-open
+  // Open enquiry popup after 10 seconds
   useEffect(() => {
-    if (localStorage.getItem(LEAD_SUBMITTED_KEY)) return;
-    if (localStorage.getItem(ENQUIRY_SEEN_KEY)) return;
+    if (hasStorageValue(LEAD_SUBMITTED_KEY)) return;
+    if (hasStorageValue(ENQUIRY_SEEN_KEY)) return;
 
-    const t = setTimeout(() => setAuthOpen(true), 10000);
-    return () => clearTimeout(t);
+    const timer = window.setTimeout(() => {
+      setAuthOpen(true);
+    }, 10000);
+
+    return () => window.clearTimeout(timer);
+  }, [hasStorageValue]);
+
+  // Close mobile menu
+  const closeMenu = useCallback(() => {
+    setOpen(false);
   }, []);
 
-  const openSignup = () => {
+  // Open enquiry popup
+  const openSignup = useCallback(() => {
     setOpen(false);
     setAuthOpen(true);
-  };
+  }, []);
 
-  // Band karte hi yaad rakho ki popup dikha tha, taki dobara na aaye
-  const closeAuth = () => {
+  // Close enquiry popup
+  const closeAuth = useCallback(() => {
     setAuthOpen(false);
+
     try {
       localStorage.setItem(ENQUIRY_SEEN_KEY, "1");
-    } catch {}
-  };
+    } catch {
+      // Continue even if browser storage is unavailable
+    }
+  }, []);
+
+  // Lock background scrolling when popup is open
+  useEffect(() => {
+    if (!authOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [authOpen]);
+
+  // Escape key handling
+  useEffect(() => {
+    if (!open && !authOpen) return;
+
+    const handleEscape = (event) => {
+      if (event.key !== "Escape") return;
+
+      if (authOpen) {
+        closeAuth();
+      } else {
+        closeMenu();
+      }
+    };
+
+    window.addEventListener("keydown", handleEscape);
+
+    return () => {
+      window.removeEventListener("keydown", handleEscape);
+    };
+  }, [open, authOpen, closeAuth, closeMenu]);
+
+  // Track viewport size: update mobile state, and close the menu on desktop.
+  // Stored in state so aria-hidden updates when the window is resized.
+  useEffect(() => {
+    const handleResize = () => {
+      const mobile = window.innerWidth <= MOBILE_BREAKPOINT;
+      setIsMobile(mobile);
+
+      if (!mobile) {
+        setOpen(false);
+      }
+    };
+
+    handleResize();
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+    };
+  }, []);
 
   return (
     <>
-      <style>{`
-        /* Fixed header: topbar + nav stay pinned while scrolling */
-        .nav-wrap {
-          position: fixed !important;
-          top: 0;
-          left: 0;
-          right: 0;
-          z-index: 1000;
-        }
-
-        .nav-cart { position: relative; display: inline-flex; align-items: center; justify-content: center; padding: 6px; color: inherit; }
-        .nav-cart-badge {
-          position: absolute; top: -4px; right: -6px; min-width: 18px; height: 18px; padding: 0 5px;
-          display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;
-          background: #ef4444; color: #fff; font-size: 11px; font-weight: 700; line-height: 1; border-radius: 999px;
-        }
-      `}</style>
-
-      <header className="nav-wrap" ref={headerRef}>
-        <div className="topbar"></div>
+      <header className="nav-wrap">
+        <div className="topbar" />
 
         <div className="nav">
           <div className="wrap nav-row">
-            <Link to="/" className="brand" onClick={() => setOpen(false)}>
+            {/* Brand */}
+            <Link
+              to="/"
+              className="brand"
+              onClick={closeMenu}
+              aria-label="Medical Global Academy home"
+            >
               <img
-                src="https://medicalglobalacademy.com/wp-content/uploads/2026/08/logo_new.png"
+                src={LOGO_URL}
                 alt="Medical Global Academy"
                 className="brand-logo"
+                width="180"
+                height="60"
+                decoding="async"
               />
-              <span className="brand-name">MGA</span>
             </Link>
 
-            {/* Mobile Overlay Menu */}
-            <nav className={`nav-links ${open ? "is-open" : ""}`}>
+            {/* Navigation */}
+            <nav
+              id="main-navigation"
+              className={`nav-links ${open ? "is-open" : ""}`}
+              aria-label="Main navigation"
+              aria-hidden={!open && isMobile}
+            >
               <button
                 type="button"
                 className="nav-close-mobile"
-                onClick={() => setOpen(false)}
-                aria-label="Close menu"
+                onClick={closeMenu}
+                aria-label="Close navigation menu"
               >
                 <X size={24} />
               </button>
 
-              <NavLink to="/" end onClick={() => setOpen(false)}>Home</NavLink>
-              <NavLink to="/courses" onClick={() => setOpen(false)}>Programs</NavLink>
-              <NavLink to="/about" onClick={() => setOpen(false)}>About</NavLink>
-              <NavLink to="/faculty" onClick={() => setOpen(false)}>Faculty</NavLink>
-              <NavLink to="/accreditation" onClick={() => setOpen(false)}>Accreditation</NavLink>
-              <NavLink to="/hospitals" onClick={() => setOpen(false)}>Hospitals</NavLink>
-              <Link to="/blog" onClick={() => setOpen(false)}>Blog</Link>
+              <NavLink to="/" end onClick={closeMenu}>
+                Home
+              </NavLink>
+
+              <NavLink to="/courses" onClick={closeMenu}>
+                Programs
+              </NavLink>
+
+              <NavLink to="/about" onClick={closeMenu}>
+                About
+              </NavLink>
+
+              <NavLink to="/faculty" onClick={closeMenu}>
+                Faculty
+              </NavLink>
+
+              <NavLink to="/accreditation" onClick={closeMenu}>
+                Accreditation
+              </NavLink>
+
+              <NavLink to="/hospitals" onClick={closeMenu}>
+                Hospitals
+              </NavLink>
+
+              <NavLink to="/blog" onClick={closeMenu}>
+                Blog
+              </NavLink>
 
               <span className="nav-divider" />
 
+              {/* Cart */}
               <Link
                 to="/cart"
                 className="nav-cart"
-                aria-label={`Cart${count ? ` (${count} item${count > 1 ? "s" : ""})` : ""}`}
-                onClick={() => setOpen(false)}
+                aria-label={`Cart${
+                  count
+                    ? ` (${count} item${count > 1 ? "s" : ""})`
+                    : ""
+                }`}
+                onClick={closeMenu}
               >
                 <ShoppingCart size={22} />
-                {count > 0 && <span className="nav-cart-badge">{count}</span>}
+
+                {count > 0 && (
+                  <span className="nav-cart-badge">
+                    {count > 99 ? "99+" : count}
+                  </span>
+                )}
               </Link>
 
-              <button type="button" className="nav-login" onClick={openSignup}>
+              {/* Enquiry */}
+              <button
+                type="button"
+                className="nav-login"
+                onClick={openSignup}
+              >
                 Enquire Now
               </button>
 
               <InstallButton />
             </nav>
 
-            {/* Hamburger */}
+            {/* Mobile toggle */}
             <button
               type="button"
               className={`nav-toggle ${open ? "is-active" : ""}`}
               aria-label={open ? "Close menu" : "Open menu"}
-              onClick={() => setOpen((v) => !v)}
+              aria-expanded={open}
+              aria-controls="main-navigation"
+              onClick={() => setOpen((previous) => !previous)}
             >
               {open ? <X size={22} /> : <Menu size={22} />}
             </button>
@@ -140,38 +237,61 @@ export default function Navbar() {
         </div>
       </header>
 
-      {/* Reserves space for the fixed header */}
-      <div style={{ height: headerH }} aria-hidden="true" />
+      {/* Fixed header layout spacer */}
+      <div className="nav-spacer" aria-hidden="true" />
 
-      {/* Sitewide schema: Organization, WebSite, Offer */}
+      {/* Website structured data */}
       <SiteSchema />
 
-      {/* Offer popup (flyer + countdown) */}
+      {/* Offer popup */}
       <OfferCracker onClaim={openSignup} />
 
-      {/* Simple enquiry form popup (no flyer) */}
+      {/* Enquiry popup */}
       {authOpen && (
-        <div className="mga-auth-overlay" onClick={closeAuth}>
-          <div className="mga-auth-popup" onClick={(e) => e.stopPropagation()}>
+        <div
+          className="mga-auth-overlay"
+          onClick={closeAuth}
+          role="presentation"
+        >
+          <div
+            className="mga-auth-popup"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="mga-auth-title"
+            onClick={(event) => event.stopPropagation()}
+          >
             <button
               type="button"
               className="mga-auth-close"
               onClick={closeAuth}
-              aria-label="Close"
+              aria-label="Close enquiry popup"
             >
               <X size={20} />
             </button>
 
             <div className="mga-auth-logo">
               <img
-                src="https://medicalglobalacademy.com/wp-content/uploads/2026/08/logo_new.png"
-                alt="MGA"
+                src={LOGO_URL}
+                alt="Medical Global Academy"
+                width="150"
+                height="50"
+                loading="lazy"
+                decoding="async"
               />
             </div>
 
             <div className="mga-auth-heading">
-              <div className="mga-auth-label">ENQUIRE NOW</div>
-              <div className="mga-auth-title" role="presentation">Get in touch</div>
+              <div className="mga-auth-label">
+                ENQUIRE NOW
+              </div>
+
+              <div
+                className="mga-auth-title"
+                id="mga-auth-title"
+              >
+                Get in touch
+              </div>
+
               <p>
                 {offerLive
                   ? OFFER.formNote

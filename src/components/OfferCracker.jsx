@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { X, Clock } from "lucide-react";
@@ -5,7 +6,6 @@ import { OFFER, isOfferLive } from "../config/offer";
 
 const pad = (n) => String(n).padStart(2, "0");
 
-// Crawler / preview bots / headless browsers ko pehchanne ke liye
 const isBot = () =>
   typeof navigator !== "undefined" &&
   (navigator.webdriver ||
@@ -14,8 +14,11 @@ const isBot = () =>
     ));
 
 function getTimeLeft() {
-  const diff = new Date(OFFER.expiresOn + "T23:59:59") - new Date();
+  const expiry = new Date(`${OFFER.expiresOn}T23:59:59`);
+  const diff = expiry.getTime() - Date.now();
+
   if (diff <= 0) return null;
+
   return {
     d: Math.floor(diff / 86400000),
     h: Math.floor((diff / 3600000) % 24),
@@ -24,85 +27,146 @@ function getTimeLeft() {
   };
 }
 
-const storageKey = () => "mga_offer_" + OFFER.id;
+const storageKey = () => `mga_offer_${OFFER.id}`;
 
 function alreadyShown() {
   try {
     const key = storageKey();
+
     switch (OFFER.showOn) {
-      case "once":           return !!localStorage.getItem(key);
-      case "oncePerSession": return !!sessionStorage.getItem(key);
-      case "oncePerDay":     return localStorage.getItem(key) === new Date().toDateString();
-      default:               return false;
+      case "once":
+        return !!localStorage.getItem(key);
+
+      case "oncePerSession":
+        return !!sessionStorage.getItem(key);
+
+      case "oncePerDay":
+        return localStorage.getItem(key) === new Date().toDateString();
+
+      default:
+        return false;
     }
   } catch {
-    return false; // storage band ho to bhi crash na ho
+    return false;
   }
 }
 
 function markShown() {
   try {
     const key = storageKey();
+
     switch (OFFER.showOn) {
-      case "once":           localStorage.setItem(key, "1"); break;
-      case "oncePerSession": sessionStorage.setItem(key, "1"); break;
-      case "oncePerDay":     localStorage.setItem(key, new Date().toDateString()); break;
-      default: break;
+      case "once":
+        localStorage.setItem(key, "1");
+        break;
+
+      case "oncePerSession":
+        sessionStorage.setItem(key, "1");
+        break;
+
+      case "oncePerDay":
+        localStorage.setItem(key, new Date().toDateString());
+        break;
+
+      default:
+        break;
     }
-  } catch {}
+  } catch {
+    // Storage unavailable: popup still works.
+  }
 }
 
 export default function OfferCracker({ onClaim }) {
   const { pathname } = useLocation();
+
   const [show, setShow] = useState(false);
   const [left, setLeft] = useState(getTimeLeft());
 
-  // Popup sirf real user ke interaction (scroll/click/touch/key) ke baad dikhega.
-  // Bots/crawlers ke liye popup kabhi render nahi hoga.
+  // Show popup after real user interaction.
   useEffect(() => {
     if (!isOfferLive() || alreadyShown() || isBot()) return;
 
-    let t;
+    let timeoutId = null;
+    let triggered = false;
+
     const events = ["scroll", "click", "touchstart", "keydown"];
 
-    const cleanup = () =>
-      events.forEach((e) => window.removeEventListener(e, trigger));
+    const cleanup = () => {
+      events.forEach((event) => {
+        window.removeEventListener(event, trigger);
+      });
+    };
 
     function trigger() {
+      if (triggered) return;
+      triggered = true;
+
       cleanup();
-      t = setTimeout(() => {
+
+      timeoutId = window.setTimeout(() => {
+        if (!isOfferLive()) return;
+
         setLeft(getTimeLeft());
         setShow(true);
         markShown();
       }, 1200);
     }
 
-    events.forEach((e) =>
-      window.addEventListener(e, trigger, { once: true, passive: true })
-    );
+    events.forEach((event) => {
+      window.addEventListener(event, trigger, {
+        once: true,
+        passive: true,
+      });
+    });
 
     return () => {
       cleanup();
-      clearTimeout(t);
+
+      if (timeoutId !== null) {
+        window.clearTimeout(timeoutId);
+      }
     };
   }, [pathname]);
 
-  // Countdown, scroll lock, Esc to close
+  // Countdown and body scroll lock.
   useEffect(() => {
     if (!show) return;
-    const tick = setInterval(() => setLeft(getTimeLeft()), 1000);
-    const onKey = (e) => e.key === "Escape" && setShow(false);
-    const prev = document.body.style.overflow;
+
+    const previousOverflow = document.body.style.overflow;
+
     document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", onKey);
+
+    const tick = () => {
+      const remaining = getTimeLeft();
+
+      setLeft(remaining);
+
+      if (!remaining) {
+        setShow(false);
+      }
+    };
+
+    const intervalId = window.setInterval(tick, 1000);
+
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setShow(false);
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+
     return () => {
-      clearInterval(tick);
-      window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = prev;
+      window.clearInterval(intervalId);
+
+      window.removeEventListener("keydown", onKeyDown);
+
+      document.body.style.overflow = previousOverflow;
     };
   }, [show]);
 
   const close = () => setShow(false);
+
   const claim = () => {
     setShow(false);
     onClaim?.();
@@ -111,41 +175,59 @@ export default function OfferCracker({ onClaim }) {
   if (!show) return null;
 
   return (
-    <div className="of-overlay" onClick={close}>
+    <div
+      className="of-overlay"
+      onClick={close}
+      role="presentation"
+    >
       <div
         className="of-card"
         role="dialog"
         aria-modal="true"
         aria-label={OFFER.headline}
-        onClick={(e) => e.stopPropagation()}
+        onClick={(event) => event.stopPropagation()}
       >
-        <button type="button" className="of-close" onClick={close} aria-label="Close">
-          <X size={18} />
+        <button
+          type="button"
+          className="of-close"
+          onClick={close}
+          aria-label="Close offer popup"
+        >
+          <X size={18} aria-hidden="true" />
         </button>
 
         <div className="of-head">
           <span className="of-badge">{OFFER.badge}</span>
+
           <h3 className="of-title">{OFFER.headline}</h3>
         </div>
 
         <div className="of-flyer-wrap">
-          <img src={OFFER.imageUrl} alt="Special offer" className="of-flyer" />
-          <span className="of-sheen" />
+          <img
+            src={OFFER.imageUrl}
+            alt="Medical Global Academy special admission offer"
+            className="of-flyer"
+            decoding="async"
+          />
+
+          <span className="of-sheen" aria-hidden="true" />
         </div>
 
         {left && (
           <div className="of-timer" aria-label="Offer ends in">
-            <Clock size={15} />
+            <Clock size={15} aria-hidden="true" />
+
             <span className="of-timer-label">Ends in</span>
+
             {[
               [left.d, "Days"],
               [left.h, "Hrs"],
               [left.m, "Min"],
               [left.s, "Sec"],
-            ].map(([v, l]) => (
-              <div className="of-unit" key={l}>
-                <b>{pad(v)}</b>
-                <small>{l}</small>
+            ].map(([value, label]) => (
+              <div className="of-unit" key={label}>
+                <b>{pad(value)}</b>
+                <small>{label}</small>
               </div>
             ))}
           </div>
@@ -154,10 +236,19 @@ export default function OfferCracker({ onClaim }) {
         <p className="of-sub">{OFFER.subtext}</p>
 
         <div className="of-actions">
-          <button type="button" className="btn btn-primary of-cta" onClick={claim}>
+          <button
+            type="button"
+            className="btn btn-primary of-cta"
+            onClick={claim}
+          >
             {OFFER.ctaLabel}
           </button>
-          <button type="button" className="of-later" onClick={close}>
+
+          <button
+            type="button"
+            className="of-later"
+            onClick={close}
+          >
             {OFFER.secondaryLabel}
           </button>
         </div>

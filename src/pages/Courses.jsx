@@ -10,6 +10,19 @@ import ErrorState from "../components/ErrorState";
 
 const SITE_URL = "https://medicalglobalacademy.com";
 
+const SKEL_BG = "#e9edf2";
+
+/* Filter controls data aane se pehle bhi same jagah reserve rahe,
+   taaki pills/select aane par course grid neeche na khisake (CLS). */
+const PILL_PLACEHOLDER_COUNT = 5;
+const pillPlaceholderStyle = {
+  display: "inline-block",
+  width: 96,
+  height: 34,
+  borderRadius: 999,
+  background: SKEL_BG,
+};
+
 const keywordOf = (text) => {
   const t = String(text || "").trim();
   return t ? toSlug(t).replace(/-/g, " ") : "";
@@ -216,6 +229,8 @@ export default function Courses() {
     ? `Programs matching "${routeQuery}"`
     : "All programs";
 
+  const isLoading = courses === null && !error;
+
   return (
     <section className="section catalog">
       <Helmet>
@@ -250,37 +265,54 @@ export default function Courses() {
           </div>
 
           <nav className="pill-row" aria-label="Program types">
-            <Link
-              to={typeHref("")}
-              className={`pill ${!activeType && !activeCategory ? "is-active" : ""}`}
-              aria-current={!activeType && !activeCategory ? "page" : undefined}
-            >
-              All types
-            </Link>
-
-            {types.map((t) => {
-              const active = t === activeType;
-              return (
+            {isLoading ? (
+              Array.from({ length: PILL_PLACEHOLDER_COUNT }).map((_, i) => (
+                <span
+                  key={i}
+                  className="pill"
+                  aria-hidden="true"
+                  style={pillPlaceholderStyle}
+                />
+              ))
+            ) : (
+              <>
                 <Link
-                  key={t}
-                  to={typeHref(t)}
-                  className={`pill ${active ? "is-active" : ""}`}
-                  aria-current={active ? "page" : undefined}
+                  to={typeHref("")}
+                  className={`pill ${!activeType && !activeCategory ? "is-active" : ""}`}
+                  aria-current={!activeType && !activeCategory ? "page" : undefined}
                 >
-                  {t}
+                  All types
                 </Link>
-              );
-            })}
+
+                {types.map((t) => {
+                  const active = t === activeType;
+                  return (
+                    <Link
+                      key={t}
+                      to={typeHref(t)}
+                      className={`pill ${active ? "is-active" : ""}`}
+                      aria-current={active ? "page" : undefined}
+                    >
+                      {t}
+                    </Link>
+                  );
+                })}
+              </>
+            )}
           </nav>
 
-          {categories.length > 0 && (
+          {/* Select ab loading ke time bhi render hota hai (disabled), taaki layout na badle */}
+          {(isLoading || categories.length > 0) && (
             <select
               className="catalog-select"
               value={activeCategory}
               onChange={(e) => updateCategory(e.target.value)}
               aria-label="Filter by speciality"
+              disabled={isLoading}
             >
-              <option value="">All specialities</option>
+              <option value="">
+                {isLoading ? "Loading specialities…" : "All specialities"}
+              </option>
               {categories.map((c) => (
                 <option key={c} value={c}>
                   {c}

@@ -566,14 +566,7 @@ const RAW_BLOG_META = {
    Inke purane blocks ko poora replace karein.
    ============================================================ */
 
-  "cme-full-form-doctors": {
-    "h1": "CME Full Form: What Is Continuing Medical Education and Why Is It Important for Doctors?",
-    "keywords": "CME full form",
-    "title": "CME Full Form: What Is Continuing Medical Education?",
-    "canonical": "cme-full-form-doctors",
-    "description": "CME full form is Continuing Medical Education. Learn CME credit points, NMC guidelines in India, online vs offline CME, and CME vs CPD difference.",
-    "image": null,
-  },
+  
 
   "heart-failure-and-cardiomyopathies-diagnosis-management": {
     "h1": "Heart Failure and Cardiomyopathies: A Clinical Overview for Practicing Physicians",
@@ -581,6 +574,16 @@ const RAW_BLOG_META = {
     "title": "Heart Failure & Cardiomyopathy: Diagnosis & Management",
     "canonical": "heart-failure-and-cardiomyopathies-diagnosis-management",
     "description": "Heart failure & cardiomyopathy: NYHA classification, HFrEF vs HFpEF, diagnostic workup, and evidence-based management for clinicians.",
+    "image": null,
+  },
+
+
+    "gynecologist-course-details": {
+    "h1": "Gynecologist Course Details: Types, Duration, and Career Path for MBBS Doctors",
+    "keywords": "gynecologist course, gynaecology course after mbbs, gynecologist course duration",
+    "title": "Gynecologist Course Details: Duration & Career Guide",
+    "canonical": "gynecologist-course-details",
+    "description": "Gynecologist Course Details, including course types, duration, eligibility and career opportunities for MBBS doctors pursuing gynaecology.",
     "image": null,
   },
 
@@ -780,7 +783,7 @@ const RAW_BLOG_META = {
     "title": "Government Doctor Salary in India 2026: Complete Pay Guide",
     "canonical": "government-doctor-salary-in-india",
     "description": "Explore government doctor salary in India, including MBBS, AIIMS, AFMS, pay scales, allowances, career growth, and 8th Pay Commission.",
-    "image": "https://medicalglobalacademy.com/wp-content/uploads/2026/07/Untitled-design-98.jpg",
+    "image": "",
   },
 
   "mbbs-doctor-salary-in-india": {
@@ -793,12 +796,12 @@ const RAW_BLOG_META = {
   },
 
   "medical-officer-jobs-after-mbbs": {
-    "h1": "Medical Officer Jobs After MBBS: Eligibility, Exams, Salary & Career Path (2026)",
+    "h1": "Medical Officer Jobs After MBBS: Eligibility, Exams, Salary & Career Path",
     "keywords": "Medical Officer Jobs After MBBS",
-    "title": "Medical Officer Jobs After MBBS: Salary & Exams 2026",
+    "title": "Medical Officer Jobs After MBBS: Career Guide",
     "canonical": "medical-officer-jobs-after-mbbs",
-    "description": "Medical Officer jobs after MBBS: eligibility, UPSC CMS, State PSC, AFMS & ESIC recruitment routes, exam pattern, salary ₹50K–₹1.77L/month, and career path.",
-    "image": "https://medicalglobalacademy.com/wp-content/uploads/2026/07/WhatsApp-Image-2026-07-21-at-5.44.50-PM.webp",
+    "description": "Medical Officer Jobs After MBBS, including eligibility criteria, entrance exams, salary, government vacancies and career opportunities.",
+    "image": "",
   },
 
   "non-clinical-jobs-after-mbbs": {
@@ -1306,11 +1309,11 @@ const RAW_BLOG_META = {
   },
 
   "cme-full-form-doctors": {
-    "h1": "CME Full Form for Doctors: Meaning & Why It Matters",
+    "h1": "CME Full Form: What Is Continuing Medical Education and Why Is It Important for Doctors?",
     "keywords": "CME full form",
-    "title": "CME Full Form for Doctors: Meaning & Why It Matters",
+    "title": "CME Full Form: What Is Continuing Medical Education?",
     "canonical": "cme-full-form-doctors",
-    "description": "CME stands for Continuing Medical Education — mandatory ongoing training for doctors. Learn what it means, why it's required, and how to earn credits.",
+    "description": "CME full form is Continuing Medical Education. Learn CME credit points, NMC guidelines in India, online vs offline CME, and CME vs CPD difference.",
     "image": null,
   },
 

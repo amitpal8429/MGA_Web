@@ -1,6 +1,14 @@
 import { Link } from "react-router-dom";
 import { Mail, Phone } from "lucide-react";
 
+// Logo intrinsic size from the PageSpeed report (180 x 60).
+// Explicit dimensions reserve the space before the image loads, which
+// removes the "Image elements do not have explicit width and height" CLS flag.
+const FOOTER_LOGO_SRC =
+  "https://medicalglobalacademy.com/wp-content/uploads/2026/08/logo_new.png";
+const FOOTER_LOGO_WIDTH = 180;
+const FOOTER_LOGO_HEIGHT = 60;
+
 // ===== Social Media Icons with brand colors =====
 const SOCIALS = [
   {
@@ -67,17 +75,24 @@ export default function Footer() {
         <div className="footer-brand">
           <Link to="/" className="brand footer-brand-link">
             <img
-              src="https://medicalglobalacademy.com/wp-content/uploads/2026/08/logo_new.png"
+              src={FOOTER_LOGO_SRC}
               alt="Medical Global Academy"
               className="footer-logo"
+              width={FOOTER_LOGO_WIDTH}
+              height={FOOTER_LOGO_HEIGHT}
               loading="lazy"
+              decoding="async"
             />
-            <span className="brand-name footer-brand-name">Medical Global Academy</span>
+            <span className="brand-name footer-brand-name">
+              Medical Global Academy
+            </span>
           </Link>
+
           <p className="muted footer-copy">
             Certificate and fellowship programs that let practising
             doctors specialise without stepping away from clinical work.
           </p>
+
           <ul className="footer-contact">
             <li><Mail size={16} /> support@medicalglobalacademy.com</li>
             <li><Phone size={16} /> +91 9289994218</li>
@@ -139,8 +154,11 @@ export default function Footer() {
       </div>
 
       <div className="hairline footer-hr" />
+
       <div className="wrap footer-bottom muted">
-        <span>© {new Date().getFullYear()} Medical Global Academy. All rights reserved.</span>
+        <span>
+          © {new Date().getFullYear()} Medical Global Academy. All rights reserved.
+        </span>
       </div>
     </footer>
   );

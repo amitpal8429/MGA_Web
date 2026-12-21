@@ -1,4 +1,3 @@
-
 import { useEffect, useMemo, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -16,6 +15,17 @@ import BlogFaqSchema from "../components/BlogFaqSchema";
 const SITE_URL = "https://medicalglobalacademy.com";
 const SKEL_BG = "#e9edf2";
 
+/* Featured image ka layout skeleton aur asli article dono mein same hai,
+   taaki article load hone par page na hile (CLS). */
+const FEATURED_WRAP_STYLE = {
+  aspectRatio: "16 / 9",
+  width: "100%",
+  background: SKEL_BG,
+  borderRadius: 12,
+  overflow: "hidden",
+  margin: "16px 0 24px",
+};
+
 const isAbsolute = (value) => /^https?:\/\//i.test(value || "");
 
 function decodeEntities(html) {
@@ -30,10 +40,7 @@ function decodeEntities(html) {
 function stripHtml(html) {
   if (!html) return "";
 
-  const doc = new DOMParser().parseFromString(
-    html,
-    "text/html"
-  );
+  const doc = new DOMParser().parseFromString(html, "text/html");
 
   return (doc.body.textContent || "").trim();
 }
@@ -42,18 +49,9 @@ function safeTitle(text) {
   if (!text) return "";
 
   return text
-    .replace(
-      /[\|\-–—:•]\s*(MGA|Medical\s*Global\s*Academy)\s*$/i,
-      ""
-    )
-    .replace(
-      /^\s*(MGA|Medical\s*Global\s*Academy)\s*[\|\-–—:•]\s*/i,
-      ""
-    )
-    .replace(
-      /\b(MGA|Medical\s*Global\s*Academy)\b/gi,
-      ""
-    )
+    .replace(/[\|\-–—:•]\s*(MGA|Medical\s*Global\s*Academy)\s*$/i, "")
+    .replace(/^\s*(MGA|Medical\s*Global\s*Academy)\s*[\|\-–—:•]\s*/i, "")
+    .replace(/\b(MGA|Medical\s*Global\s*Academy)\b/gi, "")
     .replace(/\s{2,}/g, " ")
     .replace(/^[\|\-–—:•\s]+|[\|\-–—:•\s]+$/g, "")
     .trim();
@@ -77,12 +75,10 @@ function formatPostDate(dateStr) {
 function optimizeContentImages(html) {
   if (!html) return "";
 
-  const doc = new DOMParser().parseFromString(
-    html,
-    "text/html"
-  );
+  const doc = new DOMParser().parseFromString(html, "text/html");
 
   doc.body.querySelectorAll("img").forEach((img, index) => {
+    // First image may be above the fold; the rest load lazily.
     if (index > 0) {
       img.setAttribute("loading", "lazy");
     }
@@ -101,7 +97,8 @@ function optimizeContentImages(html) {
   return doc.body.innerHTML;
 }
 
-/* Article loading skeleton */
+/* Article loading skeleton: same container, same featured-image block
+   as the loaded article, so the layout does not jump when content arrives. */
 function ArticleSkeleton() {
   return (
     <article
@@ -111,14 +108,7 @@ function ArticleSkeleton() {
       data-prerender-ready="false"
     >
       <div className="container">
-        <div
-          style={{
-            height: 16,
-            width: 120,
-            background: SKEL_BG,
-            borderRadius: 6,
-          }}
-        />
+        <div style={{ height: 16, width: 120, background: SKEL_BG, borderRadius: 6 }} />
 
         <div
           style={{
@@ -140,14 +130,7 @@ function ArticleSkeleton() {
           }}
         />
 
-        <div
-          style={{
-            aspectRatio: "16 / 9",
-            marginTop: 20,
-            background: SKEL_BG,
-            borderRadius: 12,
-          }}
-        />
+        <div style={FEATURED_WRAP_STYLE} />
       </div>
     </article>
   );
@@ -199,25 +182,20 @@ export default function BlogDetail() {
   const rawContent = post?.content?.rendered || "";
 
   /* Automatically extract FAQs */
-  const faqs = useMemo(() => {
-    return extractFaqsFromHtml(rawContent);
-  }, [rawContent]);
+  const faqs = useMemo(() => extractFaqsFromHtml(rawContent), [rawContent]);
 
   /* Optimize article HTML */
-  const contentHtml = useMemo(() => {
-    return optimizeContentImages(rawContent);
-  }, [rawContent]);
+  const contentHtml = useMemo(
+    () => optimizeContentImages(rawContent),
+    [rawContent]
+  );
 
   /* Error states */
   if (error === "notfound") {
     return (
-      <article
-        className="detail-article"
-        data-prerender-ready="true"
-      >
+      <article className="detail-article" data-prerender-ready="true">
         <p className="detail-status">
-          Article not found.{" "}
-          <Link to="/blog">Back to blog</Link>
+          Article not found. <Link to="/blog">Back to blog</Link>
         </p>
       </article>
     );
@@ -225,13 +203,8 @@ export default function BlogDetail() {
 
   if (error) {
     return (
-      <article
-        className="detail-article"
-        data-prerender-ready="true"
-      >
-        <p className="detail-status">
-          Could not load article: {error}
-        </p>
+      <article className="detail-article" data-prerender-ready="true">
+        <p className="detail-status">Could not load article: {error}</p>
       </article>
     );
   }
@@ -244,20 +217,15 @@ export default function BlogDetail() {
   /* SEO metadata */
   const manualMeta = getBlogMeta(slug);
 
-  const wpImage =
-    post._embedded?.["wp:featuredmedia"]?.[0]?.source_url;
+  const wpImage = post._embedded?.["wp:featuredmedia"]?.[0]?.source_url;
 
-  const wpTitle = decodeEntities(
-    post.title?.rendered || ""
-  );
+  const wpTitle = decodeEntities(post.title?.rendered || "");
 
   const h1 = manualMeta?.h1 || wpTitle;
   const image = manualMeta?.image || wpImage;
 
   const metaTitle = safeTitle(
-    manualMeta?.title ||
-      cleanTitle(wpTitle) ||
-      wpTitle
+    manualMeta?.title || cleanTitle(wpTitle) || wpTitle
   );
 
   const metaDescription =
@@ -266,53 +234,34 @@ export default function BlogDetail() {
 
   const canonicalSlug = manualMeta?.canonical || slug;
 
-  const canonicalUrl =
-    `${SITE_URL}/blog/${canonicalSlug}`;
+  const canonicalUrl = `${SITE_URL}/blog/${canonicalSlug}`;
 
   const keywords = manualMeta?.keywords || "";
 
-  const tags = manualMeta?.tags?.length
-    ? manualMeta.tags
-    : [];
+  const tags = manualMeta?.tags?.length ? manualMeta.tags : [];
 
   const publishedDate = formatPostDate(post.date);
 
-  const publishedISO = post.date_gmt
-    ? `${post.date_gmt}Z`
-    : post.date;
+  const publishedISO = post.date_gmt ? `${post.date_gmt}Z` : post.date;
 
   const modifiedISO = post.modified_gmt
     ? `${post.modified_gmt}Z`
     : post.modified;
 
   return (
-    <article
-      className="detail-article"
-      aria-busy="false"
-      data-prerender-ready="true"
-    >
+    <article className="detail-article" aria-busy="false" data-prerender-ready="true">
       {/* SEO and Open Graph metadata */}
       <Helmet>
         <title>{metaTitle}</title>
 
-        {keywords && (
-          <meta
-            name="keywords"
-            content={keywords}
-          />
-        )}
+        {keywords && <meta name="keywords" content={keywords} />}
 
-        <link
-          rel="canonical"
-          href={canonicalUrl}
-        />
+        <link rel="canonical" href={canonicalUrl} />
 
-        <meta
-          name="robots"
-          content="index, follow"
-        />
+        <meta name="robots" content="index, follow" />
 
-        {/* Hero image preload */}
+        {/* Warm up the image host early. The featured image itself is
+            already eager + fetchPriority="high" in the markup below. */}
         {isAbsolute(image) && (
           <link
             rel="preconnect"
@@ -321,79 +270,29 @@ export default function BlogDetail() {
           />
         )}
 
-        {isAbsolute(image) && (
-          <link
-            rel="preload"
-            as="image"
-            href={image}
-            fetchPriority="high"
-          />
-        )}
-
         {/* Open Graph */}
-        <meta
-          property="og:type"
-          content="article"
-        />
+        <meta property="og:type" content="article" />
 
         {publishedISO && (
-          <meta
-            property="article:published_time"
-            content={publishedISO}
-          />
+          <meta property="article:published_time" content={publishedISO} />
         )}
 
         {modifiedISO && (
-          <meta
-            property="article:modified_time"
-            content={modifiedISO}
-          />
+          <meta property="article:modified_time" content={modifiedISO} />
         )}
 
-        <meta
-          property="og:title"
-          content={metaTitle}
-        />
+        <meta property="og:title" content={metaTitle} />
+        <meta property="og:description" content={metaDescription} />
+        <meta property="og:url" content={canonicalUrl} />
 
-        <meta
-          property="og:description"
-          content={metaDescription}
-        />
-
-        <meta
-          property="og:url"
-          content={canonicalUrl}
-        />
-
-        {image && (
-          <meta
-            property="og:image"
-            content={image}
-          />
-        )}
+        {image && <meta property="og:image" content={image} />}
 
         {/* Twitter metadata */}
-        <meta
-          name="twitter:card"
-          content="summary_large_image"
-        />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={metaTitle} />
+        <meta name="twitter:description" content={metaDescription} />
 
-        <meta
-          name="twitter:title"
-          content={metaTitle}
-        />
-
-        <meta
-          name="twitter:description"
-          content={metaDescription}
-        />
-
-        {image && (
-          <meta
-            name="twitter:image"
-            content={image}
-          />
-        )}
+        {image && <meta name="twitter:image" content={image} />}
       </Helmet>
 
       <MetaDescription content={metaDescription} />
@@ -428,33 +327,21 @@ export default function BlogDetail() {
       <BlogFaqSchema faqs={faqs} />
 
       <div className="container">
-        <Link to="/blog">
-          ← Back to blog
-        </Link>
+        <Link to="/blog">← Back to blog</Link>
 
         <h1>{h1}</h1>
 
         {publishedDate && (
           <p className="blog-date">
             Published on{" "}
-            <time dateTime={post.date}>
-              {publishedDate}
-            </time>
+            <time dateTime={post.date}>{publishedDate}</time>
           </p>
         )}
 
-        {/* Featured image */}
+        {/* Featured image: explicit size + reserved aspect ratio.
+            It is the likely LCP element, so it is not lazy-loaded. */}
         {image && (
-          <div
-            style={{
-              aspectRatio: "16 / 9",
-              width: "100%",
-              background: SKEL_BG,
-              borderRadius: 12,
-              overflow: "hidden",
-              margin: "16px 0 24px",
-            }}
-          >
+          <div style={FEATURED_WRAP_STYLE}>
             <img
               src={image}
               alt={h1}
@@ -476,22 +363,14 @@ export default function BlogDetail() {
         {/* Original WordPress article content */}
         <div
           className="content"
-          dangerouslySetInnerHTML={{
-            __html: contentHtml,
-          }}
+          dangerouslySetInnerHTML={{ __html: contentHtml }}
         />
 
         {/* Blog tags */}
         {tags.length > 0 && (
-          <div
-            className="blog-tags"
-            style={{ marginTop: 24 }}
-          >
+          <div className="blog-tags" style={{ marginTop: 24 }}>
             {tags.map((tag) => (
-              <span
-                key={tag}
-                className="blog-tag"
-              >
+              <span key={tag} className="blog-tag">
                 {tag}
               </span>
             ))}

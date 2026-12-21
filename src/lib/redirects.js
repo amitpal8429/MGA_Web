@@ -356,6 +356,47 @@ const REDIRECTS = {
   "blog/fellowship-in-thoracic-surgery": "fellowship-in-thoracic-surgery",
   "blog/fellowship-in-trauma-pain-management": "fellowship-in-trauma-pain-management",
   "blog/fellowship-in-urology": "fellowship-in-urology",
+
+
+
+/* ===== PG Diploma blog URLs -> PG Diploma course pages (301) =====
+     REDIRECTS object ke andar, closing "};" se pehle paste karein
+     (jaise "blog/fellowship-in-urology" wali last line ke baad). */
+  "blog/pg-diploma-in-anesthesiology": "pg-diploma-in-anesthesiology",
+  "blog/pg-diploma-in-clinical-cardiology": "pg-diploma-in-clinical-cardiology",
+  "blog/pg-diploma-in-clinical-neurology": "pg-diploma-in-clinical-neurology",
+  "blog/pg-diploma-in-cosmetology-and-aesthetic-medicine": "pg-diploma-in-cosmetology-and-aesthetic-medicine",
+  "blog/pg-diploma-in-critical-care": "pg-diploma-in-critical-care",
+  "blog/pg-diploma-in-dermatology": "pg-diploma-in-dermatology",
+  "blog/pg-diploma-in-diabetology": "pg-diploma-in-diabetology",
+  "blog/pg-diploma-in-echocardiography": "pg-diploma-in-echocardiography",
+  "blog/pg-diploma-in-embryology": "pg-diploma-in-embryology",
+  "blog/pg-diploma-in-emergency-medicine": "pg-diploma-in-emergency-medicine",
+  "blog/pg-diploma-in-endocrinology": "pg-diploma-in-endocrinology",
+  "blog/pg-diploma-in-family-medicine": "pg-diploma-in-family-medicine",
+  "blog/pg-diploma-in-general-medicine": "pg-diploma-in-general-medicine",
+  "blog/pg-diploma-in-geriatric-medicine": "pg-diploma-in-geriatric-medicine",
+  "blog/pg-diploma-in-infertility-management": "pg-diploma-in-infertility-management",
+  "blog/pg-diploma-in-intensive-care": "pg-diploma-in-intensive-care",
+  "blog/pg-diploma-in-internal-medicine": "pg-diploma-in-internal-medicine",
+  "blog/pg-diploma-in-maternal-and-child-health": "pg-diploma-in-maternal-and-child-health",
+  "blog/pg-diploma-in-nephrology": "pg-diploma-in-nephrology",
+  "blog/pg-diploma-in-obstetrics-and-gynaecology": "pg-diploma-in-obstetrics-and-gynaecology",
+  "blog/pg-diploma-in-orthodontics": "pg-diploma-in-orthodontics",
+  "blog/pg-diploma-in-orthopedics": "pg-diploma-in-orthopedics",
+  "blog/pg-diploma-in-otorhinolaryngology": "pg-diploma-in-otorhinolaryngology",
+  "blog/pg-diploma-in-pathology": "pg-diploma-in-pathology",
+  "blog/pg-diploma-in-pediatrics": "pg-diploma-in-pediatrics",
+  "blog/pg-diploma-in-psychiatry-medicine": "pg-diploma-in-psychiatry-medicine",
+  "blog/pg-diploma-in-pulmonary-medicine": "pg-diploma-in-pulmonary-medicine",
+  "blog/pg-diploma-in-reproductive-child-health": "pg-diploma-in-reproductive-child-health",
+  "blog/pg-diploma-in-reproductive-medicine": "pg-diploma-in-reproductive-medicine",
+  "blog/pg-diploma-in-rheumatology": "pg-diploma-in-rheumatology",
+  "blog/pg-diploma-in-tuberculosis": "pg-diploma-in-tuberculosis",
+  "blog/pg-diploma-in-ultrasonography": "pg-diploma-in-ultrasonography",
+  "blog/pg-diploma-in-urology": "pg-diploma-in-urology",
+
+
 };
 
 export const ALIASES = {};

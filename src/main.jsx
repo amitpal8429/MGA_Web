@@ -1,5 +1,7 @@
+
 import React from "react";
 import ReactDOM from "react-dom/client";
+
 import { BrowserRouter } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 
@@ -11,7 +13,11 @@ import "./index.css";
 
 const container = document.getElementById("root");
 
-const app = (
+if (!container) {
+  throw new Error("Root element not found");
+}
+
+ReactDOM.createRoot(container).render(
   <React.StrictMode>
     <HelmetProvider>
       <BrowserRouter>
@@ -22,11 +28,5 @@ const app = (
     </HelmetProvider>
   </React.StrictMode>
 );
-
-if (container.hasChildNodes()) {
-  ReactDOM.hydrateRoot(container, app);
-} else {
-  ReactDOM.createRoot(container).render(app);
-}
 
 registerSW();

@@ -1,4 +1,6 @@
+
 import { useEffect, lazy, Suspense } from "react";
+
 import {
   Routes,
   Route,
@@ -20,6 +22,9 @@ import { getRedirectSlug } from "./lib/redirects";
 
 import Home from "./pages/Home";
 
+import "./site.css";
+
+// Lazy-loaded pages
 const Courses = lazy(() => import("./pages/Courses"));
 const CourseDetail = lazy(() => import("./pages/CourseDetail"));
 const Faculty = lazy(() => import("./pages/Faculty"));
@@ -41,88 +46,140 @@ const Cart = lazy(() => import("./pages/Cart"));
 const Hospitals = lazy(() => import("./pages/Hospitals"));
 const Ad = lazy(() => import("./pages/ad"));
 
-import "./site.css";
+// Chatbot configuration
+const CHATBOT_SRC =
+  "https://app.getgabs.com/ai_answerbot/chatbot_widget.js";
 
-const CHATBOT_SRC = "https://app.getgabs.com/ai_answerbot/chatbot_widget.js";
-const CHATBOT_AGENT_ID = "e1acaff4-acee-4521-8bc7-372e52105ece";
+const CHATBOT_AGENT_ID =
+  "e1acaff4-acee-4521-8bc7-372e52105ece";
 
-/* Standalone pages: header, footer, chatbot nahi. Website par inka koi link nahi. */
+// Pages without common website layout
 const STANDALONE_PATHS = ["/hr-form", "/ad"];
+
+function RouteLoading() {
+  return (
+    <div
+      className="route-loading"
+      role="status"
+      aria-label="Loading page"
+    >
+      <span className="sr-only">Loading page...</span>
+    </div>
+  );
+}
 
 export default function App() {
   const location = useLocation();
   const navigate = useNavigate();
 
-  const isStandalone = STANDALONE_PATHS.includes(location.pathname);
+  const pathname = location.pathname;
 
-  /* Courses ke sab pages ek hi key use karein, taaki type tab click par remount na ho */
+  const isStandalone = STANDALONE_PATHS.includes(pathname);
+
   const isCoursesPath =
-    location.pathname === "/courses" ||
-    location.pathname.startsWith("/courses/");
-  const routeKey = isCoursesPath ? "/courses" : location.pathname;
+    pathname === "/courses" ||
+    pathname.startsWith("/courses/");
 
-  /* Chatbot: page load ke baad, browser idle hone par load karein */
+  const routeKey = isCoursesPath ? "/courses" : pathname;
+
+  // Load chatbot only after user interaction.
   useEffect(() => {
     if (isStandalone) return undefined;
 
-    let script = null;
-    let idleId = null;
-    let timerId = null;
+    let timeoutId = null;
+    let loaded = false;
 
-    const loadBot = () => {
-      script = document.createElement("script");
-      script.src = CHATBOT_SRC;
-      script.setAttribute("data-agent-id", CHATBOT_AGENT_ID);
-      script.async = true;
-      document.body.appendChild(script);
-    };
+    const events = [
+      "pointerdown",
+      "touchstart",
+      "keydown",
+      "scroll",
+    ];
 
-    const schedule = () => {
-      if ("requestIdleCallback" in window) {
-        idleId = window.requestIdleCallback(loadBot, { timeout: 4000 });
-      } else {
-        timerId = window.setTimeout(loadBot, 3000);
-      }
-    };
-
-    if (document.readyState === "complete") {
-      schedule();
-    } else {
-      window.addEventListener("load", schedule, { once: true });
+    function cleanup() {
+      events.forEach((event) => {
+        window.removeEventListener(event, loadChatbot);
+      });
     }
 
+    function loadChatbot() {
+      if (loaded) return;
+
+      loaded = true;
+      cleanup();
+
+      timeoutId = window.setTimeout(() => {
+        // Prevent duplicate chatbot scripts.
+        if (
+          document.querySelector(
+            `script[data-mga-chatbot="${CHATBOT_AGENT_ID}"]`
+          )
+        ) {
+          return;
+        }
+
+        const script = document.createElement("script");
+
+        script.src = CHATBOT_SRC;
+        script.async = true;
+
+        script.setAttribute(
+          "data-agent-id",
+          CHATBOT_AGENT_ID
+        );
+
+        script.setAttribute(
+          "data-mga-chatbot",
+          CHATBOT_AGENT_ID
+        );
+
+        document.body.appendChild(script);
+      }, 1000);
+    }
+
+    events.forEach((event) => {
+      window.addEventListener(event, loadChatbot, {
+        once: true,
+        passive: true,
+      });
+    });
+
     return () => {
-      window.removeEventListener("load", schedule);
-      if (idleId !== null && "cancelIdleCallback" in window) {
-        window.cancelIdleCallback(idleId);
+      cleanup();
+
+      if (timeoutId !== null) {
+        window.clearTimeout(timeoutId);
       }
-      if (timerId !== null) window.clearTimeout(timerId);
-      if (script && script.parentNode) script.parentNode.removeChild(script);
     };
   }, [isStandalone]);
 
+  // Sticky contact bar body class.
   useEffect(() => {
-    if (!isStandalone) {
-      document.body.classList.add("has-sticky-bar");
-    } else {
-      document.body.classList.remove("has-sticky-bar");
-    }
+    document.body.classList.toggle(
+      "has-sticky-bar",
+      !isStandalone
+    );
 
     return () => {
       document.body.classList.remove("has-sticky-bar");
     };
   }, [isStandalone]);
 
-  /* Sheet wale redirects: sab paths ke liye (hooks ke baad) */
-  const redirectTo = getRedirectSlug(location.pathname);
+  // Handle old URL redirects.
+  const redirectTo = getRedirectSlug(pathname);
+
   if (redirectTo !== null) {
-    return <Navigate to={`/${redirectTo}`} replace />;
+    return (
+      <Navigate
+        to={`/${redirectTo}`}
+        replace
+      />
+    );
   }
 
   return (
     <CartProvider>
       <div className={isStandalone ? "hr-site" : "site"}>
-        {/* Trailing slash hatao: /abc/ -> /abc (poori site ke liye) */}
         <RemoveTrailingSlash />
 
         <ScrollToTop />
@@ -135,61 +192,127 @@ export default function App() {
         >
           {!isStandalone && <SiteBreadcrumb />}
 
-          <Suspense
-            fallback={
-              <div
-                style={{
-                  minHeight: "60vh",
-                }}
-              />
-            }
-          >
+          <Suspense fallback={<RouteLoading />}>
             <Routes>
-              <Route path="/" element={<Home />} />
+              {/* Homepage */}
+              <Route
+                path="/"
+                element={<Home />}
+              />
 
-              <Route path="/courses" element={<Courses />} />
+              {/* Courses */}
+              <Route
+                path="/courses"
+                element={<Courses />}
+              />
 
-              {/* Type wise listing: /courses/certificate, /courses/pg-diploma */}
-              <Route path="/courses/:type" element={<Courses />} />
+              <Route
+                path="/courses/:type"
+                element={<Courses />}
+              />
 
-              <Route path="/about" element={<About />} />
+              {/* Main pages */}
+              <Route
+                path="/about"
+                element={<About />}
+              />
 
-              <Route path="/faculty" element={<Faculty />} />
+              <Route
+                path="/faculty"
+                element={<Faculty />}
+              />
 
-              <Route path="/accreditation" element={<Accreditation />} />
+              <Route
+                path="/accreditation"
+                element={<Accreditation />}
+              />
 
-              <Route path="/hospitals" element={<Hospitals />} />
+              <Route
+                path="/hospitals"
+                element={<Hospitals />}
+              />
 
-              <Route path="/blog" element={<Blog />} />
+              {/* Blog */}
+              <Route
+                path="/blog"
+                element={<Blog />}
+              />
 
-              <Route path="/blog/:slug" element={<BlogDetail />} />
+              <Route
+                path="/blog/:slug"
+                element={<BlogDetail />}
+              />
 
-              <Route path="/login" element={<Login />} />
+              {/* Authentication */}
+              <Route
+                path="/login"
+                element={<Login />}
+              />
 
-              <Route path="/signup" element={<Signup />} />
+              <Route
+                path="/signup"
+                element={<Signup />}
+              />
 
-              <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+              {/* Information pages */}
+              <Route
+                path="/privacy-policy"
+                element={<PrivacyPolicy />}
+              />
 
-              <Route path="/app" element={<AppPage />} />
+              <Route
+                path="/app"
+                element={<AppPage />}
+              />
 
-              <Route path="/terms" element={<TermsPage />} />
+              <Route
+                path="/terms"
+                element={<TermsPage />}
+              />
 
-              <Route path="/refund" element={<RefundPage />} />
+              <Route
+                path="/refund"
+                element={<RefundPage />}
+              />
 
-              <Route path="/sitemap" element={<Sitemap />} />
+              <Route
+                path="/sitemap"
+                element={<Sitemap />}
+              />
 
-              <Route path="/support" element={<Support />} />
+              <Route
+                path="/support"
+                element={<Support />}
+              />
 
-              <Route path="/cart" element={<Cart />} />
+              {/* Cart */}
+              <Route
+                path="/cart"
+                element={<Cart />}
+              />
 
-              <Route path="/hr-form" element={<HRFormPage />} />
+              {/* Standalone pages */}
+              <Route
+                path="/hr-form"
+                element={<HRFormPage />}
+              />
 
-              {/* Ad landing page: sirf direct URL se khulta hai, koi link nahi */}
-              <Route path="/ad" element={<Ad />} />
+              <Route
+                path="/ad"
+                element={<Ad />}
+              />
 
-              <Route path="/:slug" element={<CourseDetail />} />
+              {/* Dynamic course detail */}
+              <Route
+                path="/:slug"
+                element={<CourseDetail />}
+              />
 
-              <Route path="*" element={<NotFound />} />
+              {/* Unknown routes */}
+              <Route
+                path="*"
+                element={<NotFound />}
+              />
             </Routes>
           </Suspense>
         </main>
@@ -199,7 +322,9 @@ export default function App() {
         {!isStandalone && <StickyContactBar />}
 
         {!isStandalone && (
-          <SantaOfferPopup onClaim={() => navigate("/support")} />
+          <SantaOfferPopup
+            onClaim={() => navigate("/support")}
+          />
         )}
       </div>
     </CartProvider>

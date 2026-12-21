@@ -126,12 +126,6 @@ textarea {
    NAV
    ========================================================= */
 
-.nav-wrap {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-}
-
 .topbar {
   background: var(--navy);
   color: #ffffff;
@@ -170,14 +164,6 @@ textarea {
   gap: 12px;
   text-decoration: none;
   min-width: 0;
-  flex-shrink: 0;
-}
-
-.brand-logo {
-  width: 52px;
-  height: 52px;
-  object-fit: contain;
-  display: block;
   flex-shrink: 0;
 }
 
@@ -2526,7 +2512,6 @@ textarea {
   }
 
   .nav-row { height: 68px; gap: 12px; }
-  .brand-logo { width: 44px; height: 44px; }
   .brand-name { font-size: 15px; }
 
   .nav-toggle { display: flex; }
@@ -2726,7 +2711,6 @@ textarea {
 @media (max-width: 720px) {
   .topbar-inner { min-height: 34px; padding: 7px 12px; font-size: 10.5px; }
   .nav-row { height: 64px; }
-  .brand-logo { width: 42px; height: 42px; }
   .brand-name { font-size: 14px; }
 
   .hero { padding: 38px 0; }
@@ -2775,7 +2759,6 @@ textarea {
   .nav-row { height: 62px; gap: 8px; }
 
   .brand { gap: 8px; min-width: 0; flex: 1; }
-  .brand-logo { width: 40px; height: 40px; }
   .brand-name {
     font-size: 13px;
     overflow: hidden;
@@ -2849,7 +2832,6 @@ textarea {
 @media (max-width: 380px) {
   .container { width: calc(100% - 22px); }
   .brand-name { font-size: 12px; }
-  .brand-logo { width: 36px; height: 36px; }
 
   .hero-title { font-size: 27px; }
   .hero-lede { font-size: 13.5px; }
@@ -3681,4 +3663,106 @@ textarea {
     padding: 24px 16px 18px;
     border-radius: 16px;
   }
+}
+
+
+
+
+
+/* Prevent route loading layout shifts */
+.route-loading {
+  min-height: 60vh;
+  width: 100%;
+}
+
+/* Enquiry popup heading (rendered as a div, so it needs its own rule) */
+.mga-auth-title {
+  margin: 0 0 7px;
+  color: #102d50;
+  font-size: 31px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.8px;
+}
+
+/* Note: the old `img[width][height] { height: auto; }` rule was removed.
+   It overrode the fixed logo height, so the header logo grew to its
+   natural aspect ratio. Logos now take their height from .brand-logo and
+   .mga-auth-logo img. */
+
+
+
+
+/* Fixed navbar */
+.nav-wrap {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+/* Header space reservation */
+.nav-spacer {
+  height: var(--mga-header-height, 100px);
+}
+
+/* Cart */
+.nav-cart {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.nav-cart-badge {
+  position: absolute;
+  top: -4px;
+  right: -6px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  background: #ef4444;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  border-radius: 999px;
+}
+
+/* Logo dimensions (single source of truth for .brand-logo) */
+.brand-logo {
+  display: block;
+  width: 180px;
+  height: 60px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/* Mobile */
+@media (max-width: 1024px) {
+  .nav-spacer {
+    height: var(--mga-mobile-header-height, 80px);
+  }
+}
+
+@media (max-width: 480px) {
+  .brand-logo {
+    width: 140px;
+    height: 48px;
+  }
+}
+.nav-logo img {
+  width: 190px;
+  height: 90px;
+  object-fit: contain;
+  display: block;
 }
