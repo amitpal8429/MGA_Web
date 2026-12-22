@@ -1317,6 +1317,16 @@ const RAW_BLOG_META = {
     "image": null,
   },
 
+
+
+    "rmo-full-form": {
+    "h1": "RMO Full Form: Meaning, Role and Career Path After MBBS",
+    "keywords": "rmo full form, rmo meaning, rmo job after mbbs, resident medical officer",
+    "title": "RMO Full Form: Medical Meaning & Job Opportunities",
+    "canonical": "rmo-full-form",
+    "description": "Looking for the RMO full form? Explore its meaning, clinical responsibilities, qualifications, salary insights and career opportunities after MBBS.",
+    "image": null,
+  },
   "esr-high-means-causes-work-up-rheumatology": {
     "h1": "High ESR: What It Means, Causes & Rheumatology Work-Up",
     "keywords": "high ESR",

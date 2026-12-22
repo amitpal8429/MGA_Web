@@ -4959,6 +4959,12 @@ export const COURSE_SEO = {
       },
     ],
   },
+    "obstetrics--gynaecology": {
+    title: "Obstetrics and Gynaecology Courses for Doctors | MGA",
+    description:
+      "Explore online Obstetrics and Gynaecology courses for doctors at MGA, including Fellowship, PG Diploma and Certificate programs.",
+    overview: "",
+  },
 
   "fellowship-in-precision-cardiovascular-medicine": {
     metaTitle: "Fellowship in Precision Cardiovascular Medicine | Accredited",

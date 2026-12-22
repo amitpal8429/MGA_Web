@@ -83,6 +83,8 @@ const REDIRECTS = {
   "category/certificate": "courses/certificate",
   "category/pg-diploma": "courses/pg-diploma",
   "blog/category/blog": "blog",
+  "blog/category/certificate": "courses/certificate",
+  "blog/category/pg-diploma": "courses/pg-diploma",
 
   /* ===== Static pages ===== */
   "about1": "about",
@@ -115,9 +117,7 @@ const REDIRECTS = {
   "blog/cancer-screening-guidelines-india": "blog/cancer-screening-guidelines",
   "how-to-become-an-orthopedic-surgeon-after-mbbs": "blog/orthopedic-surgeon-after-mbbs",
   "blog/how-to-become-an-orthopedic-surgeon-after-mbbs": "blog/orthopedic-surgeon-after-mbbs",
-  "medical-writing-career-after-mbbs": "blog/medical-writing-career-after-mbbs",
   "clinical-research-pharma-careers-after-mbbs": "blog/clinical-research-pharma-careers-after-mbbs",
-  "hospital-administration-career-after-mbbs": "blog/hospital-administration-career-after-mbbs",
   "precision-oncology-fellowship": "blog/precision-oncology-fellowship",
   "dermatologist-salary-in-india": "blog/dermatologist-salary-in-india",
   "cosmetic-vs-clinical-dermatology-career": "blog/cosmetic-vs-clinical-dermatology-career",
@@ -239,14 +239,17 @@ const REDIRECTS = {
   "fellowship-in-pediatric-opportunities-in-government-private-sector": "blog/fellowship-in-pediatric-opportunities-in-government-private-sector",
   "the-importance-of-fellowship-in-interventional-cardiology": "blog/the-importance-of-fellowship-in-interventional-cardiology",
 
-
-    "medical-writing-career-after-mbbs": "blog/medical-writing-career-after-mbbs-jobs-salary-guide",
+  "medical-writing-career-after-mbbs": "blog/medical-writing-career-after-mbbs-jobs-salary-guide",
   "blog/medical-writing-career-after-mbbs": "blog/medical-writing-career-after-mbbs-jobs-salary-guide",
+
   /* Laser proctology blog */
   "blog/laser-proctology-procedures": "blog/laser-proctology-procedures-a-complete-guide-for-doctors",
   "laser-proctology-procedures": "blog/laser-proctology-procedures-a-complete-guide-for-doctors",
+
+  /* Hospital administration blog */
   "hospital-administration-career-after-mbbs": "blog/hospital-administration-career-after-mbbs-scope-jobs",
   "blog/hospital-administration-career-after-mbbs": "blog/hospital-administration-career-after-mbbs-scope-jobs",
+
   /* Cancer care capacity blog */
   "blog/cancer-care-capacity-in-india": "blog/cancer-care-capacity-india-infrastructure-gaps",
   "cancer-care-capacity-in-india": "blog/cancer-care-capacity-india-infrastructure-gaps",
@@ -261,6 +264,13 @@ const REDIRECTS = {
     "blog/pediatric-skin-conditions-a-physicians-guide-to-diagnosis-and-care",
   "blog/pediatric-skin-conditions-physician-guide":
     "blog/pediatric-skin-conditions-a-physicians-guide-to-diagnosis-and-care",
+  "rmo-vs-duty-doctor-vs-junior-resident": "blog/rmo-full-form",
+  "blog/rmo-vs-duty-doctor-vs-junior-resident": "blog/rmo-full-form",
+  /* ===== Blog URLs -> course pages (301) ===== */
+  "blog/fellowship-in-addiction-medicine": "fellowship-in-addiction-medicine",
+  "blog/fellowship-in-anorectal-and-laser-proctology": "fellowship-in-anorectal-plus-laser-proctology",
+  "blog/fellowship-in-cardiac-intervention": "fellowship-in-interventional-cardiology",
+  "blog/fellowship-in-pediatric-ophthalmology-strabismus": "fellowship-in-pediatric-ophthalmology",
 
   /* ===== Blog-prefixed course URLs -> course pages ===== */
   "blog/certificate-in-addiction-medicine": "certificate-in-addiction-medicine",
@@ -289,7 +299,6 @@ const REDIRECTS = {
   "blog/certificate-in-vaccine-administration": "certificate-in-vaccine-administration",
   "blog/certificate-in-vascular-color-doppler": "certificate-in-vascular-color-doppler",
   "blog/fellowship-in-breast-surgical-oncology": "fellowship-in-breast-onco-surgery",
-  "blog/fellowship-in-cardiac-intervention": "fellowship-in-interventional-cardiology",
   "blog/fellowship-in-cardiac-surgery": "fellowship-in-cardiac-surgery",
   "blog/fellowship-in-cardiothoracic-surgery": "fellowship-in-cardiothoracic-surgery",
   "blog/fellowship-in-cosmetology-and-aesthetic-medicine": "fellowship-in-cosmetology-aesthetic-medicine",
@@ -336,7 +345,6 @@ const REDIRECTS = {
   "blog/fellowship-in-pediatric-echocardiography": "fellowship-in-pediatric-echocardiography",
   "blog/fellowship-in-pediatric-genetics-and-metabolism": "fellowship-in-pediatric-genetics-and-metabolism",
   "blog/fellowship-in-pediatric-neurology": "fellowship-in-pediatric-neurology",
-  "blog/fellowship-in-pediatric-ophthalmology-strabismus": "fellowship-in-pediatric-ophthalmology",
   "blog/fellowship-in-pediatric-orthopedic": "fellowship-in-pediatric-orthopedic",
   "blog/fellowship-in-pediatric-robotic-surgery": "fellowship-in-pediatric-robotic-surgery",
   "blog/fellowship-in-pediatrics-dermatology": "fellowship-in-pediatrics-dermatology",
@@ -357,11 +365,7 @@ const REDIRECTS = {
   "blog/fellowship-in-trauma-pain-management": "fellowship-in-trauma-pain-management",
   "blog/fellowship-in-urology": "fellowship-in-urology",
 
-
-
-/* ===== PG Diploma blog URLs -> PG Diploma course pages (301) =====
-     REDIRECTS object ke andar, closing "};" se pehle paste karein
-     (jaise "blog/fellowship-in-urology" wali last line ke baad). */
+  /* ===== PG Diploma blog URLs -> PG Diploma course pages (301) ===== */
   "blog/pg-diploma-in-anesthesiology": "pg-diploma-in-anesthesiology",
   "blog/pg-diploma-in-clinical-cardiology": "pg-diploma-in-clinical-cardiology",
   "blog/pg-diploma-in-clinical-neurology": "pg-diploma-in-clinical-neurology",
@@ -395,8 +399,6 @@ const REDIRECTS = {
   "blog/pg-diploma-in-tuberculosis": "pg-diploma-in-tuberculosis",
   "blog/pg-diploma-in-ultrasonography": "pg-diploma-in-ultrasonography",
   "blog/pg-diploma-in-urology": "pg-diploma-in-urology",
-
-
 };
 
 export const ALIASES = {};

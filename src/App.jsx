@@ -1,4 +1,3 @@
-
 import { useEffect, lazy, Suspense } from "react";
 
 import {
@@ -270,8 +269,14 @@ export default function App() {
                 element={<TermsPage />}
               />
 
+              {/* Refund policy (canonical + alias) */}
               <Route
                 path="/refund"
+                element={<RefundPage />}
+              />
+
+              <Route
+                path="/refund-policy"
                 element={<RefundPage />}
               />
 
