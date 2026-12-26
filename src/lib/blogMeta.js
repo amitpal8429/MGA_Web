@@ -49,6 +49,18 @@ const RAW_BLOG_META = {
     "image": null,
   },
 
+  "dermatologist-salary": {
+    "h1": "Dermatologist Salary in India: Complete Guide to Pay Scale, Career Scope & Growth",
+    "keywords": "dermatologist salary in india, dermatologist salary, dermatologist monthly pay, dermatology career scope",
+    "title": "Dermatologist Salary in India: Monthly Pay & Scope",
+    "canonical": "dermatologist-salary",
+    "description": "Explore Dermatologist Salary in India, including monthly pay, salary ranges, private and government jobs, career options and professional growth.",
+    "image": "",
+  },
+
+
+
+
   "otorhinolaryngology-course": {
     "h1": "Otorhinolaryngology Course: A Complete Guide for MBBS Doctors",
     "keywords": "otorhinolaryngology course",
@@ -1333,6 +1345,15 @@ const RAW_BLOG_META = {
     "title": "High ESR: What It Means, Causes & Rheumatology Work-Up",
     "canonical": "esr-high-means-causes-work-up-rheumatology",
     "description": "High ESR (erythrocyte sedimentation rate) can signal inflammation. Learn common causes, when it points to rheumatologic disease, and next steps.",
+    "image": null,
+  },
+
+  "pediatric-course-after-mbbs": {
+    "h1": "Pediatric Course After MBBS: A Complete Guide to Fellowship Programs",
+    "keywords": "pediatric course after mbbs",
+    "title": "Pediatric Course After MBBS: A Complete Guide",
+    "canonical": "pediatric-course-after-mbbs",
+    "description": "Best pediatric course after MBBS to advance your medical knowledge, develop clinical skills and discover career opportunities in child healthcare.",
     "image": null,
   },
 };

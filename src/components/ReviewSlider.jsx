@@ -178,9 +178,9 @@ export default function ReviewSlider() {
 
       <div className="rv-head">
         <div>
-          <h4 id="learner-reviews-title" className="rv-title">
+          <h2 id="learner-reviews-title" className="rv-title">
             What our learners say
-          </h4>
+          </h2>
           <p className="rv-sub">Real feedback from doctors who learned with us</p>
         </div>
 

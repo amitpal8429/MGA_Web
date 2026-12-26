@@ -1187,7 +1187,7 @@ export default function CourseDetail() {
                     </span>
 
                     <div>
-                      <h4>{cleanText(w.heading)}</h4>
+                      <h3>{cleanText(w.heading)}</h3>
                       <p className="muted">{cleanText(w.description)}</p>
                     </div>
                   </div>
@@ -1306,7 +1306,7 @@ export default function CourseDetail() {
 
                 return (
                   <div key={part.id} className="workshop-part">
-                    <h4>{part.title}</h4>
+                    <h3>{part.title}</h3>
 
                     {part.subtitle && (
                       <p className="muted">
@@ -1673,7 +1673,7 @@ export default function CourseDetail() {
             <div className="hero-form-head">
               <p className="hero-form-eyebrow">⚡ LIMITED SEATS</p>
 
-              <h3>Apply for this Program</h3>
+              <h2 className="hero-form-title">Apply for this Program</h2>
 
               <p className="hero-form-sub">
                 Get curriculum &amp; fee details on WhatsApp
@@ -1681,7 +1681,7 @@ export default function CourseDetail() {
             </div>
 
             <div className="hero-form-body">
-              <h4>Start Your Application</h4>
+              <h3 className="hero-form-subtitle">Start Your Application</h3>
 
               <p className="hero-form-desc">
                 Fill the form and our team will contact you with full course
@@ -1703,12 +1703,12 @@ export default function CourseDetail() {
                 <ShieldCheck size={20} />
               </span>
 
-              <p className="accreditation-eyebrow">ACCREDITATION</p>
+              <h2 className="accreditation-eyebrow">ACCREDITATION</h2>
             </div>
 
-            <h4 className="accreditation-title">
+            <h3 className="accreditation-title">
               Globally recognised CPD &amp; ACTD-aligned certification
-            </h4>
+            </h3>
 
             <div className="accreditation-grid">
               {ACCREDITATION_LOGOS.map((item) => {
@@ -1814,7 +1814,7 @@ export default function CourseDetail() {
               </span>
 
               <div>
-                <h4>Certificate</h4>
+                <h2 className="certificate-title">Certificate</h2>
                 <p className="muted">On successful completion</p>
               </div>
             </div>
@@ -1877,7 +1877,7 @@ export default function CourseDetail() {
               </span>
 
               <div>
-                <h4>How We Work</h4>
+                <h2 className="video-title">How We Work</h2>
                 <p className="muted">Our learning process explained</p>
               </div>
             </div>
@@ -1922,9 +1922,9 @@ export default function CourseDetail() {
           {/* CAREER */}
 
           <div className="mga-sidebar-career" style={{ marginTop: 24 }}>
-            <h4 className="mga-sidebar-career-title">
+            <h2 className="mga-sidebar-career-title">
               Career / Professional Relevance
-            </h4>
+            </h2>
 
             <p className="mga-sidebar-career-text">
               Completing this Certificate can support your professional profile

@@ -236,7 +236,8 @@ const REDIRECTS = {
   "fellowship-in-internal-medicine-guide-for-mbbs-graduates": "blog/fellowship-in-internal-medicine-guide-for-mbbs-graduates",
   "fellowship-in-dermatology-scope-for-international-practice": "blog/fellowship-in-dermatology-scope-for-international-practice",
   "highest-paying-doctors-in-india": "blog/highest-paying-doctors-in-india",
-  "fellowship-in-pediatric-opportunities-in-government-private-sector": "blog/fellowship-in-pediatric-opportunities-in-government-private-sector",
+  "fellowship-in-pediatric-opportunities-in-government-private-sector": "blog/pediatric-course-after-mbbs",
+  "blog/fellowship-in-pediatric-opportunities-in-government-private-sector": "blog/pediatric-course-after-mbbs",
   "the-importance-of-fellowship-in-interventional-cardiology": "blog/the-importance-of-fellowship-in-interventional-cardiology",
 
   "medical-writing-career-after-mbbs": "blog/medical-writing-career-after-mbbs-jobs-salary-guide",
@@ -364,7 +365,8 @@ const REDIRECTS = {
   "blog/fellowship-in-thoracic-surgery": "fellowship-in-thoracic-surgery",
   "blog/fellowship-in-trauma-pain-management": "fellowship-in-trauma-pain-management",
   "blog/fellowship-in-urology": "fellowship-in-urology",
-
+  "dermatologist-salary-in-india": "blog/dermatologist-salary",
+  "blog/dermatologist-salary-in-india": "blog/dermatologist-salary",
   /* ===== PG Diploma blog URLs -> PG Diploma course pages (301) ===== */
   "blog/pg-diploma-in-anesthesiology": "pg-diploma-in-anesthesiology",
   "blog/pg-diploma-in-clinical-cardiology": "pg-diploma-in-clinical-cardiology",

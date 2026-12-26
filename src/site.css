@@ -1056,7 +1056,7 @@ textarea {
   flex-shrink: 0;
 }
 
-.learn-card h4 {
+.learn-card h3 {
   font-family: var(--display);
   font-weight: 700;
   font-size: 15.5px;
@@ -1150,7 +1150,7 @@ textarea {
 
 .workshop-part { padding: 20px 0; border-top: 1px solid var(--line); }
 
-.workshop-part h4 {
+.workshop-part h3 {
   font-family: var(--display);
   font-size: 16.5px;
   color: var(--navy);
@@ -1686,7 +1686,8 @@ textarea {
   margin: 0 0 10px;
 }
 
-.hero-form-head h3 {
+.hero-form-head h2.hero-form-title,
+.hero-form-title {
   margin: 0 0 4px;
   font-size: 17px;
   font-weight: 700;
@@ -1697,7 +1698,8 @@ textarea {
 
 .hero-form-body { padding: 24px; }
 
-.hero-form-body h4 {
+.hero-form-body h3,
+.hero-form-subtitle {
   margin: 0 0 6px;
   font-size: 19px;
   color: #102d50;
@@ -1730,7 +1732,8 @@ textarea {
   margin-bottom: 12px;
 }
 
-.certificate-card-head h4 {
+.certificate-card-head h2,
+.certificate-title {
   margin: 0;
   font-size: 16px;
   font-weight: 600;
@@ -1820,7 +1823,8 @@ textarea {
   margin-bottom: 14px;
 }
 
-.video-card-head h4 {
+.video-card-head h2,
+.video-title {
   margin: 0;
   font-size: 16px;
   font-weight: 600;
@@ -1936,6 +1940,8 @@ textarea {
 
 .accreditation-eyebrow {
   margin: 0;
+  font-family: inherit;
+  line-height: 1.4;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.06em;
