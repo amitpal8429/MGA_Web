@@ -106,6 +106,9 @@ const REDIRECTS = {
   "blog/fellowship-in-oral-oncology": "blog/otorhinolaryngology-course",
   "fellowship-in-hand-surgery/privacy-policy": "fellowship-in-hand-surgery",
 
+  "diploma-in-dermatology-after-mbbs": "blog/pg-diploma-in-dermatology-after-mbbs",
+"blog/diploma-in-dermatology-after-mbbs": "blog/pg-diploma-in-dermatology-after-mbbs",
+
   /* ===== Blog redirects ===== */
   "what-to-do-after-mbbs-in-india": "blog/what-to-do-after-mbbs",
   "blog/what-to-do-after-mbbs-in-india": "blog/what-to-do-after-mbbs",

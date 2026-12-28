@@ -690,6 +690,23 @@ const RAW_BLOG_META = {
     "image": "https://medicalglobalacademy.com/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-08-at-3.59.39-PM.jpeg",
   },
 
+    "cardiologist-salary-in-india-a-clear-pay-guide-from-dm-to-senior-consultant": {
+    "h1": "Cardiologist Salary in India: DM to Senior Consultant",
+    "keywords": "cardiologist salary in india",
+    "title": "Cardiologist Salary in India 2026: Pay Scale & Career Growth",
+    "canonical": "cardiologist-salary-in-india-a-clear-pay-guide-from-dm-to-senior-consultant",
+    "description": "What do cardiologists earn in India? Discover salary ranges by qualification, experience and hospital type, from DM graduates to senior consultants.",
+    "image": null,
+  },
+    "cardiology-courses-after-mbbs-india-types-duration": {
+    "h1": "Cardiology Courses After MBBS: A Complete Guide to Qualifications and Career Paths",
+    "keywords": "Cardiology Courses After MBBS",
+    "title": "Cardiology Courses After MBBS: A Complete Guide",
+    "canonical": "cardiology-courses-after-mbbs-india-types-duration",
+    "description": "Explore cardiology courses after MBBS, including eligibility, course options, duration, career opportunities and advanced learning pathways for doctors.",
+    "image": "https://medicalglobalacademy.com/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-28-at-11.36.36-AM.jpeg",
+  },
+
   "best-pg-diploma-courses-after-mbbs": {
     "h1": "Best PG Diploma Courses After MBBS in India (2026): Full List, Duration & Career Scope",
     "keywords": "best pg diploma courses after mbbs",
@@ -771,14 +788,7 @@ const RAW_BLOG_META = {
     "image": "https://medicalglobalacademy.com/wp-content/uploads/2026/07/WhatsApp-Image-2026-07-29-at-5.00.37-PM.jpeg",
   },
 
-  "cardiology-courses-after-mbbs-india-types-duration": {
-    "h1": "Cardiology Course Duration After MBBS: Complete Comparison",
-    "keywords": "Cardiology Courses After MBBS",
-    "title": "Cardiology Course Duration: DM, Diploma & Fellowship Compared",
-    "canonical": "cardiology-courses-after-mbbs-india-types-duration",
-    "description": "Compare cardiology course duration after MBBS — DM (3 yrs), PG Diploma (2 yrs) & Fellowship (1 yr). Full eligibility & career path breakdown for 2026.",
-    "image": "https://medicalglobalacademy.com/wp-content/uploads/2026/07/WhatsApp-Image-2026-07-28-at-3.14.45-PM.jpeg",
-  },
+ 
 
   "fellowship-in-cardiology-in-india": {
     "h1": "Fellowship in Cardiology in India: Eligibility, Duration, Curriculum, and Career Scope",
